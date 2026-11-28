@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "types": ["vite/client"], "jsx": "react-jsx" },
+  "compilerOptions": { "types": ["vite/client"], "jsx": "react-jsx", "allowImportingTsExtensions": true },
   "include": ["src", "vite.config.ts", "capacitor.config.ts"]
 }

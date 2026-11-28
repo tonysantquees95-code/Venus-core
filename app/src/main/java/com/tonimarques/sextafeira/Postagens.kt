@@ -56,15 +56,51 @@ object Postagens {
     }
 
     /** Guarda a foto e agenda o post. */
-    fun criar(ctx: Context, quando: Long, tipo: String, legenda: String, jpeg: ByteArray, link: String = ""): Post {
+    fun criar(ctx: Context, quando: Long, tipo: String, legenda: String, jpeg: ByteArray, link: String = "", titulo: String = "", produto: String = ""): Post {
         val lista = ler(ctx)
         val id = (lista.maxOfOrNull { it.id } ?: 0) + 1
         val arquivo = File(pasta(ctx), "post_$id.jpg").apply { writeBytes(jpeg) }
         val p = Post(id, quando, tipo, legenda.trim(), arquivo.absolutePath)
         lista += p
         gravar(ctx, lista)
+        gravarHistorico(ctx, lerHistorico(ctx) + linhaDoHistorico(p, titulo, produto))
         agendar(ctx, p)
         return p
+    }
+
+    // ------------------------------------------------------------- histórico de 30 dias (para não repetir)
+    private const val DIAS_DE_HISTORICO = 30L
+
+    private fun lerHistorico(ctx: Context): List<JSONObject> = try {
+        JSONArray(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("historico", "[]"))
+            .let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } }
+    } catch (e: Exception) {
+        emptyList()
+    }
+
+    private fun gravarHistorico(ctx: Context, linhas: List<JSONObject>) {
+        val limite = System.currentTimeMillis() - DIAS_DE_HISTORICO * 86_400_000L
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putString("historico", JSONArray(linhas.filter { it.optLong("quando") >= limite }.takeLast(200)).toString()).apply()
+    }
+
+    private fun linhaDoHistorico(p: Post, titulo: String, produto: String) = JSONObject().put("id", p.id).put("quando", p.quando)
+        .put("tipo", p.tipo).put("legenda", p.legenda).put("titulo", titulo).put("produto", produto)
+
+    private fun ehDoPost(linha: JSONObject, p: Post) = linha.optInt("id") == p.id && linha.optString("legenda") == p.legenda
+
+    /** O que já está programado ou saiu nos últimos 30 dias, do mais antigo para o mais novo. */
+    fun historico(ctx: Context): List<VariedadeDePosts.Publicado> {
+        val guardadas = lerHistorico(ctx)
+        // posts criados antes deste histórico existir
+        val soNaFila = ler(ctx).filter { p -> guardadas.none { ehDoPost(it, p) } }.map { linhaDoHistorico(it, "", "") }
+        val limite = System.currentTimeMillis() - DIAS_DE_HISTORICO * 86_400_000L
+        return (guardadas + soNaFila).filter { it.optLong("quando") >= limite }.sortedBy { it.optLong("quando") }.map {
+            VariedadeDePosts.Publicado(
+                it.optLong("quando"), it.optString("tipo", "feed"), it.optString("legenda"), it.optString("titulo"),
+                it.optString("produto").ifBlank { null },
+            )
+        }
     }
 
     fun pendentes(ctx: Context): List<Post> = ler(ctx).filter { !it.publicado }.sortedBy { it.quando }
@@ -86,6 +122,7 @@ object Postagens {
         ctx.getSystemService(AlarmManager::class.java).cancel(intencao(ctx, p))
         File(p.foto).delete()
         gravar(ctx, lista.filter { it.id != id })
+        gravarHistorico(ctx, lerHistorico(ctx).filterNot { ehDoPost(it, p) })
         return true
     }
 
@@ -242,6 +279,7 @@ object Postagens {
         val p = lista.firstOrNull { it.id == id && !it.publicado } ?: return null
         ctx.getSystemService(AlarmManager::class.java).cancel(intencao(ctx, p))
         val novo = p.copy(quando = quando)
+        gravarHistorico(ctx, lerHistorico(ctx).map { if (ehDoPost(it, p)) it.put("quando", quando) else it })
         gravar(ctx, lista.map { if (it.id == id) novo else it })
         agendar(ctx, novo)
         return novo
@@ -252,6 +290,7 @@ object Postagens {
         val lista = ler(ctx)
         val p = lista.firstOrNull { it.id == id && !it.publicado } ?: return null
         val novo = p.copy(tipo = tipo)
+        gravarHistorico(ctx, lerHistorico(ctx).map { if (ehDoPost(it, p)) it.put("tipo", tipo) else it })
         gravar(ctx, lista.map { if (it.id == id) novo else it })
         return novo
     }

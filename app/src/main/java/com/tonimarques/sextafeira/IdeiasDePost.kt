@@ -78,6 +78,16 @@ object IdeiasDePost {
 
     private fun palavras(t: String) = t.split(' ').filter { it.length >= 4 }
 
+    /** De onde saem as hashtags desta loja (e do produto citado, quando há). */
+    fun contextoDasHashtags(produto: Loja.Produto?) = VariedadeDePosts.Contexto(
+        produto = produto?.nome, categoria = produto?.bruto?.optString("category")?.ifBlank { null },
+        ramo = Perfil.ramo, cidade = Perfil.cidade, marca = Perfil.loja,
+    )
+
+    /** As 5 hashtags no fim da legenda, sem repetir o mesmo conjunto dos últimos posts. */
+    fun comHashtags(legenda: String, produto: Loja.Produto?, ultimas: List<String> = emptyList()): String =
+        VariedadeDePosts.comCincoHashtags(legenda, contextoDasHashtags(produto), ultimas.takeLast(3).map { VariedadeDePosts.hashtagsDe(it).toSet() })
+
     /** Foto do produto (do site da loja), ou null. Bloqueante. */
     fun fotoDoProduto(p: Loja.Produto): Bitmap? {
         val b = p.bruto ?: return null

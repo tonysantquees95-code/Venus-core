@@ -251,7 +251,7 @@ object Estudo {
                     val datas = Gestao.textoDatas(Gestao.proximasDatas(agora, 45), 45)
                     val nomes = produtosDaLoja()?.filter { it.ativo }?.take(60)?.joinToString(", ") { it.nome }.orEmpty()
                     val json = Gemini.gerarJson(chave, modelo, pedidoDeIdeias(datas, nomes, memoria.ultimosTextos("ideia_post", 20), hoje())) ?: throw falhou()
-                    guardar(etapa, lerIdeias(json).map { Novo("ideia_post", it.first, resposta = it.second) }, filtrar = false)
+                    guardar(etapa, lerIdeias(json).map { Novo("ideia_post", it.first, resposta = IdeiasDePost.comHashtags(it.second, null)) }, filtrar = false)
                 }
                 "limpeza" -> prog.somar("removidos", memoria.limparEstudoVelho())
             }
@@ -493,7 +493,10 @@ object Estudo {
             "$datas\n" + (if (produtos.isNotBlank()) "Produtos à venda: $produtos\n" else "") +
             "Crie exatamente $quantidade ${if (quantidade == 1) "ideia" else "ideias"} de post para as próximas semanas, aproveitando as datas e os produtos: " +
             "variadas (feed, story, reels), elegantes, sem nudez nem linguagem explícita (regras do Instagram). " +
-            "Para cada uma: título curto, quando postar (data ou semana), formato e uma legenda pronta com chamada para o link da bio. " +
+            "Para não ficar repetitivo: alterne oferta, dica, pergunta e bastidor, com no máximo 1 oferta a cada 3; não repita o mesmo produto em ideias próximas; " +
+            "cada legenda começa de um jeito diferente e cada título é bem diferente dos outros. Não invente preços nem descontos. " +
+            "Para cada uma: título curto, quando postar (data ou semana), formato e uma legenda pronta com chamada para o link da bio, " +
+            "terminando com exatamente ${VariedadeDePosts.HASHTAGS} hashtags ligadas àquele post (produto, categoria, público, cidade e marca; sem cidade, outra do ramo). " +
             (if (jaFeitas.isNotEmpty()) "Não repita estas: ${jaFeitas.joinToString(" | ")}. " else "") +
             "Responda só com JSON: {\"ideias\":[{\"titulo\":\"...\",\"quando\":\"...\",\"formato\":\"feed|story|reels\",\"legenda\":\"...\"}]}"
 

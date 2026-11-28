@@ -591,7 +591,7 @@ class Gemini(
                 else "Tom simpático, claro e acolhedor, sem palavras vulgares. ") +
                 (if (story) "Escreva um texto curto para um story (até 90 caracteres) com uma chamada para ação. "
                 else "Escreva a legenda de um post do feed: 2 a 4 frases curtas, uma chamada para ação (link na bio ou chamar no WhatsApp), " +
-                    "no máximo 3 emojis e, no fim, 6 a 8 hashtags em português. ") +
+                    "no máximo 3 emojis e, no fim, exatamente 5 hashtags em português ligadas ao post (produto, categoria, público, cidade e marca). ") +
                 "Sobre o post: ${contexto.ifBlank { "use a foto" }}. Responda só com o texto, sem aspas e sem markdown."
             val partes = JSONArray()
             if (foto != null) partes.put(imagem(foto))

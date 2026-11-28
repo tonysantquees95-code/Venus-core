@@ -10,8 +10,9 @@ import { contextoDaEmpresa, regrasEmLinhas } from "./logica";
 import {
   buscarConversas, inspiracao, lerIdeiasDePost, lerIdeiasDeVideo, lerStories, limparResposta, MAXIMO_RESPOSTA, modelosDaLoja,
   pedidoDeIdeiasDePost, pedidoDeIdeiasDeVideo, pedidoDeResposta, pedidoDeStories, primeirosPassos, resumirConversa,
-  type IdeiaDePost, type IdeiaDeVideo, type StoryDoDia
+  contextoDasHashtags, type IdeiaDePost, type IdeiaDeVideo, type StoryDoDia
 } from "./marketing";
+import { classificar, comCincoHashtags, parecidas, semRepetidas } from "./variedade";
 
 const hoje = () => new Date().toISOString().slice(0, 10);
 const dataBr = (iso: string) => (iso ? iso.split("-").reverse().slice(0, 2).join("/") : "quando quiser");
@@ -192,11 +193,15 @@ export function IdeiasDePost() {
   const ideias = mk.ideias;
   const setIdeias = (l: IdeiaDePost[]) => mk.trocarIdeias(l);
   const g = useGeracao();
+  const programados = mk.postsDoCelular.map((p) => ({ titulo: "", legenda: p.legenda }));
   const gerar = (quantos: number, manter: IdeiaDePost[]) => g.rodar(async () => {
     const t = await pedirTexto(pedidoDeIdeiasDePost(empresa, [...ideias, ...manter].map((i) => i.titulo), quantos, hoje()), empresa);
-    const novas = lerIdeiasDePost(t);
-    if (!novas.length) throw new Error("Não consegui criar as ideias agora. Tente de novo daqui a pouco.");
-    return novas;
+    const lidas = lerIdeiasDePost(t, empresa);
+    if (!lidas.length) throw new Error("Não consegui criar as ideias agora. Tente de novo daqui a pouco.");
+    // nada parecido com as ideias de agora nem com o que já está programado no celular
+    const { boas } = semRepetidas(lidas, [...ideias, ...manter, ...programados]);
+    if (!boas.length) throw new Error("As ideias vieram muito parecidas com as que você já tem. Tente de novo.");
+    return boas;
   });
   return (
     <>
@@ -208,17 +213,22 @@ export function IdeiasDePost() {
       </div>
       {!ideias.length && !g.ocupado && <Vazio>Ainda não há ideias. Toque em “Gerar ideias agora”.</Vazio>}
       <div className="grid gap-3 xl:grid-cols-2">
-        {ideias.map((i) => (
-          <Cartao key={i.id} id={`ideia-${i.id}`} titulo={i.titulo} descricao={`${i.formato === "story" ? "Story" : i.formato === "reels" ? "Reels" : "Feed"}${i.quando ? ` · sugerido para ${dataBr(i.quando)}` : ""}${i.origem === "celular" ? " · do celular" : ""}${i.usada ? " · já postada" : ""}`}>
-            <p className="whitespace-pre-wrap text-sm">{i.legenda}</p>
+        {ideias.map((i) => {
+          const legenda = comCincoHashtags(i.legenda, contextoDasHashtags(empresa));
+          const repetida = !i.usada && programados.some((p) => parecidas(i, p));
+          return (
+          <Cartao key={i.id} id={`ideia-${i.id}`} titulo={i.titulo} descricao={`${i.formato === "story" ? "Story" : i.formato === "reels" ? "Reels" : "Feed"} · ${classificar(i.titulo, i.legenda)}${i.quando ? ` · sugerido para ${dataBr(i.quando)}` : ""}${i.origem === "celular" ? " · do celular" : ""}${i.usada ? " · já postada" : ""}`}>
+            <p className="whitespace-pre-wrap text-sm">{legenda}</p>
+            {repetida && <p className="mt-2 text-xs text-amber-300">Parecida com um post já programado no celular. Vale pedir outra ideia.</p>}
             <div className="mt-3 flex flex-wrap gap-2">
-              <BotaoCopiar texto={i.legenda} rotulo="Copiar legenda" />
+              <BotaoCopiar texto={legenda} rotulo="Copiar legenda" />
               <button className={botaoSuave} disabled={g.ocupado} onClick={async () => { const n = await gerar(1, [i]); if (n) { mk.tirarIdeia(i.id); mk.juntarIdeias(n); } }}>↻ Outra ideia</button>
               <button className={botaoSuave} onClick={() => mk.atualizarIdeia(i.id, { usada: !i.usada })}>{i.usada ? "Desmarcar" : "Marcar como postada"}</button>
               <button className={botaoSuave} onClick={() => mk.tirarIdeia(i.id)}>Tirar</button>
             </div>
           </Cartao>
-        ))}
+          );
+        })}
       </div>
       <PostsProgramados />
       <p className="mt-4 text-xs text-suave">Para programar o post com foto e hora marcada, use o celular (Publicações → Posts no Instagram): o Instagram só aceita publicar pelo aplicativo conectado.</p>

@@ -2,6 +2,7 @@
 // Lógica pura (pedidos para a IA e leitura das respostas), testável sem navegador.
 import type { Empresa } from "./logica";
 import type { Conversa } from "../tipos";
+import { comCincoHashtags, hashtagsDe } from "./variedade.ts";
 
 const semAcento = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 
@@ -35,16 +36,28 @@ export function pedidoDeIdeiasDePost(e: Empresa, jaFeitas: string[], quantidade:
     `Você é a social media de ${nomeDaLoja(e)}, loja de ${ramoDaLoja(e)}${e.sobre ? ` (${e.sobre.slice(0, 300)})` : ""}. Hoje é ${hojeISO}. ` +
     `Crie ${quantidade} ideias de post para o Instagram da loja nas próximas semanas, aproveitando datas e hábitos de venda do ramo. ${REGRAS_DE_CONTEUDO}` +
     (jaFeitas.length ? ` Não repita estas: ${jaFeitas.slice(0, 20).join("; ")}.` : "") +
-    ` Responda só com JSON: {"ideias":[{"titulo":"até 50 caracteres","formato":"feed" ou "story","legenda":"até 400 caracteres, com chamada para ação e 5 hashtags","data":"AAAA-MM-DD sugerida"}]}`
+    " Para não ficar repetitivo: alterne oferta, dica, pergunta e bastidor, com no máximo 1 oferta a cada 3; não repita o mesmo produto em ideias próximas; cada legenda começa de um jeito diferente e cada título é bem diferente dos outros." +
+    ` Responda só com JSON: {"ideias":[{"titulo":"até 50 caracteres","formato":"feed" ou "story","legenda":"até 400 caracteres, com chamada para ação e, no fim, exatamente 5 hashtags ligadas àquele post (produto, categoria, público, cidade e marca; sem cidade, outra do ramo)","data":"AAAA-MM-DD sugerida"}]}`
   );
 }
 
-export function lerIdeiasDePost(texto: string): IdeiaDePost[] {
+export const contextoDasHashtags = (e: Empresa) => ({ ramo: e.ramo, cidade: e.cidade, marca: e.loja });
+
+/** Com [empresa], cada legenda sai com exatamente 5 hashtags, sem repetir o conjunto das anteriores. */
+export function lerIdeiasDePost(texto: string, empresa?: Empresa): IdeiaDePost[] {
+  const usadas: string[][] = [];
+  const comTags = (l: string) => {
+    if (!empresa) return l;
+    const pronta = comCincoHashtags(l, contextoDasHashtags(empresa), usadas.slice(-3));
+    usadas.push(hashtagsDe(pronta) as string[]);
+    return pronta;
+  };
   const a = extrairJson(texto)?.ideias;
   if (!Array.isArray(a)) return [];
   return a.flatMap((x: any, k: number) => {
-    const titulo = str(x?.titulo, 70), legenda = str(x?.legenda, 600);
-    if (!titulo || !legenda) return [];
+    const titulo = str(x?.titulo, 70), bruta = str(x?.legenda, 1500);
+    if (!titulo || !bruta) return [];
+    const legenda = comTags(bruta.slice(0, 900));
     return [{ id: chaveDeTitulo(titulo) || `i${k}`, titulo, legenda, formato: x?.formato === "story" ? ("story" as const) : ("feed" as const), origem: "windows" as const, quando: /^\d{4}-\d{2}-\d{2}$/.test(str(x?.data, 10)) ? str(x.data, 10) : "", usada: false }];
   });
 }
@@ -185,7 +198,7 @@ export function lerDocIdeias(doc: any): IdeiaDePost[] {
     const id = chaveDeTitulo(titulo);
     if (!id) return [];
     if (x?.removida === true) return [{ id, titulo, formato: "feed" as const, legenda: "", quando: "", usada: false, removida: true, ts: Number(x.ts) || Date.now() }];
-    const legenda = str(x?.legenda, 600);
+    const legenda = str(x?.legenda, 900);
     if (!legenda) return [];
     const formato = x?.formato === "story" ? "story" : x?.formato === "reels" ? "reels" : "feed";
     return [{ id, titulo, formato: formato as IdeiaDePost["formato"], legenda, quando: /^\d{4}-\d{2}-\d{2}$/.test(str(x?.quando, 10)) ? str(x.quando, 10) : "", usada: x?.usada === true, origem: x?.origem === "windows" ? ("windows" as const) : ("celular" as const) }];
@@ -196,7 +209,7 @@ export interface PostProgramado { id: number; quando: number; tipo: "feed" | "st
 export function lerDocPosts(doc: any): PostProgramado[] {
   const a = doc && Array.isArray(doc.itens) ? doc.itens : [];
   return a.flatMap((x: any) => (Number.isFinite(Number(x?.quando)) && Number(x.quando) > 0
-    ? [{ id: Number(x.id) || 0, quando: Number(x.quando), tipo: x.tipo === "story" ? ("story" as const) : ("feed" as const), legenda: str(x.legenda, 600), link: str(x.link, 300) }] : []));
+    ? [{ id: Number(x.id) || 0, quando: Number(x.quando), tipo: x.tipo === "story" ? ("story" as const) : ("feed" as const), legenda: str(x.legenda, 900), link: str(x.link, 300) }] : []));
 }
 
 export interface StoriesDoCelular {

@@ -197,7 +197,7 @@ internal fun MainActivity.programarPost(args: Map<String, Any>) {
                 runOnUiThread {
                     ia.isEnabled = true
                     ia.text = "✦  Escrever com IA"
-                    if (t != null) legenda.setText(t) else Toast.makeText(this, "A IA não conseguiu agora. Tente de novo.", Toast.LENGTH_LONG).show()
+                    if (t != null) legenda.setText(if (ehStory) t else IdeiasDePost.comHashtags(t, null, Postagens.historico(this).map { it.legenda })) else Toast.makeText(this, "A IA não conseguiu agora. Tente de novo.", Toast.LENGTH_LONG).show()
                 }
             }.start()
         }
@@ -575,7 +575,12 @@ internal fun MainActivity.gerarIdeiasNovas(quantidade: Int, evitar: List<String>
 }
 
 private fun MainActivity.guardarIdeias(novas: List<Pair<String, String>>) {
-    for ((texto, legenda) in novas) memoria.guardarVetor("ideia_post", texto, legenda)
+    val ultimas = mutableListOf<String>()
+    for ((texto, legenda) in novas) {
+        val pronta = IdeiasDePost.comHashtags(legenda, null, ultimas)
+        ultimas += pronta
+        memoria.guardarVetor("ideia_post", texto, pronta)
+    }
 }
 
 /** Troca uma ideia por outra nova. */
@@ -611,8 +616,11 @@ internal fun MainActivity.tirarIdeiaProgramada(ideia: IdeiasDePost.Ideia) {
     gerarIdeiasNovas(1, restantes + ideia.titulo) { novas -> if (novas != null) guardarIdeias(novas) }
 }
 
-/** Página das ideias de post que a Vênus criou: cada uma com Programar post, Programar story e Gerar outra. */
-internal fun MainActivity.mostrarIdeiasDePost() {
+/**
+ * Página das ideias de post que a Vênus criou: cada uma com Programar post, Programar story e Gerar outra;
+ * em cima, Programar todas e Selecionar (para programar só algumas em lote).
+ */
+internal fun MainActivity.mostrarIdeiasDePost(selecionando: Boolean = false) {
     Thread {
         val ideias = try {
             memoria.itensDoTipo("ideia_post", Estudo.IDEIAS_POR_SEMANA * 2).map { IdeiasDePost.ler(it) }
@@ -622,13 +630,26 @@ internal fun MainActivity.mostrarIdeiasDePost() {
         runOnUiThread {
             val f = Formulario(this, "Ideias de post", "Sugestões da ${Marca.nome} para as próximas semanas")
             val dia = java.text.SimpleDateFormat("dd/MM", Locale("pt", "BR"))
-            f.adicionar(f.botao(if (ideias.isEmpty()) "Gerar ideias agora" else "Gerar todas de novo", primario = true) {
-                f.fechar(); gerarTodasAsIdeias { mostrarIdeiasDePost() }
-            }, 4)
+            val marcadas = linkedSetOf<Long>()
+            var atualizarRodape = {}
+            if (selecionando) {
+                f.adicionar(f.aviso("Toque em Selecionar nas ideias que você quer programar juntas. Nada é programado antes da revisão."), 4)
+            } else {
+                if (ideias.isNotEmpty()) {
+                    f.lado(
+                        f.botao("Programar todas", primario = true) { f.fechar(); programarEmLote(ideias) },
+                        f.botao("Selecionar") { f.fechar(); mostrarIdeiasDePost(selecionando = true) },
+                    )
+                }
+                f.adicionar(f.botao(if (ideias.isEmpty()) "Gerar ideias agora" else "Gerar todas de novo", primario = ideias.isEmpty()) {
+                    f.fechar(); gerarTodasAsIdeias { mostrarIdeiasDePost() }
+                }, 8)
+            }
             if (ideias.isEmpty()) f.adicionar(f.aviso("Ainda não há ideias. Elas saem no estudo da semana; toque acima para gerar já."), 8)
             for (ideia in ideias) {
-                f.cartao(ideia.titulo.take(40))
-                f.adicionar(f.aviso("Sugerido: " + (ideia.data?.let { dia.format(it.time) } ?: "quando quiser") + " · " + ideia.formato), 2)
+                val cartao = f.cartao(ideia.titulo.take(40))
+                f.adicionar(f.aviso("Sugerido: " + (ideia.data?.let { dia.format(it.time) } ?: "quando quiser") + " · " + ideia.formato +
+                    " · " + VariedadeDePosts.classificar(ideia.titulo, ideia.legenda).rotulo), 2)
                 f.adicionar(TextView(this).apply {
                     text = ideia.legenda
                     textSize = 14f
@@ -637,13 +658,48 @@ internal fun MainActivity.mostrarIdeiasDePost() {
                     ellipsize = android.text.TextUtils.TruncateAt.END
                     setPadding(dp(4), dp(4), dp(4), 0)
                 }, 6)
+                if (selecionando) {
+                    lateinit var marcar: TextView
+                    lateinit var marcada: TextView
+                    fun pintar(sim: Boolean) {
+                        if (sim) marcadas += ideia.id else marcadas -= ideia.id
+                        marcar.visibility = if (sim) android.view.View.GONE else android.view.View.VISIBLE
+                        marcada.visibility = if (sim) android.view.View.VISIBLE else android.view.View.GONE
+                        cartao.background = android.graphics.drawable.GradientDrawable().apply {
+                            cornerRadius = dp(22).toFloat()
+                            setColor(if (sim) Aparencia.comAlfa(45) else Formulario.CARTAO)
+                            setStroke(dp(if (sim) 2 else 1), if (sim) Formulario.DESTAQUE else Formulario.BORDA)
+                        }
+                        atualizarRodape()
+                    }
+                    marcar = f.botao("○  Selecionar") { pintar(true) }
+                    marcada = f.botao("✓  Selecionada (toque para tirar)", primario = true) { pintar(false) }
+                    marcada.visibility = android.view.View.GONE
+                    f.adicionar(marcar, 10)
+                    f.adicionar(marcada, 0)
+                    continue
+                }
                 f.lado(
                     f.botao("Programar post", primario = ideia.formato != "story") { f.fechar(); prepararIdeia(ideia, "feed") },
                     f.botao("Programar story", primario = ideia.formato == "story") { f.fechar(); prepararIdeia(ideia, "story") },
                 )
                 f.adicionar(f.botao("↻ Gerar outra ideia") { f.fechar(); gerarOutraIdeia(ideia) { mostrarIdeiasDePost() } }, 6)
             }
-            f.acoes(f.botao("Fechar", primario = true) { f.fechar() })
+            if (selecionando) {
+                val programar = f.botao("Programar selecionadas (0)", primario = true) {
+                    if (marcadas.isEmpty()) return@botao Toast.makeText(this, "Selecione pelo menos uma ideia.", Toast.LENGTH_SHORT).show()
+                    f.fechar()
+                    programarEmLote(ideias.filter { it.id in marcadas })
+                }
+                atualizarRodape = {
+                    programar.text = "Programar selecionadas (${marcadas.size})"
+                    programar.alpha = if (marcadas.isEmpty()) 0.5f else 1f
+                }
+                atualizarRodape()
+                f.acoes(programar, f.botao("Cancelar") { f.fechar(); mostrarIdeiasDePost() })
+            } else {
+                f.acoes(f.botao("Fechar", primario = true) { f.fechar() })
+            }
             f.mostrar()
         }
     }.start()
@@ -665,13 +721,13 @@ internal fun MainActivity.prepararIdeia(ideia: IdeiasDePost.Ideia, tipo: String,
             Result.failure(e)
         }
         runOnUiThread {
-            r.onSuccess { (jpeg, produto) -> conferirIdeia(ideia, tipo, jpeg, produto?.nome, variacao) }
+            r.onSuccess { (jpeg, produto) -> conferirIdeia(ideia, tipo, jpeg, produto, variacao) }
                 .onFailure { responder("Não consegui montar a arte: ${it.message}") }
         }
     }.start()
 }
 
-internal fun MainActivity.conferirIdeia(ideia: IdeiasDePost.Ideia, tipo: String, jpeg: ByteArray, produto: String?, variacao: Int) {
+internal fun MainActivity.conferirIdeia(ideia: IdeiasDePost.Ideia, tipo: String, jpeg: ByteArray, produto: Loja.Produto?, variacao: Int) {
     val f = Formulario(this, if (tipo == "story") "Programar story" else "Programar post", ideia.titulo)
     f.cartao("Arte")
     val previa = f.previa().apply {
@@ -681,10 +737,11 @@ internal fun MainActivity.conferirIdeia(ideia: IdeiasDePost.Ideia, tipo: String,
         setImageBitmap(android.graphics.BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size))
     }
     f.adicionar(previa, 2)
-    f.adicionar(f.aviso(if (produto != null) "Com a foto de: $produto" else "Não achei o produto citado no catálogo: a arte vai só com o título."), 6)
+    f.adicionar(f.aviso(if (produto != null) "Com a foto de: ${produto.nome}" else "Não achei o produto citado no catálogo: a arte vai só com o título."), 6)
     f.adicionar(f.botao("Não gostei: outra arte") { f.fechar(); prepararIdeia(ideia, tipo, variacao + 1) }, 8)
     val (blocoLegenda, legenda) = f.campo(
-        if (tipo == "story") "Texto (o story vai só com a imagem; o texto fica guardado)" else "Legenda", ideia.legenda, "",
+        if (tipo == "story") "Texto (o story vai só com a imagem; o texto fica guardado)" else "Legenda",
+        IdeiasDePost.comHashtags(ideia.legenda, produto, Postagens.historico(this).map { it.legenda }), "",
         InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, 5,
     )
     f.cartao("Texto")
@@ -704,7 +761,7 @@ internal fun MainActivity.conferirIdeia(ideia: IdeiasDePost.Ideia, tipo: String,
             set(m.groupValues[3].toInt(), m.groupValues[2].toInt() - 1, m.groupValues[1].toInt(), hm.groupValues[1].toInt(), hm.groupValues[2].ifBlank { "0" }.toInt())
         }
         if (c.timeInMillis < System.currentTimeMillis()) return@botao Toast.makeText(this, "Esse horário já passou.", Toast.LENGTH_SHORT).show()
-        val p = Postagens.criar(this, c.timeInMillis, tipo, legenda.text.toString(), jpeg)
+        val p = Postagens.criar(this, c.timeInMillis, tipo, legenda.text.toString(), jpeg, titulo = ideia.titulo, produto = produto?.nome.orEmpty())
         focarPost(p.id)
         tirarIdeiaProgramada(ideia)
         Diario.anotar(this, "instagram", "Ideia programada como ${if (tipo == "story") "story" else "post"}: ${ideia.titulo} (${java.text.SimpleDateFormat("dd/MM HH:mm", Locale("pt", "BR")).format(c.time)})", "tela")

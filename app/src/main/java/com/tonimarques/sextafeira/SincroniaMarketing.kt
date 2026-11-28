@@ -75,7 +75,7 @@ internal object SincroniaMarketing {
             if (!presentes.add(k)) continue
             val velho = antigas.firstOrNull { chave(it.optString("titulo")) == k }
             saida.put(
-                JSONObject().put("titulo", i.titulo.take(80)).put("formato", i.formato).put("legenda", i.legenda.take(500))
+                JSONObject().put("titulo", i.titulo.take(80)).put("formato", i.formato).put("legenda", i.legenda.take(900))
                     .put("quando", dia(i.data)).put("usada", velho?.optBoolean("usada") == true)
                     .put("origem", velho?.optString("origem")?.takeIf { it.isNotBlank() } ?: "celular")
             )
@@ -101,7 +101,7 @@ internal object SincroniaMarketing {
     private fun postagensParaSincronia(a: MainActivity): JSONObject {
         val arr = JSONArray()
         for (p in Postagens.pendentes(a).take(40)) {
-            arr.put(JSONObject().put("id", p.id).put("quando", p.quando).put("tipo", p.tipo).put("legenda", p.legenda.take(500)).put("link", p.link))
+            arr.put(JSONObject().put("id", p.id).put("quando", p.quando).put("tipo", p.tipo).put("legenda", p.legenda.take(900)).put("link", p.link))
         }
         return JSONObject().put("itens", arr)
     }
