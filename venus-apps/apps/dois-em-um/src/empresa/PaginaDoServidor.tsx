@@ -5,7 +5,7 @@ import { Titulo } from "./Divulgacao";
 import { useLojas } from "./LojasProvider";
 
 /**
- * Página do servidor aberta aqui dentro (agenda de serviços e editor do site com logo): a mesma do celular.
+ * Página do servidor aberta aqui dentro (agenda de serviços e criador de sites): a mesma do celular.
  * O token vai no #fragmento (nunca é enviado ao servidor) e a loja aberta, se for uma das extras, vai junto em `l=`.
  */
 export function PaginaDoServidor({ titulo, descricao, caminho, extra = "" }: { titulo: string; descricao: string; caminho: string; extra?: string }) {

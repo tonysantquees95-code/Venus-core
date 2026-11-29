@@ -23,7 +23,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 /**
- * Páginas do servidor que o lojista usa dentro da Vênus, em tela cheia: a agenda de serviços e o editor do site com logo.
+ * Páginas do servidor que o lojista usa dentro da Vênus, em tela cheia: a agenda de serviços e o criador de sites.
  * O token vai no #fragmento (nunca sai do aparelho) e a loja aberta, se for uma das extras, vai junto em `l=`.
  * Escolher foto (galeria/câmera) e baixar o logo funcionam aqui dentro; links de fora (WhatsApp etc.) abrem no app certo.
  */

@@ -101,17 +101,8 @@ private fun MainActivity.montarCentral(resumo: ResumoDaLoja?) {
                 }) { if (vitrine == null) abrirCentral() else try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(vitrine))) } catch (e: Exception) { aviso("Não achei um navegador.") } },
                 TelaDeAjustes.Ajuste("Painel ao vivo", { "Faturamento, taxas e auditoria atualizando sozinhos, aqui dentro da Vênus." }) { abrirPainelDentro() },
                 TelaDeAjustes.Ajuste("Agenda de serviços", { "Para salão, barbearia e quem atende com hora marcada: o cliente escolhe o serviço e o horário, e você e a equipe veem tudo num link." }) { abrirPaginaDoServidor("Agenda", "/agenda/painel", aoAbrir = { AgendaAvisos.ativar(this) }) },
-                TelaDeAjustes.Ajuste("Meu site e logo", { "Crie o site do seu negócio e escolha um logo personalizado, com serviços, fotos e botão de agendar." }) { abrirPaginaDoServidor("Meu site", "/site/editor") },
+                TelaDeAjustes.Ajuste("Criar meu site", { "Escolha um dos 5 modelos, deixe com a sua cara e publique. Já tem site ou loja? Continue com o seu, ligado à Vênus." }) { abrirPaginaDoServidor("Criar meu site", "/criar/") },
                 TelaDeAjustes.Ajuste("Recibos e etiquetas", { "Recibo, notinha e etiqueta de envio dos seus pedidos, com o logo da loja. Sem valor fiscal." }) { abrirDocumentos() },
-            )
-        ),
-        TelaDeAjustes.Secao(
-            "Vênus Vitrine", listOf(
-                TelaDeAjustes.Ajuste("Criar meu site", { "Assistente em 6 passos: logo, formato, serviços, fotos e publicação, com prévia ao vivo." }) { abrirPaginaDoServidor("Vênus Vitrine", "/vitrine/", extra = "&app=venus") },
-                TelaDeAjustes.Ajuste("Link curto e QR code", { "Encurte um endereço e gere o QR code para balcão, vitrine e cartão." }) { abrirPaginaDoServidor("Link curto e QR", "/vitrine/", extra = "&app=venus&ir=ferramentas&aba=link") },
-                TelaDeAjustes.Ajuste("Panfleto grátis", { "Panfleto pronto para imprimir ou postar, com o QR do seu WhatsApp." }) { abrirPaginaDoServidor("Panfleto", "/vitrine/", extra = "&app=venus&ir=ferramentas&aba=panfleto") },
-                TelaDeAjustes.Ajuste("Logo grátis", { "48 modelos prontos e o editor para personalizar do seu jeito." }) { abrirPaginaDoServidor("Logo", "/vitrine/", extra = "&app=venus&ir=ferramentas&aba=logo") },
-                TelaDeAjustes.Ajuste("Catálogo com pedido no WhatsApp", { "Catálogo online em que o cliente monta o pedido e manda pelo WhatsApp." }) { abrirPaginaDoServidor("Catálogo", "/vitrine/", extra = "&app=venus&ir=ferramentas&aba=catalogo") },
             )
         ),
         TelaDeAjustes.Secao(

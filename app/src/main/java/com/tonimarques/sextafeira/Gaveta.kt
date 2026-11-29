@@ -142,7 +142,7 @@ class Gaveta(private val a: MainActivity) : FrameLayout(a) {
             LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = a.dp(8) })
         painel.addView(linha(R.drawable.ic_publicacoes, "Caixa", "Vender no balcão: Pix, dinheiro e cartão, com leitura de etiqueta") { fechar(); a.abrirCaixa() },
             LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = a.dp(8) })
-        painel.addView(linha(R.drawable.ic_publicacoes, "Vênus Vitrine", "Site, logo, panfleto, link curto e catálogo grátis") { fechar(); a.abrirPaginaDoServidor("Vênus Vitrine", "/vitrine/", extra = "&app=venus") },
+        painel.addView(linha(R.drawable.ic_publicacoes, "Criar meu site", "5 modelos com catálogo, logo e pedido no WhatsApp") { fechar(); a.abrirPaginaDoServidor("Criar meu site", "/criar/") },
             LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = a.dp(8) })
         painel.addView(linha(R.drawable.ic_publicacoes, "Aparência", "Cor, orbe e ícones") { fechar(); a.abrirAparencia() },
             LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = a.dp(8) })
