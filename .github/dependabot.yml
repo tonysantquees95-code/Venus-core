@@ -1,0 +1,31 @@
+# Atualizações de dependências (Dependabot). Abre pedidos de mudança uma vez por mês; NADA entra sozinho.
+# Aceitar um pedido muda a main e pode publicar o app: rode os testes antes.
+version: 2
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    groups:
+      menores:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "npm"
+    directory: "/venus-apps"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    groups:
+      menores:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    groups:
+      menores:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]

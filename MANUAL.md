@@ -25,6 +25,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 28/11/2026 | Dependabot ligado por arquivo: abre pedidos de atualização uma vez por mês; nada entra sozinho. Testar antes de aceitar, porque aceitar muda a main | `.github/dependabot.yml` |
 | 2026-11-28 | Ideias de post: **Programar todas** e **Selecionar** (lote com revisão, só Android), regras contra repetição e sempre 5 hashtags. A regra existe em dois arquivos: mudou um, mude o outro. `Postagens` guarda um histórico de 30 dias para comparar. Novidade 55. | `VariedadeDePosts.kt`, `TelaLoteDeIdeias.kt`, `Postagens.kt`, `empresa/variedade.ts` |
 | 2026-11-28 | Regras de venda têm "aceita Pix" e "aceita cartão" (`aceitaPix`, `aceitaCartao`; para o desconto use sempre `descontoDoPix`). Desligado, some dos textos, Caixa e link do Mercado Pago. O link da InfinitePay não permite esconder uma forma. Novidade 54. | `RegrasDeVenda.kt`, `CaixaActivity.kt`, `Cobranca.kt`, `empresa/logica.ts` |
 | 2026-11-28 | Campo vazio nas regras de venda não vira afirmação: pagamento, entrega e retirada só aparecem se preenchidos (`RegrasDeVenda.textoPagamento/textoEntrega/textoRetirada`), e loja sem site não é mandada ao site (Novidade 53) | `RegrasDeVenda.kt`, `AtendenteDoRobo.kt`, `robo/Respostas.kt`, `empresa/marketing.ts` |
