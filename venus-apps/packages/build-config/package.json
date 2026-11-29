@@ -12,7 +12,7 @@
   },
   "peerDependencies": {
     "vite": "^6.0.0",
-    "vite-plugin-pwa": "^1.0.0"
+    "vite-plugin-pwa": "^2.0.0"
   },
   "types": "index.d.ts"
 }
