@@ -131,7 +131,7 @@ export function App() {
   if (estado.tipo === "validar_online") return <TelaValidando />;
 
   return (
-    <div onTouchStart={aoTocar} onTouchEnd={aoSoltar} className="flex h-dvh flex-col pt-[env(safe-area-inset-top)]">
+    <div onTouchStart={aoTocar} onTouchEnd={aoSoltar} className="casca flex h-dvh flex-col pt-[env(safe-area-inset-top)]">
       <SidebarDrawer aberto={menuAberto} aoFechar={() => setMenuAberto(false)} aoNavegar={() => { setTela("chat"); setMenuAberto(false); }}
         roboLigado={robo.ligado} aoIr={(t) => { setTela(t); setMenuAberto(false); }} />
       <main className="flex min-h-0 min-w-0 flex-1 flex-col">

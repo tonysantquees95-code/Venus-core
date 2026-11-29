@@ -23,7 +23,7 @@ import java.util.Locale
 class Gaveta(private val a: MainActivity) : FrameLayout(a) {
     private val larguraPainel = minOf((a.resources.displayMetrics.widthPixels * 0.84f).toInt(), a.dp(340))
     private val fundo = View(a).apply {
-        setBackgroundColor(Color.argb(170, 0, 0, 0))
+        setBackgroundColor(Color.argb(110, 0, 0, 0))
         alpha = 0f
         setOnClickListener { fechar() }
     }
@@ -31,7 +31,7 @@ class Gaveta(private val a: MainActivity) : FrameLayout(a) {
         orientation = LinearLayout.VERTICAL
         background = GradientDrawable(
             GradientDrawable.Orientation.TOP_BOTTOM,
-            intArrayOf(Color.parseColor("#0E1330"), Color.parseColor("#05060F"))
+            intArrayOf(Color.parseColor("#EE0E1330"), Color.parseColor("#EA05060F"))
         )
         setPadding(a.dp(16), a.dp(34), a.dp(16), a.dp(16))
         isClickable = true

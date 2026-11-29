@@ -77,6 +77,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 55, data: "2026-11-28", tipo: "melhoria", titulo: "Ideias de post sem repetição", texto: "As ideias novas alternam o assunto, vêm com 5 hashtags e as muito parecidas ficam de fora. Cada uma mostra se é oferta, dica, pergunta, bastidor ou produto, e avisa quando parece com um post já programado no celular." },
   { id: 56, data: "2026-11-29", tipo: "melhoria", titulo: "Criar meu site, um caminho só", texto: "Agora existe um único Criar meu site, em Minha loja: 5 modelos com catálogo de exemplo, logo, cores e pedido no WhatsApp. Você confere preços, itens e fotos e publica. Sites feitos antes continuam no ar, e o criador mostra o caminho para editá-los." },
   { id: 57, data: "2026-11-29", tipo: "melhoria", titulo: "Ícones no lugar dos emojis", texto: "As telas da Vênus agora usam ícones no mesmo visual do app, no lugar dos emojis. As mensagens enviadas aos clientes continuam iguais." },
+  { id: 58, data: "2026-11-29", tipo: "melhoria", titulo: "Visual novo", texto: "A marca da Vênus fica no canto de cima, com o botão do menu logo abaixo, e aparece discreta no fundo. O menu agora é de vidro, e a conversa continua abrindo primeiro." }
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

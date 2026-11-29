@@ -31,11 +31,15 @@ export function ChatPanel({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
   }
 
   return (
-    <section aria-label="Chat com a Vênus" className="flex min-h-0 flex-1 flex-col">
+    <section aria-label="Chat com a Vênus" className="flex min-h-0 min-w-0 flex-1 flex-col">
       <header className="flex items-center gap-2 border-b border-borda px-2 py-2.5">
-        <button type="button" onClick={aoAbrirMenu} aria-label="Abrir menu e histórico" className="grid size-11 place-items-center rounded-full text-suave hover:text-texto">
-          <IconeMenu />
-        </button>
+        {/* padrão da suíte: a marca no canto de cima e o botão do menu logo abaixo dela */}
+        <div className="flex shrink-0 flex-col items-center gap-0.5">
+          <img src="./marca.svg" alt="" aria-hidden className="size-7" />
+          <button type="button" onClick={aoAbrirMenu} aria-label="Abrir menu e histórico" className="grid size-11 place-items-center rounded-full text-suave hover:text-texto">
+            <IconeMenu />
+          </button>
+        </div>
         <HolographicOrb tamanho={64} estado={estadoOrbe} nivelVoz={0.3} className="-mx-3 -my-4" />
         <h2 className="min-w-0 flex-1 truncate text-base font-semibold">{mensagens.length === 0 ? "Nova conversa" : ativa.titulo}</h2>
         <button
@@ -58,7 +62,7 @@ export function ChatPanel({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
           <li
             key={m.id}
             className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed
-              ${m.autor === "eu" ? "self-end bg-venus text-sobre-venus" : "self-start border border-borda bg-painel"}`}
+              ${m.autor === "eu" ? "self-end bg-venus text-sobre-venus" : "self-start border border-borda bg-painel/75 backdrop-blur"}`}
           >
             {m.texto}
             {m.autor === "venus" && merecemAcoes(m.texto) && <AcoesDaResposta texto={m.texto} />}

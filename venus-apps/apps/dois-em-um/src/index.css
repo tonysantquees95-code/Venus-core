@@ -70,3 +70,9 @@ body {
 *::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--color-venus) 60%, var(--color-fundo)); }
 *::-webkit-scrollbar-corner { background: transparent; }
 html { color-scheme: dark; }
+
+/* ---- visual padrão da suíte: a marca no fundo e o menu de vidro */
+.casca { position: relative; isolation: isolate; }
+.casca::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgb(8 8 15 / .86), rgb(8 8 15 / .86)), url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%225%22 fill=%22%23ec6fd6%22/%3E%3Cg fill=%22none%22 stroke=%22%23b98cff%22 stroke-width=%221.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 3.2a8.8 8.8 0 0 1 8.4 6.1%22/%3E%3Cpath d=%22M12 20.8a8.8 8.8 0 0 1-8.4-6.1%22/%3E%3C/g%3E%3C/svg%3E") 50% 46% / min(104vw, 720px) auto no-repeat, var(--color-fundo); }
+.menu-vidro { background: color-mix(in srgb, var(--color-painel) 93%, transparent); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); }

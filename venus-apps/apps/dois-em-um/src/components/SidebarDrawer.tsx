@@ -63,7 +63,7 @@ export function SidebarDrawer({ aberto, aoFechar, aoNavegar, aoIr, roboLigado }:
       <div
         onClick={aoFechar}
         aria-hidden
-        className={`fixed inset-0 z-30 bg-black/60 backdrop-blur-[2px] transition-opacity duration-300 ${aberto ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-30 bg-black/45 transition-opacity duration-300 ${aberto ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
       <aside
         role="dialog"
@@ -72,7 +72,7 @@ export function SidebarDrawer({ aberto, aoFechar, aoNavegar, aoIr, roboLigado }:
         aria-hidden={!aberto}
         onTouchStart={aoTocar}
         onTouchEnd={aoSoltar}
-        className={`fixed inset-y-0 left-0 z-40 flex w-[86vw] max-w-sm flex-col border-r border-borda bg-painel pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]
+        className={`fixed inset-y-0 left-0 z-40 flex w-[86vw] max-w-sm flex-col menu-vidro border-r border-borda pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]
           shadow-2xl transition-[transform,visibility] duration-300 ease-out ${aberto ? "visible translate-x-0" : "invisible -translate-x-full"}`}
       >
         <header className="flex items-center justify-between px-4 py-3">

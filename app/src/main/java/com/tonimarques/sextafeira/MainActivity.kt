@@ -32,6 +32,7 @@ import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.SeekBar
@@ -456,14 +457,31 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
     }
 
+    private var marcaNoCanto: ImageView? = null
+    private var marcaDoFundo: android.graphics.drawable.Drawable? = null
+
+    /** Fundo padrão: o degradê escuro com a marca da Vênus grande e discreta no meio. */
+    private fun fundoComMarca(): android.graphics.drawable.Drawable {
+        val degrade = GradientDrawable(
+            GradientDrawable.Orientation.TOP_BOTTOM,
+            intArrayOf(Color.parseColor("#0A0F24"), Color.parseColor("#04050C"), Color.parseColor("#000000"))
+        )
+        val marca = getDrawable(R.drawable.ic_venus_simbolo)?.mutate() ?: return degrade
+        marca.alpha = 22
+        marca.setTint(corAtual)
+        marcaDoFundo = marca
+        val lado = minOf(resources.displayMetrics.widthPixels, resources.displayMetrics.heightPixels)
+        return android.graphics.drawable.LayerDrawable(arrayOf(degrade, marca)).apply {
+            setLayerSize(1, lado, lado)
+            setLayerGravity(1, Gravity.CENTER)
+        }
+    }
+
     // --------------------------------------------------------------------- tela
     internal open fun montarTela(): View {
         val raiz = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM,
-                intArrayOf(Color.parseColor("#0A0F24"), Color.parseColor("#04050C"), Color.parseColor("#000000"))
-            )
+            background = fundoComMarca()
         }
 
         val cabecalho = LinearLayout(this).apply {
@@ -476,7 +494,19 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
             setPadding(dp(9), dp(9), dp(9), dp(9))
         }
         botoesTema += botaoGaveta to true
-        cabecalho.addView(botaoGaveta, LinearLayout.LayoutParams(dp(44), dp(44)).apply { marginStart = dp(4) })
+        // padrão da suíte: a marca no canto de cima e o botão do menu logo abaixo dela
+        val canto = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+        }
+        val logo = ImageView(this).apply {
+            setImageResource(R.drawable.ic_venus_simbolo)
+            setColorFilter(corAtual)
+        }
+        marcaNoCanto = logo
+        canto.addView(logo, LinearLayout.LayoutParams(dp(30), dp(30)))
+        canto.addView(botaoGaveta, LinearLayout.LayoutParams(dp(44), dp(44)))
+        cabecalho.addView(canto, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(4) })
         val nomes = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(4), 0, 0, 0)
@@ -625,6 +655,8 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
         if (::botaoMic.isInitialized) botaoMic.setColorFilter(cor)
         if (::botaoEnviar.isInitialized) botaoEnviar.setColorFilter(cor)
         if (::botaoAnexar.isInitialized) botaoAnexar.setColorFilter(cor) // o pop-up não tem o "+"
+        marcaNoCanto?.setColorFilter(cor)
+        marcaDoFundo?.setTint(cor)
         pintarIcones()
     }
 

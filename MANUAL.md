@@ -25,6 +25,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 29/11/2026 | Visual padrão da suíte: marca no canto com o botão do menu abaixo, marca discreta no fundo e menu de vidro; a conversa continua abrindo primeiro | `MainActivity.kt`, `Gaveta.kt`, `dois-em-um/src` |
 | 28/11/2026 | Análise de segurança do código (CodeQL) a cada mudança e toda segunda; os avisos ficam na aba Security. Não usa segredos nem publica | `.github/workflows/codeql.yml` |
 | 28/11/2026 | Dependabot ligado por arquivo: abre pedidos de atualização uma vez por mês; nada entra sozinho. Testar antes de aceitar, porque aceitar muda a main | `.github/dependabot.yml` |
 | 2026-11-28 | Ideias de post: **Programar todas** e **Selecionar** (lote com revisão, só Android), regras contra repetição e sempre 5 hashtags. A regra existe em dois arquivos: mudou um, mude o outro. `Postagens` guarda um histórico de 30 dias para comparar. Novidade 55. | `VariedadeDePosts.kt`, `TelaLoteDeIdeias.kt`, `Postagens.kt`, `empresa/variedade.ts` |
