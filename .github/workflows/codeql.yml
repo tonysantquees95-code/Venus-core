@@ -1,0 +1,49 @@
+name: Análise de segurança do código (CodeQL)
+
+# Procura falhas no código. Só lê e avisa (aba Security do GitHub): não usa segredos, não gera app e não publica nada.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1" # segundas, 3h17 de Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  analisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        alvo:
+          - { linguagem: javascript-typescript, modo: none }
+          - { linguagem: actions, modo: none }
+          - { linguagem: java-kotlin, modo: manual }
+    name: ${{ matrix.alvo.linguagem }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: matrix.alvo.modo == 'manual'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - if: matrix.alvo.modo == 'manual'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.alvo.linguagem }}
+          build-mode: ${{ matrix.alvo.modo }}
+      # sem cache: a análise precisa ver todos os arquivos serem compilados
+      - if: matrix.alvo.modo == 'manual'
+        run: gradle compileDebugKotlin --no-daemon --no-build-cache
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.alvo.linguagem }}
