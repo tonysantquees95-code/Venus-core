@@ -2,6 +2,7 @@ import { useEffect, useId as useIdReact, useRef, useState } from "react";
 import { botaoPrimario, botaoSuave, campo } from "../ajustes/Controles";
 import { useId } from "./IdProvider";
 import { corDoAvatar, iniciais, textoDaAssinatura } from "./perfil";
+import { IconeNomeado } from "../components/Icones";
 
 /** Navegação entre telas a partir do popover (o App escuta este evento). */
 export const abrirNoApp = (tela: "ajustes" | "login", alvo?: string) =>
@@ -112,10 +113,10 @@ export function AvatarDeConta({ tamanho = 36 }: { tamanho?: number }) {
                 </div>
                 <p className="rounded-full bg-venus/15 px-3 py-1 text-xs text-venus">{textoDaAssinatura(conta?.licenca)}</p>
               </div>
-              <button className={item} onClick={ir(() => setGerenciando(true))}>👤 Gerenciar conta</button>
-              <button className={item} onClick={ir(() => abrirNoApp("ajustes", "dispositivos"))}>📱 Meus dispositivos conectados</button>
-              <button className={item} onClick={ir(() => abrirNoApp("ajustes"))}>⚙️ Configurações</button>
-              <button className={`${item} text-rose-300`} onClick={ir(() => void sair())}>↩ Sair</button>
+              <button className={item} onClick={ir(() => setGerenciando(true))}><IconeNomeado nome="pessoa" className="mr-2 inline-block size-5 align-[-4px]" />Gerenciar conta</button>
+              <button className={item} onClick={ir(() => abrirNoApp("ajustes", "dispositivos"))}><IconeNomeado nome="dispositivos" className="mr-2 inline-block size-5 align-[-4px]" />Meus dispositivos conectados</button>
+              <button className={item} onClick={ir(() => abrirNoApp("ajustes"))}><IconeNomeado nome="controles" className="mr-2 inline-block size-5 align-[-4px]" />Configurações</button>
+              <button className={`${item} text-rose-300`} onClick={ir(() => void sair())}><IconeNomeado nome="sair" className="mr-2 inline-block size-5 align-[-4px]" />Sair</button>
             </>
           ) : (
             <div className="space-y-3 p-3 text-center">

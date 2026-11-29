@@ -49,7 +49,7 @@ import java.util.Locale
 internal fun MainActivity.enviarRelatorioDeErros(manual: Boolean) {
     if (!manual && !Registro.deveEnviar(this)) return
     if (manual && Registro.pendentes(this).isEmpty()) {
-        Toast.makeText(this, "Nenhum erro anotado desde o último relatório. 👏", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Nenhum erro anotado desde o último relatório.", Toast.LENGTH_SHORT).show()
         return
     }
     Thread {

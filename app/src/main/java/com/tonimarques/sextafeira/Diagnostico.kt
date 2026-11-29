@@ -95,11 +95,11 @@ object Diagnostico {
             val tempo = System.currentTimeMillis() - inicio
             val ok = codigo in 200..299
             val detalhe = if (ok) resumoSucesso(texto) else resumoErro(texto)
-            "${if (ok) "✅" else "❌"} $nome: HTTP $codigo em ${tempo} ms" +
+            "${if (ok) "OK" else "FALHOU"} · $nome: HTTP $codigo em ${tempo} ms" +
                 if (detalhe.isNotBlank()) "\n   $detalhe" else ""
         } catch (e: Exception) {
             val tempo = System.currentTimeMillis() - inicio
-            "❌ $nome: falhou após ${tempo} ms\n   ${e.javaClass.simpleName}: ${e.message.orEmpty().take(150)}"
+            "FALHOU · $nome: falhou após ${tempo} ms\n   ${e.javaClass.simpleName}: ${e.message.orEmpty().take(150)}"
         } finally {
             conexao?.disconnect()
         }

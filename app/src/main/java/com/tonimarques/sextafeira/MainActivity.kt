@@ -1230,7 +1230,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 }
                 decisao.nome == "log_erros" -> {
                     val n = Registro.log(this).size
-                    responder(if (n == 0) "Nenhum erro em aberto. 👏" else "$n ${if (n == 1) "erro em aberto" else "erros em aberto"}. Mostrei na tela.")
+                    responder(if (n == 0) "Nenhum erro em aberto." else "$n ${if (n == 1) "erro em aberto" else "erros em aberto"}. Mostrei na tela.")
                     mostrarLog()
                 }
                 decisao.nome == "limpar_erros" -> limparLogDeErros()

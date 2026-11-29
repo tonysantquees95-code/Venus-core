@@ -1051,7 +1051,7 @@ class CaixaActivity : TelaBase() {
             cartao.addView(TextView(this).apply { text = Caderninho.prazoEmTexto(f, agora) + " · " + (if (f.viaPix) "Pix" else "dinheiro"); textSize = 13f; setTextColor(corPrazo) })
             cartao.addView(TextView(this).apply { text = f.linhas.joinToString(", ") { "${it.quantidade}x ${it.nome}" }; textSize = 12.5f; setTextColor(apagado); maxLines = 2; setPadding(0, dp(2), 0, 0) })
             if (f.pagoNoLink) cartao.addView(TextView(this).apply {
-                text = "✅ Pagamento recebido pelo link" + (if (f.linkForma.isNotBlank()) " (${f.linkForma})" else "") + ". Confirme para dar baixa e agradecer."
+                text = "Pagamento recebido pelo link" + (if (f.linkForma.isNotBlank()) " (${f.linkForma})" else "") + ". Confirme para dar baixa e agradecer."
                 textSize = 13f; setTextColor(verde); setPadding(0, dp(8), 0, 0)
             })
             else if (f.temLink) cartao.addView(TextView(this).apply { text = "Link de pagamento enviado · aguardando o cliente pagar"; textSize = 12.5f; setTextColor(apagado); setPadding(0, dp(6), 0, 0) })

@@ -139,6 +139,17 @@ export function IconeAjustes(props: SVGProps<SVGSVGElement>) {
 
 /** Ícones das barras laterais (Ajustes e Minha empresa), escolhidos por nome e seguindo o pacote ativo. */
 const CAMINHOS: Record<string, string> = {
+  brilho: "M12 3l2 6 6 3-6 2-2 7-2-7-6-2 6-3z",
+  sacola: "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2",
+  atualizar: "M19 12a7 7 0 1 1-2-5M19 4v4h-4",
+  sino: "M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4",
+  pessoa: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7",
+  controles: "M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4",
+  computador: "M3 5h18v11H3zM9 20h6M12 16v4",
+  sair: "M10 4H5v16h5M14 8l4 4-4 4M18 12H9",
+  mais: "M12 5v14M5 12h14",
+  certo: "M4 12.5l5 5L20 6.5",
+  enviar: "M12 15V4M8 8l4-4 4 4M5 13v7h14v-7",
   aparencia: "M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.2-.9-1.5-.9-2.6 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8zM7.5 12h.01M9.5 8h.01M14.5 8h.01",
   voz: "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6",
   conexoes: "M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 8H6M9.5 19.5h.01M16.5 19.5h.01",

@@ -226,10 +226,10 @@ internal fun MainActivity.limparAnexos() {
 
 internal fun MainActivity.iconeDoArquivo(nome: String, mime: String) = when {
     mime == "application/pdf" -> "PDF"
-    mime.startsWith("audio/") -> "🎧"
-    nome.endsWith(".xlsx", true) || nome.endsWith(".csv", true) -> "📊"
-    nome.endsWith(".pptx", true) -> "📽"
-    else -> "📄"
+    mime.startsWith("audio/") -> "SOM"
+    nome.endsWith(".xlsx", true) || nome.endsWith(".csv", true) -> "XLS"
+    nome.endsWith(".pptx", true) -> "PPT"
+    else -> "DOC"
 }
 
 /** O quadradinho do anexo: miniatura da foto (ou ícone do arquivo), nome embaixo e um × para tirar. */
@@ -362,7 +362,7 @@ internal fun MainActivity.desenharAnexos(itens: List<Pair<String, String>>, text
             }
         } else {
             TextView(this).apply {
-                text = iconeDoArquivo(nome, mime) + "\n" + nome.substringAfterLast('.', "").uppercase().take(4)
+                text = nome.substringAfterLast('.', "").uppercase().take(4).ifBlank { iconeDoArquivo(nome, mime) }
                 gravity = Gravity.CENTER
                 textSize = 11f
                 setTextColor(Color.WHITE)
@@ -509,7 +509,11 @@ internal fun MainActivity.abrirDocumento(uri: Uri, avisado: Boolean = false) {
                 documentosAbertos = listOf(doc)
                 documentoQuando = System.currentTimeMillis()
                 conversaDocumento.clear()
-                adicionarMensagem("📎 ${doc.nome}", true)
+                // o "📎 " fica só no texto guardado (é a marca que reabre o anexo); na tela vai o ícone da Vênus
+                val balao = adicionarMensagem("📎 ${doc.nome}", true)
+                balao.text = doc.nome
+                balao.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_anexar, 0, 0, 0)
+                balao.compoundDrawablePadding = dp(8)
                 responder(analise.resumo + " Pode me perguntar sobre ${if (doc.tipoFalado == "áudio") "o áudio" else "o arquivo"}.")
                 oferecerAcoesDoDocumento(doc, analise)
             }

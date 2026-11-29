@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { botaoPrimario, botaoSuave } from "../ajustes/Controles";
 import { aceitarTermos, marcarTourVisto, marcarVisto, PERMISSOES, ROTULO, TERMOS, TOUR, ultimoId, type Novidade } from "./dados";
+import { IconeNomeado } from "../components/Icones";
 
 const BASE = "mx-auto flex min-h-0 w-full max-w-lg flex-1 flex-col px-5 pb-4 pt-6";
 
@@ -29,7 +30,7 @@ export function Tour({ aoTerminar, rotuloFinal = "Continuar", aoFechar }: { aoTe
     <div className="flex min-h-0 flex-1 flex-col" onTouchStart={(e) => { inicio.current = e.touches[0]!.clientX; }} onTouchEnd={(e) => { if (inicio.current === null) return; const dx = e.changedTouches[0]!.clientX - inicio.current; inicio.current = null; if (Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1); }}>
       <div className="flex justify-end">{aoFechar ? <button onClick={aoFechar} aria-label="Fechar" className="text-xl text-suave">✕</button> : <button onClick={aoTerminar} className="text-sm text-suave underline">Pular</button>}</div>
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 overflow-y-auto text-center">
-        <div className="rounded-2xl border border-borda bg-painel grid h-24 w-24 place-items-center text-5xl" aria-hidden>{p.icone}</div>
+        <div className="rounded-2xl border border-borda bg-painel grid h-24 w-24 place-items-center text-venus" aria-hidden><IconeNomeado nome={p.icone} className="h-12 w-12" /></div>
         <h1 className="text-2xl font-black">{p.titulo}</h1>
         <p className="text-suave">{p.texto}</p>
         {p.como && <ul className="rounded-2xl border border-borda bg-painel w-full space-y-2 p-4 text-left text-sm">{p.como.map((c) => <li key={c}>› {c}</li>)}</ul>}
@@ -47,7 +48,7 @@ function Permissoes({ aoVoltar, aoContinuar }: { aoVoltar: () => void; aoContinu
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       <div><h1 className="text-2xl font-black">Permissões</h1><p className="mt-1 text-sm text-suave">A Vênus pede o mínimo. Veja o que é usado e por quê:</p></div>
-      <ul className="min-h-0 flex-1 space-y-3 overflow-y-auto">{PERMISSOES.map((p) => <li key={p.titulo} className="rounded-2xl border border-borda bg-painel p-4"><b>{p.icone} {p.titulo}</b><p className="mt-1 text-sm text-suave">{p.texto}</p></li>)}</ul>
+      <ul className="min-h-0 flex-1 space-y-3 overflow-y-auto">{PERMISSOES.map((p) => <li key={p.titulo} className="rounded-2xl border border-borda bg-painel p-4"><b className="flex items-center gap-2"><IconeNomeado nome={p.icone} className="size-5 shrink-0 text-venus" />{p.titulo}</b><p className="mt-1 text-sm text-suave">{p.texto}</p></li>)}</ul>
       <div className="flex gap-3"><button onClick={aoVoltar} className={botaoSuave}>‹ Voltar</button><button onClick={aoContinuar} className={`${botaoPrimario} flex-1`}>Continuar</button></div>
     </div>
   );

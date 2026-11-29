@@ -160,7 +160,7 @@ internal fun MainActivity.programarPost(args: Map<String, Any>) {
     f.cartao("Quando")
     lateinit var horario: TextView
     fun mostrarHorario() {
-        horario.text = "🗓  " + Lembretes.quandoFalado(quando).replaceFirstChar { it.uppercase() }
+        horario.text = Lembretes.quandoFalado(quando).replaceFirstChar { it.uppercase() }
     }
     horario = f.botao("") {
         val c = java.util.Calendar.getInstance().apply { timeInMillis = quando }

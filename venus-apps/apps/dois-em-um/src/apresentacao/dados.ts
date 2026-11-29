@@ -12,21 +12,21 @@ export type TipoNovidade = "novo" | "melhoria" | "correcao";
 export interface Novidade { id: number; data: string; tipo: TipoNovidade; titulo: string; texto: string }
 
 export const TOUR: PassoDoTour[] = [
-  { icone: "✨", titulo: "Bem-vinda à Vênus", texto: "A assistente da sua loja: conversa com você, cuida do robô de atendimento e ajuda a vender.", como: ["Passe as telas para conhecer as funções.", "Você pode rever esta apresentação em Ajustes › Sobre a Vênus."] },
-  { icone: "💬", titulo: "Chat", texto: "Peça o que precisar: preços, estoque, ideias de post, contas, lembretes. Dá para falar em voz alta ou digitar.", como: ["Toque no microfone para falar.", "As conversas ficam na gaveta à esquerda."] },
-  { icone: "🤖", titulo: "Robô de atendimento", texto: "O robô responde os clientes no WhatsApp Business com as informações da sua loja, e você acompanha tudo.", como: ["Ligue e desligue o robô na aba Robô.", "Você continua responsável pelo que a loja envia."] },
-  { icone: "🏪", titulo: "Minha loja", texto: "Produtos, vendas, clientes, canais de venda e marketing num lugar só.", como: ["Conecte a sua loja, o Mercado Pago e a Meta em Ajustes.", "As chaves ficam guardadas no seu aparelho."] },
-  { icone: "🛍️", titulo: "Crie a sua loja", texto: "Ainda não tem loja? A Vênus te guia: nicho, nome, logo e cores. Quem já tem site só informa o endereço.", como: ["Aparece logo depois do login e dá para pular qualquer etapa.", "Refaça quando quiser em Minha loja › Identidade da loja."] },
-  { icone: "📅", titulo: "Agenda e site do seu negócio", texto: "Para quem atende com hora marcada, o cliente agenda por um link e a equipe vê a agenda no celular. E qualquer negócio pode criar o site em Criar meu site.", como: ["Em Minha loja › Agenda de serviços e Criar meu site.", "Os avisos de nova marcação chegam no celular, sem WhatsApp oficial."] },
-  { icone: "🧾", titulo: "Recibos e etiquetas", texto: "Recibo, notinha e etiqueta de envio com o nome e o logo da sua loja, para mandar no WhatsApp, salvar em PDF ou imprimir. Sem valor fiscal.", como: ["Em Minha loja › Recibos e etiquetas.", "No plano grátis são 15 por mês; nos pagos, sem limite."] },
-  { icone: "🎨", titulo: "Seu jeito", texto: "Mude cores, orbe e ícones; tudo acompanha você nos outros aparelhos.", como: ["Em Ajustes › Tema, cores e orbe."] },
-  { icone: "🔄", titulo: "Sempre atualizada", texto: "A Vênus se atualiza pelo canal oficial e mostra o que mudou depois de cada atualização.", como: ["Em Ajustes você confere se há versão nova."] },
+  { icone: "brilho", titulo: "Bem-vinda à Vênus", texto: "A assistente da sua loja: conversa com você, cuida do robô de atendimento e ajuda a vender.", como: ["Passe as telas para conhecer as funções.", "Você pode rever esta apresentação em Ajustes › Sobre a Vênus."] },
+  { icone: "conversas", titulo: "Chat", texto: "Peça o que precisar: preços, estoque, ideias de post, contas, lembretes. Dá para falar em voz alta ou digitar.", como: ["Toque no microfone para falar.", "As conversas ficam na gaveta à esquerda."] },
+  { icone: "respostas", titulo: "Robô de atendimento", texto: "O robô responde os clientes no WhatsApp Business com as informações da sua loja, e você acompanha tudo.", como: ["Ligue e desligue o robô na aba Robô.", "Você continua responsável pelo que a loja envia."] },
+  { icone: "loja", titulo: "Minha loja", texto: "Produtos, vendas, clientes, canais de venda e marketing num lugar só.", como: ["Conecte a sua loja, o Mercado Pago e a Meta em Ajustes.", "As chaves ficam guardadas no seu aparelho."] },
+  { icone: "sacola", titulo: "Crie a sua loja", texto: "Ainda não tem loja? A Vênus te guia: nicho, nome, logo e cores. Quem já tem site só informa o endereço.", como: ["Aparece logo depois do login e dá para pular qualquer etapa.", "Refaça quando quiser em Minha loja › Identidade da loja."] },
+  { icone: "agenda", titulo: "Agenda e site do seu negócio", texto: "Para quem atende com hora marcada, o cliente agenda por um link e a equipe vê a agenda no celular. E qualquer negócio pode criar o site em Criar meu site.", como: ["Em Minha loja › Agenda de serviços e Criar meu site.", "Os avisos de nova marcação chegam no celular, sem WhatsApp oficial."] },
+  { icone: "recibo", titulo: "Recibos e etiquetas", texto: "Recibo, notinha e etiqueta de envio com o nome e o logo da sua loja, para mandar no WhatsApp, salvar em PDF ou imprimir. Sem valor fiscal.", como: ["Em Minha loja › Recibos e etiquetas.", "No plano grátis são 15 por mês; nos pagos, sem limite."] },
+  { icone: "aparencia", titulo: "Seu jeito", texto: "Mude cores, orbe e ícones; tudo acompanha você nos outros aparelhos.", como: ["Em Ajustes › Tema, cores e orbe."] },
+  { icone: "atualizar", titulo: "Sempre atualizada", texto: "A Vênus se atualiza pelo canal oficial e mostra o que mudou depois de cada atualização.", como: ["Em Ajustes você confere se há versão nova."] },
 ];
 
 export const PERMISSOES: { icone: string; titulo: string; texto: string }[] = [
-  { icone: "🌐", titulo: "Internet", texto: "Para falar com a inteligência artificial, a sua loja e o seu Vetorial ID." },
-  { icone: "🎤", titulo: "Microfone (opcional)", texto: "Só quando você toca no microfone para falar com a Vênus. O áudio é usado para virar texto e não fica guardado." },
-  { icone: "🔔", titulo: "Notificações (opcional)", texto: "Para avisar de pedidos, estoque baixo e lembretes. Você liga e desliga em Ajustes." },
+  { icone: "site", titulo: "Internet", texto: "Para falar com a inteligência artificial, a sua loja e o seu Vetorial ID." },
+  { icone: "voz", titulo: "Microfone (opcional)", texto: "Só quando você toca no microfone para falar com a Vênus. O áudio é usado para virar texto e não fica guardado." },
+  { icone: "sino", titulo: "Notificações (opcional)", texto: "Para avisar de pedidos, estoque baixo e lembretes. Você liga e desliga em Ajustes." },
 ];
 
 export const TERMOS: { titulo: string; texto: string }[] = [
@@ -76,6 +76,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 54, data: "2026-11-28", tipo: "novo", titulo: "Aceita Pix e aceita cartão", texto: "O resumo das regras de venda mostra quando a loja não aceita Pix ou cartão. A escolha é feita no celular, em Regras de venda." },
   { id: 55, data: "2026-11-28", tipo: "melhoria", titulo: "Ideias de post sem repetição", texto: "As ideias novas alternam o assunto, vêm com 5 hashtags e as muito parecidas ficam de fora. Cada uma mostra se é oferta, dica, pergunta, bastidor ou produto, e avisa quando parece com um post já programado no celular." },
   { id: 56, data: "2026-11-29", tipo: "melhoria", titulo: "Criar meu site, um caminho só", texto: "Agora existe um único Criar meu site, em Minha loja: 5 modelos com catálogo de exemplo, logo, cores e pedido no WhatsApp. Você confere preços, itens e fotos e publica. Sites feitos antes continuam no ar, e o criador mostra o caminho para editá-los." },
+  { id: 57, data: "2026-11-29", tipo: "melhoria", titulo: "Ícones no lugar dos emojis", texto: "As telas da Vênus agora usam ícones no mesmo visual do app, no lugar dos emojis. As mensagens enviadas aos clientes continuam iguais." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

@@ -4,8 +4,9 @@ import { ErroId, type AparelhoDaConta, type Licenca, type ListaDeAparelhos } fro
 import { useId } from "../id/IdProvider";
 import { botaoPrimario, botaoSuave, campo } from "./Controles";
 import { haQuantoTempo, NOMES_DE_PLATAFORMA } from "./logica";
+import { IconeNomeado } from "../components/Icones";
 
-const ICONE: Record<string, string> = { android: "🤖", ios: "📱", windows: "🖥️", mac: "💻", web: "🌐" };
+const ICONE: Record<string, string> = { android: "dispositivos", ios: "dispositivos", windows: "computador", mac: "computador", web: "site" };
 
 /** Entrar ou criar conta, com o aviso inteligente de aparelhos (3 vinculados, 2 ativos). */
 /** Recuperar a senha sem e-mail: e-mail → escolhe 6 números ou pergunta secreta → senha nova. */
@@ -257,7 +258,7 @@ export function ContaLogada() {
       )}
       {verPlanos && (
         <div className="space-y-3 rounded-2xl border border-white/10 p-3">
-          {lic?.promocao && <p className="rounded-2xl bg-emerald-500/15 p-3 text-emerald-200">🎉 Promoção de lançamento: a suíte completa por {reais(lic.promocao.precoCentavos)}/mês. Quem assina até {new Date(lic.promocao.fim).toLocaleDateString("pt-BR")} mantém esse preço por {lic.promocao.meses} meses.</p>}
+          {lic?.promocao && <p className="rounded-2xl bg-emerald-500/15 p-3 text-emerald-200">Promoção de lançamento: a suíte completa por {reais(lic.promocao.precoCentavos)}/mês. Quem assina até {new Date(lic.promocao.fim).toLocaleDateString("pt-BR")} mantém esse preço por {lic.promocao.meses} meses.</p>}
           <p className="font-semibold">1. Escolha o plano</p>
           <div className="grid gap-2" role="radiogroup" aria-label="Plano">
             {planos.map((p) => (
@@ -317,7 +318,7 @@ export function MeusDispositivos() {
       <ul className="space-y-2">
         {lista?.dispositivos.map((d) => (
           <li key={d.id} className="flex items-center gap-3 rounded-2xl bg-black/25 p-3">
-            <span className="text-2xl" aria-hidden>{ICONE[d.plataforma] ?? "📱"}</span>
+            <span className="text-venus" aria-hidden><IconeNomeado nome={ICONE[d.plataforma] ?? "dispositivos"} className="size-6" /></span>
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold">{d.nome}{d.atual && <span className="ml-2 rounded-full bg-venus/20 px-2 py-0.5 text-xs text-venus">este aparelho</span>}</p>
               <p className="text-xs text-suave">{d.ativo ? "Ativo agora" : `Visto ${haQuantoTempo(d.ultimo)}`}</p>

@@ -326,7 +326,7 @@ export function StoriesDoDia() {
         {atuais.map((s, k) => (
           <Cartao key={k} id={`story-${k}`} titulo={`${s.periodo === "manha" ? "Manhã" : "Tarde"}${s.titulo ? ` · ${s.titulo}` : ""}`}>
             <p className="whitespace-pre-wrap text-sm">{s.texto}</p>
-            {s.enquete && <p className="mt-2 rounded-xl bg-white/10 p-3 text-sm">📊 Enquete: {s.enquete}</p>}
+            {s.enquete && <p className="mt-2 rounded-xl bg-white/10 p-3 text-sm">Enquete: {s.enquete}</p>}
             <div className="mt-3 flex gap-2"><BotaoCopiar texto={s.texto} />{s.enquete && <BotaoCopiar texto={s.enquete} rotulo="Copiar enquete" />}</div>
           </Cartao>
         ))}
@@ -350,7 +350,7 @@ function StoriesDoCelularBloco() {
             <li key={k} className="rounded-xl bg-white/5 p-3">
               <span className="font-medium">{f.titulo || f.tipo}</span>
               <p className="whitespace-pre-wrap text-suave">{f.texto}</p>
-              {f.enquete && <p className="mt-1 text-xs">📊 {f.enquete}</p>}
+              {f.enquete && <p className="mt-1 text-xs">{f.enquete}</p>}
             </li>
           ))}
         </ul>
