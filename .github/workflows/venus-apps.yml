@@ -54,7 +54,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: Chave pública do selo de licença (embutida no aplicativo)
         shell: bash
         run: |
