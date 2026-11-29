@@ -74,7 +74,7 @@ internal object Novidades {
         Item(55, "2026-11-28", "novo", "Programar várias ideias de uma vez", "Nas Ideias de post há os botões Programar todas e Selecionar. A Vênus espalha as datas (no máximo 1 post no feed e 1 story por dia, o mesmo produto só depois de 7 dias, 1 oferta a cada 3 posts) e deixa de fora as ideias parecidas, dizendo o motivo. Nada é programado antes de você revisar e confirmar. As legendas das ideias saem com 5 hashtags ligadas ao post."),
         Item(56, "2026-11-29", "melhoria", "Criar meu site, um caminho só", "Agora existe um único Criar meu site, em Minha loja: 5 modelos com catálogo de exemplo, logo, cores e pedido no WhatsApp. Você confere preços, itens e fotos e publica. Sites feitos antes continuam no ar, e o criador mostra o caminho para editá-los."),
         Item(57, "2026-11-29", "melhoria", "Ícones no lugar dos emojis", "As telas da Vênus agora usam ícones e textos no mesmo visual do app, no lugar dos emojis. As mensagens enviadas aos clientes continuam iguais."),
-        Item(58, "2026-11-29", "melhoria", "Visual novo", "A marca da Vênus fica no canto de cima, com o botão do menu logo abaixo, e aparece discreta no fundo. O menu agora é de vidro, e a conversa continua abrindo primeiro.")
+        Item(58, "2026-11-29", "melhoria", "Visual novo", "O logo da Vênus fica no canto de cima, com o botão do menu logo abaixo, e o menu ganhou o visual novo. A conversa continua abrindo primeiro, com o orbe em movimento.")
     )
 
     fun rotulo(tipo: String): String = when (tipo) { "novo" -> "Novo"; "melhoria" -> "Melhorou"; "correcao" -> "Corrigido"; else -> tipo }

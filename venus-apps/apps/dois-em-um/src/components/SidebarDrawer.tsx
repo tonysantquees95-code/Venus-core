@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
 import { useConversas } from "../sessao/ConversasProvider";
 import { agrupar } from "../sessao/logica";
 import { IconeAjustes, IconeChat, IconeEmpresa, IconeLixeira, IconeMais, IconeRobo, IconeTema } from "./Icones";
+import { HolographicOrb } from "../theming";
 import { BarraSuite } from "./BarraSuite";
 import type { Tela } from "../tipos";
 
@@ -78,7 +79,7 @@ export function SidebarDrawer({ aberto, aoFechar, aoNavegar, aoIr, roboLigado }:
       >
         {/* menu padrão da suíte (modelo: Painel Dev); o histórico de conversas fica dentro dele */}
         <BarraSuite
-          nome="Vênus" sub="Vetorial Tech" logo={<img src="./marca.svg" alt="" aria-hidden className="size-10" />}
+          nome="Vênus" sub="Vetorial Tech" logo={aberto ? <HolographicOrb tamanho={44} /> : null}
           aba="chat" ir={(id) => (id === "chat" ? aoNavegar() : aoIr(id as Tela))} aoFechar={aoFechar} className="barra-gaveta"
           itens={[
             { id: "chat", rotulo: "Conversa", icone: <IconeChat width={19} height={19} /> },
