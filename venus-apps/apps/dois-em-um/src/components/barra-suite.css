@@ -1,0 +1,48 @@
+/* Menu padrão da suíte: vidro + trilho de atalhos; o item escolhido se une ao trilho. Copiado do Painel Dev (barra.css).
+   Cores: --color-neon (destaque), --color-texto, --color-suave e --color-borda do tema do app. */
+:root { --trilho: #121c31; }
+.barra { display: flex; flex: none; border: 1px solid #3a5688; border-radius: 24px; overflow: hidden; }
+.barra-menu { display: flex; flex-direction: column; width: 226px; min-width: 0; background: linear-gradient(175deg, #2d62a866, #0e1526b3 55%, #0a0d14d9); backdrop-filter: blur(18px); }
+.barra-lista { flex: 1; min-height: 0; overflow: hidden auto; padding: 2px 0 8px 10px; scrollbar-width: none; }
+.barra-titulo { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-suave); padding: 8px 12px 3px; }
+.barra-item { position: relative; display: flex; align-items: center; gap: 11px; width: calc(100% - 10px); min-height: 40px; margin: 3px 0; padding: 0 12px; border-radius: 99px; border: 1px solid #ffffff12; background: #ffffff0b; text-align: left; font-size: 14px; }
+.barra-item:hover { background: #ffffff17; }
+.barra-item .nome { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra-item[aria-current="page"] { width: 100%; border-color: transparent; border-radius: 99px 0 0 99px; background: var(--trilho); color: var(--color-neon); font-weight: 700; outline-offset: -3px; }
+.barra-item[aria-current="page"]::before, .barra-item[aria-current="page"]::after { content: ""; position: absolute; right: 0; width: 16px; height: 16px; pointer-events: none; }
+.barra-item[aria-current="page"]::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent 15.5px, var(--trilho) 16px); }
+.barra-item[aria-current="page"]::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent 15.5px, var(--trilho) 16px); }
+.barra-trilho { display: flex; flex: none; flex-direction: column; align-items: center; gap: 10px; width: 76px; padding: 12px 5px; overflow-y: auto; scrollbar-width: none; background: var(--trilho); }
+.atalho { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; font-size: 10px; line-height: 1.2; text-align: center; color: var(--color-suave); }
+.atalho i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 15px; border: 1px solid var(--color-borda); background: #ffffff0f; color: var(--color-texto); }
+.atalho:first-of-type i { border: 0; background: linear-gradient(135deg, var(--color-neon), var(--color-magenta, var(--color-venus, #a78bfa))); color: #04101c; }
+.vertical { margin-top: auto; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: #8296bb; }
+.recolhida .barra-menu { width: 66px; }
+.recolhida .barra-topo { flex-direction: column; padding-inline: 6px; }
+.recolhida .barra-topo .marca, .recolhida .nome, .recolhida .barra-titulo, .recolhida .barra-pe { display: none; }
+.recolhida .barra-item { justify-content: center; padding: 0; }
+@media (max-height: 820px) and (min-width: 768px) { .barra-item { min-height: 34px; margin: 2px 0; } .barra-titulo { padding-top: 5px; } }
+@media (max-height: 560px) { .barra-trilho .vertical { display: none; } }
+/* área sem atalhos: o trilho vira só uma faixa fina com o nome */
+.sem-atalhos .barra-trilho { width: 28px; padding-inline: 0; }
+
+
+.barra { background: #080c18d9; box-shadow: 0 14px 40px rgb(0 0 0 / .35); }
+.barra-topo { display: flex; align-items: center; gap: 8px; padding: 12px 10px 6px; }
+.barra-topo .marca { min-width: 0; flex: 1; line-height: 1.25; }
+.barra-nome { font-size: 14px; font-weight: 600; }
+.barra-sub { font-size: 11px; color: var(--color-suave); }
+.barra-redondo { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 99px; border: 1px solid var(--color-borda); background: #ffffff0d; }
+.barra-busca { flex: none; margin: 4px 10px; min-height: 36px; border-radius: 99px; border: 1px solid var(--color-borda); background: #ffffff0d; padding: 0 12px; font-size: 14px; color: var(--color-texto); width: calc(100% - 20px); min-width: 0; }
+.barra-pe { border-top: 1px solid var(--color-borda); padding: 8px 12px; font-size: 11px; color: var(--color-suave); }
+.barra-item svg { flex: none; }
+.barra-item, .atalho i, .barra-redondo { transition: transform .14s cubic-bezier(.34, 1.56, .64, 1), background-color .2s; }
+.barra-item:active, .atalho:active i, .barra-redondo:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) { .barra-item, .atalho i, .barra-redondo { transition: none; } }
+
+/* coluna fixa (tablet e computador) e gaveta (celular), sempre entre as barras do Android */
+.barra-fixa { position: sticky; top: 8px; height: calc(100dvh - 16px); margin: 8px 0 8px 8px; }
+.barra-gaveta { position: absolute; left: 8px; top: calc(env(safe-area-inset-top) + 8px); bottom: calc(env(safe-area-inset-bottom) + 8px); max-width: calc(100vw - 16px); }
+.barra-gaveta .barra-menu { width: min(226px, calc(100vw - 92px)); }
+/* cores do tema da Vênus */
+:root { --color-neon: var(--color-venus); --color-magenta: var(--color-robo); }

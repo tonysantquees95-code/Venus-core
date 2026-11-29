@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
 import { useConversas } from "../sessao/ConversasProvider";
 import { agrupar } from "../sessao/logica";
-import { IconeAjustes, IconeChat, IconeEmpresa, IconeFechar, IconeLixeira, IconeMais, IconeRobo, IconeTema } from "./Icones";
+import { IconeAjustes, IconeChat, IconeEmpresa, IconeLixeira, IconeMais, IconeRobo, IconeTema } from "./Icones";
+import { BarraSuite } from "./BarraSuite";
 import type { Tela } from "../tipos";
 
 interface Props {
@@ -18,7 +19,7 @@ interface Props {
 export function SidebarDrawer({ aberto, aoFechar, aoNavegar, aoIr, roboLigado }: Props) {
   const { ativa, historico, novaConversa, abrir, excluir, apagarHistorico } = useConversas();
   const [confirmar, setConfirmar] = useState<string | null>(null); // id, ou "tudo"
-  const botaoNova = useRef<HTMLButtonElement>(null);
+  const gaveta = useRef<HTMLElement>(null);
   const toqueX = useRef<number | null>(null);
   const grupos = useMemo(() => agrupar(historico), [historico]);
 
@@ -31,7 +32,7 @@ export function SidebarDrawer({ aberto, aoFechar, aoNavegar, aoIr, roboLigado }:
     const origem = document.activeElement as HTMLElement | null;
     const rolagem = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    botaoNova.current?.focus();
+    gaveta.current?.querySelector<HTMLButtonElement>(".atalho")?.focus();
     const aoTeclar = (e: KeyboardEvent) => e.key === "Escape" && aoFechar();
     document.addEventListener("keydown", aoTeclar);
     return () => {
@@ -66,49 +67,50 @@ export function SidebarDrawer({ aberto, aoFechar, aoNavegar, aoIr, roboLigado }:
         className={`fixed inset-0 z-30 bg-black/45 transition-opacity duration-300 ${aberto ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
       <aside
+        ref={gaveta}
         role="dialog"
         aria-modal="true"
         aria-label="Menu e histórico de conversas"
         aria-hidden={!aberto}
         onTouchStart={aoTocar}
         onTouchEnd={aoSoltar}
-        className={`fixed inset-y-0 left-0 z-40 flex w-[86vw] max-w-sm flex-col menu-vidro border-r border-borda pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]
-          shadow-2xl transition-[transform,visibility] duration-300 ease-out ${aberto ? "visible translate-x-0" : "invisible -translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-40 transition-[transform,visibility] duration-300 ease-out ${aberto ? "visible translate-x-0" : "invisible -translate-x-full"}`}
       >
-        <header className="flex items-center justify-between px-4 py-3">
-          <span className="font-semibold tracking-[0.3em] text-venus">VÊNUS</span>
-          <button type="button" onClick={aoFechar} aria-label="Fechar menu" className="grid size-10 place-items-center rounded-full text-suave hover:text-texto">
-            <IconeFechar />
-          </button>
-        </header>
-
-        <div className="px-4 pb-3">
-          <button
-            ref={botaoNova}
-            type="button"
-            onClick={iniciar}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-venus px-4 py-3.5 text-base font-semibold text-sobre-venus shadow-lg shadow-venus/30 active:scale-[0.98]"
-          >
-            <IconeMais width={22} height={22} />
-            Nova conversa
-          </button>
-        </div>
-
-        <nav aria-label="Atalhos do app" className="px-2 pb-2">
-          {([
-            ["robo", <IconeRobo key="r" className="size-5" />, "Vênus Robô", roboLigado ? "Ligado · respostas automáticas aos clientes" : "Respostas automáticas aos clientes"],
-            ["empresa", <IconeEmpresa key="e" className="size-5" />, "Minha loja", "Perfil, regras, Instagram, divulgação e vitrine"],
-            ["tema", <IconeTema key="t" className="size-5" />, "Aparência", "Cor, orbe e ícones"],
-            ["ajustes", <IconeAjustes key="a" className="size-5" />, "Ajustes", "Conta, plano, voz, segurança e apresentação"]
-          ] as const).map(([id, icone, titulo, sub]) => (
-            <button key={id} type="button" onClick={() => aoIr(id)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-white/5">
-              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-venus/15 text-venus">{icone}</span>
-              <span className="min-w-0"><b className="block text-sm">{titulo}</b><span className="block truncate text-xs text-suave">{sub}</span></span>
-            </button>
-          ))}
-        </nav>
-
-        <nav aria-label="Conversas salvas" className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
+        {/* menu padrão da suíte (modelo: Painel Dev); o histórico de conversas fica dentro dele */}
+        <BarraSuite
+          nome="Vênus" sub="Vetorial Tech" logo={<img src="./marca.svg" alt="" aria-hidden className="size-10" />}
+          aba="chat" ir={(id) => (id === "chat" ? aoNavegar() : aoIr(id as Tela))} aoFechar={aoFechar} className="barra-gaveta"
+          itens={[
+            { id: "chat", rotulo: "Conversa", icone: <IconeChat width={19} height={19} /> },
+            { id: "robo", rotulo: "Vênus Robô", icone: <IconeRobo className="size-5" /> },
+            { id: "empresa", rotulo: "Minha loja", icone: <IconeEmpresa className="size-5" /> },
+            { id: "tema", rotulo: "Aparência", icone: <IconeTema className="size-5" /> },
+            { id: "ajustes", rotulo: "Ajustes", icone: <IconeAjustes className="size-5" /> }
+          ]}
+          grupos={[["Assistente", ["chat", "robo"]], ["Negócio", ["empresa"]], ["Sistema", ["tema", "ajustes"]]]}
+          atalhos={[
+            { rotulo: "Nova conversa", icone: <IconeMais width={22} height={22} />, fazer: iniciar },
+            { rotulo: "Robô", icone: <IconeRobo className="size-5" />, fazer: () => aoIr("robo") },
+            { rotulo: "Minha loja", icone: <IconeEmpresa className="size-5" />, fazer: () => aoIr("empresa") }
+          ]}
+          rodape={<>
+            <div className="truncate">{roboLigado ? "Robô ligado: respondendo clientes" : "Robô desligado"}</div>
+            {historico.length > 0 && (
+              <div className="mt-1">
+            {confirmar === "tudo" ? (
+              <button type="button" onClick={() => { apagarHistorico(); setConfirmar(null); }} className="w-full rounded-xl bg-red-500/90 py-2 text-sm font-semibold text-white">
+                Toque de novo para apagar tudo
+              </button>
+            ) : (
+              <button type="button" onClick={() => setConfirmar("tudo")} className="w-full py-2 text-sm text-suave hover:text-texto">
+                Apagar todo o histórico
+              </button>
+            )}
+              </div>
+            )}
+          </>}
+        >
+          <section aria-label="Conversas salvas" className="pr-2">
           {grupos.length === 0 ? (
             <p className="px-3 py-6 text-center text-sm text-suave">Suas conversas aparecem aqui.</p>
           ) : (
@@ -154,21 +156,8 @@ export function SidebarDrawer({ aberto, aoFechar, aoNavegar, aoIr, roboLigado }:
               </section>
             ))
           )}
-        </nav>
-
-        {historico.length > 0 && (
-          <footer className="border-t border-borda px-4 py-3">
-            {confirmar === "tudo" ? (
-              <button type="button" onClick={() => { apagarHistorico(); setConfirmar(null); }} className="w-full rounded-xl bg-red-500/90 py-2 text-sm font-semibold text-white">
-                Toque de novo para apagar tudo
-              </button>
-            ) : (
-              <button type="button" onClick={() => setConfirmar("tudo")} className="w-full py-2 text-sm text-suave hover:text-texto">
-                Apagar todo o histórico
-              </button>
-            )}
-          </footer>
-        )}
+          </section>
+        </BarraSuite>
       </aside>
     </>
   );
