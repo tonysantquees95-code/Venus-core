@@ -151,7 +151,7 @@ object Documentos {
         return c.copy(feitos = c.feitos + chave(tipo, numero))
     }
 
-    /** No plano pago o documento sai sem a marca da Vênus no rodapé. */
+    /** No plano pago o documento sai sem a marca da Valenial AI no rodapé. */
     fun comMarca(semLimite: Boolean): Boolean = !semLimite
 
     /** Texto de uso para a tela. */

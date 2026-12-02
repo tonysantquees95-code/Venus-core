@@ -4,8 +4,8 @@ import android.content.Context
 import org.json.JSONObject
 
 /**
- * Respostas prontas para o Instagram, escritas pela Vênus da loja (que conhece produtos e regras do site).
- * O robô faz à Vênus da loja as perguntas que as clientes mais mandam e guarda cada resposta, para você colar
+ * Respostas prontas para o Instagram, escritas pela Valenial AI da loja (que conhece produtos e regras do site).
+ * O robô faz à Valenial AI da loja as perguntas que as clientes mais mandam e guarda cada resposta, para você colar
  * nas ferramentas oficiais do Instagram: "Perguntas frequentes" (até 4) e "Respostas salvas" (com atalho).
  * Assim o Instagram responde pelo jeito oficial e o robô não precisa ler as notificações do Direct.
  */
@@ -14,7 +14,7 @@ object Respostas {
     /** [faq] = entra nas 4 perguntas frequentes do Direct (a pergunta aparece para a cliente tocar). */
     data class Modelo(val id: String, val atalho: String, val pergunta: String, val faq: Boolean)
 
-    /** [conferir] = a Vênus da loja passaria essa conversa para vocês; leia antes de usar. */
+    /** [conferir] = a Valenial AI da loja passaria essa conversa para vocês; leia antes de usar. */
     data class Pronta(val modelo: Modelo, val texto: String, val editada: Boolean, val conferir: Boolean)
 
     data class Gerada(val texto: String, val conferir: Boolean)
@@ -64,17 +64,17 @@ object Respostas {
     }
 
     /**
-     * Bloqueante: pergunta à Vênus da loja e devolve o texto pronto (null = ela não mandou texto).
+     * Bloqueante: pergunta à Valenial AI da loja e devolve o texto pronto (null = ela não mandou texto).
      * Cada pergunta vai com um remetente próprio para não misturar as conversas.
      */
     fun gerar(ctx: Context, m: Modelo): Gerada? {
-        // pagamento, frete, retirada, embalagem, trocas e horário: direto das regras que o dono preencheu na Vênus
+        // pagamento, frete, retirada, embalagem, trocas e horário: direto das regras que o dono preencheu na Valenial AI
         RegrasDaVenus.ler(ctx)?.respostas?.get(m.id)?.let { return Gerada(it, false) }
         val r = Robo.perguntar(ctx, Robo.INSTAGRAM, "Respostas prontas (${m.id})", m.pergunta, teste = true)
         return juntar(r.mensagens)?.let { Gerada(it, r.humano) }
     }
 
-    /** As mensagens da Vênus viram um texto só, sem sobras de formatação; null se vier vazio. */
+    /** As mensagens da Valenial AI viram um texto só, sem sobras de formatação; null se vier vazio. */
     fun juntar(mensagens: List<String>): String? {
         val t = mensagens.map { it.trim() }.filter { it.isNotEmpty() }.joinToString("\n\n")
             .replace(Regex("\\*\\*(.+?)\\*\\*"), "$1")

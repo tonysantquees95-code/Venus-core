@@ -3,7 +3,7 @@ import type { Automacao, EventoRobo } from "../tipos";
 import { usePersistido } from "./usePersistido";
 
 const AUTOMACOES_INICIAIS: Automacao[] = [
-  { id: "whatsapp", nome: "Responder clientes", descricao: "Atende mensagens do WhatsApp com a Vênus.", ativa: true },
+  { id: "whatsapp", nome: "Responder clientes", descricao: "Atende mensagens do WhatsApp com a Valenial AI.", ativa: true },
   { id: "estoque", nome: "Alerta de estoque", descricao: "Avisa quando um produto está acabando.", ativa: true },
   { id: "cobranca", nome: "Cobrança por link", descricao: "Envia o link e dá baixa quando pagar.", ativa: false },
   { id: "instagram", nome: "Posts no Instagram", descricao: "Publica o catálogo no automático.", ativa: false }

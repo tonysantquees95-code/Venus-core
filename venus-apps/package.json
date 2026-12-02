@@ -2,7 +2,7 @@
   "name": "venus",
   "version": "1.0.0",
   "private": true,
-  "description": "Vênus (apps web, PWA e APK): Dois em Um, assistente e Vênus Robô. Isolado da loja e do app Kotlin.",
+  "description": "Valenial AI (apps web, PWA e APK): Dois em Um, assistente e Valen Robô. Isolado da loja e do app Kotlin.",
   "license": "UNLICENSED",
   "packageManager": "npm@10.9.0",
   "engines": {

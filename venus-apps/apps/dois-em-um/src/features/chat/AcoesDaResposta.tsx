@@ -4,7 +4,7 @@ import { nomeDoArquivo } from "../../voz/logica";
 
 type Leitura = "parada" | "lendo" | "pausada";
 
-/** Embaixo de cada resposta da Vênus: ouvir (com pausa), compartilhar e guardar. */
+/** Embaixo de cada resposta da Valenial AI: ouvir (com pausa), compartilhar e guardar. */
 export function AcoesDaResposta({ texto }: { texto: string }) {
   const [leitura, setLeitura] = useState<Leitura>("parada");
   const [aviso, setAviso] = useState("");

@@ -9,7 +9,7 @@ import org.junit.Test
 import java.util.Calendar
 import kotlin.random.Random
 
-/** Conversa que a Vênus entendeu como clima: "cover" virava "chover" e o relato virava pedido de previsão. */
+/** Conversa que a Valenial AI entendeu como clima: "cover" virava "chover" e o relato virava pedido de previsão. */
 class RelatoNaoEClimaTest {
     private val relato1 = "Muito bom obrigado acabei de chegar do show no Rodrigo teazer o cover do Michael Jackson"
     private val relato2 = "O Rodrigo teasser ele é cover do Michael Jackson"

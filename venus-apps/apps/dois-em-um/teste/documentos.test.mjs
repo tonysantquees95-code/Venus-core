@@ -82,7 +82,7 @@ test("os três documentos saem em SVG com o que importa, sem quebrar com & e <",
     assert.match(p.svg, /^<svg /);
     assert.ok(p.svg.includes("Loja &amp; Cia") || tipo === "etiqueta");
     assert.ok(p.svg.includes("Maria &lt;Souza&gt;") || p.svg.includes("MARIA &lt;SOUZA&gt;"));
-    assert.ok(p.svg.includes("Feito com a Vênus"));
+    assert.ok(p.svg.includes("Feito com a Valenial AI"));
     assert.ok(!/<Souza>/.test(p.svg));
     assert.equal(p.escala, 2);
   }
@@ -91,7 +91,7 @@ test("os três documentos saem em SVG com o que importa, sem quebrar com & e <",
   assert.equal(recibo.altura, 1123);
   assert.ok(recibo.svg.includes("R$ 219,90"));
   assert.ok(recibo.svg.includes("Documento sem valor fiscal."));
-  assert.ok(!recibo.svg.includes("Feito com a Vênus"));
+  assert.ok(!recibo.svg.includes("Feito com a Valenial AI"));
   assert.equal(montarDocumento("etiqueta", dados(), false).altura, 567);
   assert.equal(montarDocumento("etiqueta", dados(), false).largura, 378);
   assert.equal(montarDocumento("notinha", dados(), false).largura, 302);

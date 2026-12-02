@@ -1,7 +1,7 @@
 package com.tonimarques.sextafeira
 
 /**
- * O que a Vênus põe na conversa com a IA ao atender cliente: os produtos certos (por sentido e por palavra,
+ * O que a Valenial AI põe na conversa com a IA ao atender cliente: os produtos certos (por sentido e por palavra,
  * não só os 80 primeiros) e o que a loja já conferiu (regras e respostas aprendidas).
  */
 object ContextoDaLoja {

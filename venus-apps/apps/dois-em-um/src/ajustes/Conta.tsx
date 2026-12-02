@@ -1,3 +1,5 @@
+import { createPortal } from "react-dom";
+import { TelaBloqueio } from "../id/TelaBloqueio";
 import { ponteDesktop } from "../desktop/ponte";
 import { useEffect, useState, type FormEvent } from "react";
 import { ErroId, type AparelhoDaConta, type Licenca, type ListaDeAparelhos } from "../id/api";
@@ -134,6 +136,7 @@ export function Entrar() {
   const [recuperando, setRecuperando] = useState(false);
   const [outroJeito, setOutroJeito] = useState(false);
   const [erro, setErro] = useState("");
+  const [bloqueio, setBloqueio] = useState("");
   const [ocupado, setOcupado] = useState(false);
   const [escolha, setEscolha] = useState<{ tipo: "encerrar" | "remover"; itens: { id: string; titulo: string }[] } | null>(null);
 
@@ -146,7 +149,9 @@ export function Entrar() {
       else await entrar(email, senha, extra);
       setEscolha(null);
     } catch (e) {
-      if (e instanceof ErroId && e.codigo === "limite_simultaneo") {
+      if (e instanceof ErroId && e.status === 402) {
+        setBloqueio(e.codigo);
+      } else if (e instanceof ErroId && e.codigo === "limite_simultaneo") {
         setCriar(false);
         setEscolha({ tipo: "encerrar", itens: (e.dados.ativas ?? []).map((a: any) => ({ id: a.sessao, titulo: `${a.nome} (${NOMES_DE_PLATAFORMA[a.plataforma as keyof typeof NOMES_DE_PLATAFORMA] ?? a.plataforma})` })) });
       } else if (e instanceof ErroId && e.codigo === "limite_dispositivos") {
@@ -157,6 +162,9 @@ export function Entrar() {
     setOcupado(false);
   }
   const aoEnviar = (ev: FormEvent) => { ev.preventDefault(); void enviar(); };
+
+  // no corpo da página: dentro do cartão de vidro, o "tela cheia" ficaria preso ao cartão
+  if (bloqueio) return createPortal(<TelaBloqueio motivo={bloqueio} aoSair={() => setBloqueio("")} />, document.body);
 
   return (
     <div className="space-y-3">
@@ -219,7 +227,7 @@ function ManutencaoDoWindows({ setMsg }: { setMsg: (m: string) => void }) {
       <p className="text-xs text-suave">Manutenção deste computador. Reinstalar ou limpar não renova o teste grátis: o computador continua reconhecido.</p>
       <div className="flex flex-wrap gap-2">
         <button className={botaoSuave} onClick={() => void rodar(p.limparDados)}>Limpar dados e reiniciar</button>
-        <button className={botaoSuave} onClick={() => void rodar(p.desinstalar)}>Desinstalar a Vênus</button>
+        <button className={botaoSuave} onClick={() => void rodar(p.desinstalar)}>Desinstalar a Valenial AI</button>
       </div>
     </div>
   );

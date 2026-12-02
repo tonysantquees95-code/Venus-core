@@ -36,7 +36,7 @@ test("sem campo de custo no site avisa; produto incompleto não salva", () => {
 });
 test("frases que abrem a janelinha", () => {
   assert.equal(intencaoDaLoja("cadastrar produto"), "cadastrar");
-  assert.equal(intencaoDaLoja("Vênus, quero cadastrar um novo produto"), "cadastrar");
+  assert.equal(intencaoDaLoja("Valen, quero cadastrar um novo produto"), "cadastrar");
   assert.equal(intencaoDaLoja("novo produto"), "cadastrar");
   assert.equal(intencaoDaLoja("atualizar produto"), "atualizar");
   assert.equal(intencaoDaLoja("quero alterar o estoque"), "atualizar");

@@ -51,7 +51,7 @@ import java.util.Locale
  * Funções da tela principal (MainActivity) separadas por assunto; o comportamento é o mesmo de antes.
  */
 
-/** Menu do "+": foto, galeria ou documento; a Vênus lê e responde sobre o que foi anexado. */
+/** Menu do "+": foto, galeria ou documento; a Valenial AI lê e responde sobre o que foi anexado. */
 internal fun MainActivity.abrirAnexos(ancora: View) {
     val caixa = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
@@ -509,7 +509,7 @@ internal fun MainActivity.abrirDocumento(uri: Uri, avisado: Boolean = false) {
                 documentosAbertos = listOf(doc)
                 documentoQuando = System.currentTimeMillis()
                 conversaDocumento.clear()
-                // o "📎 " fica só no texto guardado (é a marca que reabre o anexo); na tela vai o ícone da Vênus
+                // o "📎 " fica só no texto guardado (é a marca que reabre o anexo); na tela vai o ícone da Valenial AI
                 val balao = adicionarMensagem("📎 ${doc.nome}", true)
                 balao.text = doc.nome
                 balao.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_anexar, 0, 0, 0)
@@ -640,7 +640,7 @@ internal fun MainActivity.lerNota(uri: Uri?) {
 
 internal fun MainActivity.confirmarCompra(itens: List<Loja.ItemDeCompra>, produtos: List<Loja.Produto>) {
     val podeCusto = produtos.any { it.bruto?.has(Loja.CAMPO_CUSTO) == true } || ferramentas.loja.ehInterno
-    // sem site (catálogo na Vênus): o item da nota pode virar um produto novo, com o nome, a quantidade e o custo da nota
+    // sem site (catálogo na Valenial AI): o item da nota pode virar um produto novo, com o nome, a quantidade e o custo da nota
     val interno = ferramentas.loja.ehInterno
     val extras = if (interno) listOf("— ignorar este item —", "+ cadastrar como produto novo") else listOf("— ignorar este item —")
     val opcoes = extras + produtos.sortedBy { it.nome }.map { it.nome }

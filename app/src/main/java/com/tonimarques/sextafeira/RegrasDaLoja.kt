@@ -4,7 +4,7 @@ import android.content.Context
 
 /**
  * Regras que protegem a loja e a cliente (lei e Anvisa), guardadas na memória vetorial como tipo "regra".
- * A Vênus usa na conversa (quando a pergunta for parecida) e ao escrever respostas para clientes.
+ * A Valenial AI usa na conversa (quando a pergunta for parecida) e ao escrever respostas para clientes.
  * Entram uma vez por versão desta lista: quando mudar algum texto, aumente [VERSAO].
  */
 object RegrasDaLoja {
@@ -65,7 +65,7 @@ object RegrasDaLoja {
             prefs.edit().putString("venda", marca).apply()
             Consciencia.esquecerRetrato()
         }
-        // o site (Vênus da Loja, robô e Direct do Instagram) usa as mesmas regras
+        // o site (Valenial AI da Loja, robô e Direct do Instagram) usa as mesmas regras
         if (prefs.getString("venda_site", null) != marca) {
             try {
                 val loja = Loja(ctx)

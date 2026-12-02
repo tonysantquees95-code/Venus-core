@@ -18,7 +18,7 @@ class VortexVozTest {
 
     @Test
     fun otimizaOVortex() {
-        val a = acao("otimize o Vortex")!!
+        val a = acao("otimize o Vortexial")!!
         assertEquals("vortex", a.nome)
         assertEquals("otimizar", a.args["acao"])
     }

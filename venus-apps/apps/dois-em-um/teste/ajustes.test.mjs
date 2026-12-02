@@ -89,12 +89,12 @@ test("avatar: iniciais, cor estável e texto da assinatura", () => {
 
 test("comandos de conta pela conversa", () => {
   const c = interpretarComandoConta;
-  assert.equal(c("Vênus, qual é o status da minha conta?"), "status");
+  assert.equal(c("Valen, qual é o status da minha conta?"), "status");
   assert.equal(c("quantos dias de teste ainda tenho?"), "status");
   assert.equal(c("quando vence minha assinatura"), "status");
-  assert.equal(c("Vênus, conectar minha conta no novo dispositivo"), "conectar");
+  assert.equal(c("Valen, conectar minha conta no novo dispositivo"), "conectar");
   assert.equal(c("fazer login na minha conta"), "conectar");
-  assert.equal(c("Vênus, sair da minha conta aqui"), "sair");
+  assert.equal(c("Valen, sair da minha conta aqui"), "sair");
   assert.equal(c("deslogar da conta"), "sair");
   assert.equal(c("quais são meus dispositivos conectados"), "dispositivos");
   assert.equal(c("qual a previsão do tempo"), null);

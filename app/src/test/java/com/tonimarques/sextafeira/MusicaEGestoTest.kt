@@ -6,7 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Comandos curtos de música (sem "Vênus, ativar") e o gesto de torcer o pulso. */
+/** Comandos curtos de música (sem "Valen, ativar") e o gesto de torcer o pulso. */
 class MusicaEGestoTest {
 
     @Test fun pedidoSecoDeMusicaPeloNome() {

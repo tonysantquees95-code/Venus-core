@@ -11,8 +11,8 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Textos que a pessoa guarda das respostas da Vênus ("Guardar" embaixo da resposta).
- * Viram um arquivo de texto na pasta Download › Vênus (no Android 10+ sem pedir permissão),
+ * Textos que a pessoa guarda das respostas da Valenial AI ("Guardar" embaixo da resposta).
+ * Viram um arquivo de texto na pasta Download › Valenial AI (no Android 10+ sem pedir permissão),
  * para a pessoa achar depois no app Arquivos.
  */
 object Guardados {
@@ -32,15 +32,15 @@ object Guardados {
                 val valores = ContentValues().apply {
                     put(MediaStore.Downloads.DISPLAY_NAME, nome)
                     put(MediaStore.Downloads.MIME_TYPE, "text/plain")
-                    put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Vênus")
+                    put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Valenial AI")
                 }
                 val uri = contexto.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, valores) ?: return null
                 contexto.contentResolver.openOutputStream(uri)?.use { it.write(texto.toByteArray(Charsets.UTF_8)) } ?: return null
-                "Download › Vênus"
+                "Download › Valenial AI"
             } else {
-                val pasta = File(contexto.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS), "Vênus").apply { mkdirs() }
+                val pasta = File(contexto.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS), "Valenial AI").apply { mkdirs() }
                 File(pasta, nome).writeText(texto)
-                "a pasta Documentos do app Vênus"
+                "a pasta Documentos do app Valenial AI"
             }
         } catch (e: Exception) {
             null

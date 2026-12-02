@@ -50,7 +50,7 @@ function Atualizacoes() {
   const verificar = async () => {
     setEstado({ texto: "Consultando…", ocupado: true, pct: null, pronta: false });
     const r = await ponte.verificarAtualizacao();
-    setEstado(r.erro ? { texto: r.erro, ocupado: false, pct: null, pronta: false } : r.disponivel ? { texto: `Tem uma versão nova: ${r.nova}.`, nova: r.nova, ocupado: false, pct: null, pronta: false } : { texto: `A Vênus já está na versão mais nova (${r.atual}).`, ocupado: false, pct: null, pronta: false });
+    setEstado(r.erro ? { texto: r.erro, ocupado: false, pct: null, pronta: false } : r.disponivel ? { texto: `Tem uma versão nova: ${r.nova}.`, nova: r.nova, ocupado: false, pct: null, pronta: false } : { texto: `A Valenial AI já está na versão mais nova (${r.atual}).`, ocupado: false, pct: null, pronta: false });
   };
   const baixar = async () => {
     setEstado((e) => ({ ...e, texto: "Baixando…", ocupado: true, pct: 0 }));
@@ -58,13 +58,13 @@ function Atualizacoes() {
     setEstado((e) => r.ok ? (r.pronta ? { ...e, ocupado: false, pronta: true, pct: 100, texto: "Pronta para instalar." } : { ...e, ocupado: false, pct: null, texto: "Abri o download no navegador." }) : { ...e, ocupado: false, pct: null, texto: r.erro ?? "Não consegui baixar." });
   };
   const instalar = async () => {
-    setEstado((e) => ({ ...e, ocupado: true, texto: "Atualizando… a Vênus abre de novo em instantes." }));
+    setEstado((e) => ({ ...e, ocupado: true, texto: "Atualizando… a Valenial AI abre de novo em instantes." }));
     const r = await ponte.instalarAtualizacao();
     if (!r.ok) setEstado((e) => ({ ...e, ocupado: false, texto: r.erro ?? "Não consegui atualizar." }));
   };
   return (
     <div className="space-y-3">
-      <p className="text-sm text-slate-300">Versão instalada: {ponte.versao}. A Vênus confere sozinha a cada poucas horas e pergunta antes de baixar. Depois de baixar, você escolhe a hora de instalar.</p>
+      <p className="text-sm text-slate-300">Versão instalada: {ponte.versao}. A Valenial AI confere sozinha a cada poucas horas e pergunta antes de baixar. Depois de baixar, você escolhe a hora de instalar.</p>
       <div className="flex flex-wrap gap-2">
         <button className={botaoSuave} disabled={estado.ocupado} onClick={() => void verificar()}>Verificar atualizações</button>
         {estado.nova && !estado.pronta && <button className={botaoSuave} disabled={estado.ocupado} onClick={() => void baixar()}>Baixar {estado.nova}</button>}
@@ -153,7 +153,7 @@ export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?:
 
           <Titulo cat="comportamento" />
           {mostra("modo", "comportamento") && (
-            <Cartao id="modo" titulo="Como usar a Vênus" descricao="Escolha o jeito que combina com você. Dá para trocar quando quiser.">
+            <Cartao id="modo" titulo="Como usar a Valenial AI" descricao="Escolha o jeito que combina com você. Dá para trocar quando quiser.">
               <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Modo de uso">
                 {MODOS.map((m) => (
                   <button key={m.id} role="radio" aria-checked={prefs.modo === m.id} onClick={() => definir("modo", m.id)}
@@ -166,16 +166,16 @@ export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?:
               {prefs.modo === "bolha" && <p className="mt-3 text-xs text-suave">A bolha flutuante usa a permissão “Exibir sobre outros apps” do Android (e a janela sempre visível no Windows).</p>}
             </Cartao>
           )}
-          {mostra("escutaContinua", "comportamento") && <Chave id="escutaContinua" titulo="Escuta contínua" descricao="A Vênus fica ouvindo o seu chamado. No Android aparece o ícone verde do microfone na barra de status; gasta um pouco mais de bateria. Vale só neste aparelho." ligado={prefs.escutaContinua} aoMudar={(v) => definir("escutaContinua", v)} />}
-          {mostra("acionarPeloNome", "comportamento") && <Chave id="acionarPeloNome" titulo="Acionar só dizendo o nome" descricao="Dizer “Vênus” já abre o orbe ouvindo." ligado={prefs.acionarPeloNome} aoMudar={(v) => definir("acionarPeloNome", v)} />}
-          {mostra("falarRespostas", "comportamento") && <Chave id="falarRespostas" titulo="Falar as respostas" descricao="Lê em voz alta o que a Vênus responde." ligado={prefs.falarRespostas} aoMudar={(v) => definir("falarRespostas", v)} />}
-          {mostra("voz", "comportamento") && <Cartao id="voz" titulo="Voz da Vênus" descricao="Escolha a voz, a velocidade e o tom, como no celular."><CartaoVoz /></Cartao>}
+          {mostra("escutaContinua", "comportamento") && <Chave id="escutaContinua" titulo="Escuta contínua" descricao="A Valenial AI fica ouvindo o seu chamado. No Android aparece o ícone verde do microfone na barra de status; gasta um pouco mais de bateria. Vale só neste aparelho." ligado={prefs.escutaContinua} aoMudar={(v) => definir("escutaContinua", v)} />}
+          {mostra("acionarPeloNome", "comportamento") && <Chave id="acionarPeloNome" titulo="Acionar só dizendo o nome" descricao="Dizer “Valenial AI” já abre o orbe ouvindo." ligado={prefs.acionarPeloNome} aoMudar={(v) => definir("acionarPeloNome", v)} />}
+          {mostra("falarRespostas", "comportamento") && <Chave id="falarRespostas" titulo="Falar as respostas" descricao="Lê em voz alta o que a Valenial AI responde." ligado={prefs.falarRespostas} aoMudar={(v) => definir("falarRespostas", v)} />}
+          {mostra("voz", "comportamento") && <Cartao id="voz" titulo="Voz da Valenial AI" descricao="Escolha a voz, a velocidade e o tom, como no celular."><CartaoVoz /></Cartao>}
           {mostra("notificacoes", "comportamento") && <Chave id="notificacoes" titulo="Notificações" descricao="Avisos do sistema para pedidos, estoque e lembretes." ligado={prefs.notificacoes} aoMudar={(v) => {
             definir("notificacoes", v);
             if (v && !noDesktop() && typeof Notification !== "undefined" && Notification.permission === "default") void Notification.requestPermission();
           }} />}
           {mostra("alertasDaLoja", "comportamento") && <Chave id="alertasDaLoja" titulo="Alertas da loja" descricao="Pedido novo, estoque baixo e pagamentos." ligado={prefs.alertasDaLoja} aoMudar={(v) => definir("alertasDaLoja", v)} />}
-          {mostra("painelDoDia", "comportamento") && <Chave id="painelDoDia" titulo="Painel do dia" descricao="Uma vez por dia, ao abrir a Vênus, aparece um resumo curto no chat: a loja e uma dica." ligado={prefs.painelDoDia} aoMudar={(v) => definir("painelDoDia", v)} />}
+          {mostra("painelDoDia", "comportamento") && <Chave id="painelDoDia" titulo="Painel do dia" descricao="Uma vez por dia, ao abrir a Valenial AI, aparece um resumo curto no chat: a loja e uma dica." ligado={prefs.painelDoDia} aoMudar={(v) => definir("painelDoDia", v)} />}
           {mostra("iniciarComOSistema", "comportamento") && noDesktop() && <Chave id="iniciarComOSistema" titulo="Iniciar com o sistema" descricao="Abre junto com o computador, escondida na bandeja. Vale só neste computador." ligado={prefs.iniciarComOSistema} aoMudar={(v) => definir("iniciarComOSistema", v)} />}
 
           {mostra("atualizacoes", "comportamento") && noDesktop() && <Cartao id="atualizacoes" titulo="Atualizações"><Atualizacoes /></Cartao>}
@@ -195,20 +195,20 @@ export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?:
               <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-300">
                 <li><b>Seu:</b> a chave de pagamento (Mercado Pago ou InfinitePay). Sem ela, link de cobrança, Pix e conferência automática de pagamento não funcionam. Cada lojista usa a sua, e o dinheiro cai direto na sua conta.</li>
                 <li><b>Seu:</b> os dados da empresa, o nicho, as formas de pagamento aceitas e as lojas conectadas (Nuvemshop, Mercado Livre, site). Cada conta tem os seus, separados dos de outros lojistas.</li>
-                <li><b>Sem site?</b> Cadastre a loja direto na Vênus: ela cria o catálogo e os links de cobrança para você.</li>
+                <li><b>Sem site?</b> Cadastre a loja direto na Valenial AI: ela cria o catálogo e os links de cobrança para você.</li>
                 <li><b>Da Vetorial Tech:</b> a inteligência artificial, a sincronização e o login unificado. Não precisa de chave de IA.</li>
                 <li>Entre com qualquer e-mail, pessoal ou da empresa: ele vira o seu login Vetorial ID em todos os apps.</li>
               </ul>
             </Cartao>
           )}
-          {mostra("conta", "seguranca") && <Cartao id="conta" titulo="Conta Vetorial ID" descricao="Um login só para Vênus, Vindex e Vortex em todos os aparelhos.">{sessao ? <ContaLogada /> : <Entrar />}</Cartao>}
+          {mostra("conta", "seguranca") && <Cartao id="conta" titulo="Conta Vetorial ID" descricao="Um login só para Valenial AI, Vindexial e Vortexial em todos os aparelhos.">{sessao ? <ContaLogada /> : <Entrar />}</Cartao>}
           {mostra("licenca", "seguranca") && <Cartao id="licenca" titulo="Planos e pagamento" descricao="A partir de R$ 49,90 por mês, com 7 dias de teste grátis. Escolha o plano e pague no cartão (todo mês) ou no Pix/débito (30 dias) na seção Conta acima." />}
 
           <Titulo cat="dispositivos" />
           {mostra("dispositivos", "dispositivos") && <Cartao id="dispositivos" titulo="Meus dispositivos" descricao="Onde a sua conta está conectada agora."><MeusDispositivos /></Cartao>}
-          <Cartao id="sobre" titulo="Sobre a Vênus" descricao="Rever a apresentação, ler os termos, ver o que mudou e contar o que achou. A Vênus está em fase de testes (beta): o seu feedback nos ajuda a melhorar.">
+          <Cartao id="sobre" titulo="Sobre a Valenial AI" descricao="Rever a apresentação, ler os termos, ver o que mudou e contar o que achou. A Valenial AI está em fase de testes (beta): o seu feedback nos ajuda a melhorar.">
             <div className="flex flex-wrap gap-2">
-              <button type="button" className={botaoSuave} onClick={() => setSobre("aprender")}>Aprender a usar a Vênus</button>
+              <button type="button" className={botaoSuave} onClick={() => setSobre("aprender")}>Aprender a usar a Valenial AI</button>
               <button type="button" className={botaoSuave} onClick={() => setSobre("tour")}>Rever a apresentação</button>
               <button type="button" className={botaoSuave} onClick={() => setSobre("termos")}>Termos de uso</button>
               <button type="button" className={botaoSuave} onClick={() => setSobre("novidades")}>O que há de novo</button>

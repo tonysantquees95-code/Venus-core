@@ -18,7 +18,7 @@ import android.widget.TextView
 import android.widget.Toast
 
 /**
- * As respostas prontas do Instagram: a Vênus da loja escreve, você confere, ajusta se quiser e copia
+ * As respostas prontas do Instagram: a Valenial AI da loja escreve, você confere, ajusta se quiser e copia
  * para as "Perguntas frequentes" e as "Respostas salvas" do próprio Instagram.
  */
 class TelaRespostas : TelaBase() {
@@ -48,10 +48,10 @@ class TelaRespostas : TelaBase() {
             typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             setTextColor(destaque)
         })
-        coluna.addView(texto("A Vênus da loja escreve com os produtos e as regras da loja. Você confere, ajusta se quiser e cola no Instagram uma vez só. Depois o Instagram responde sozinho.", 13f, apagado))
+        coluna.addView(texto("A Valenial AI da loja escreve com os produtos e as regras da loja. Você confere, ajusta se quiser e cola no Instagram uma vez só. Depois o Instagram responde sozinho.", 13f, apagado))
 
         // ---- escrever
-        cartao("Escrever com a Vênus da loja")
+        cartao("Escrever com a Valenial AI da loja")
         situacao = texto(resumo(), 13.5f, Color.WHITE)
         adicionar(situacao!!)
         botaoGerar = botao("Gerar todas de novo", true) { gerarTodas() }
@@ -97,7 +97,7 @@ class TelaRespostas : TelaBase() {
 
         val campo = EditText(this).apply {
             setText(p.texto)
-            hint = "A Vênus ainda não escreveu esta."
+            hint = "A Valenial AI ainda não escreveu esta."
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             isSingleLine = false
             minLines = 2
@@ -139,7 +139,7 @@ class TelaRespostas : TelaBase() {
 
     private fun aviso(p: Respostas.Pronta) = when {
         p.editada -> "Editada por você."
-        p.conferir -> "A Vênus da loja passaria esta conversa para vocês. Leia e ajuste antes de colar."
+        p.conferir -> "A Valenial AI da loja passaria esta conversa para vocês. Leia e ajuste antes de colar."
         else -> ""
     }
 
@@ -160,7 +160,7 @@ class TelaRespostas : TelaBase() {
         gerar(Respostas.modelos().filter { it.id !in pular }, forcar = false)
     }
 
-    /** Pergunta uma a uma à Vênus da loja e vai preenchendo os campos. */
+    /** Pergunta uma a uma à Valenial AI da loja e vai preenchendo os campos. */
     private fun gerar(modelos: List<Respostas.Modelo>, forcar: Boolean) {
         if (gerando) return Toast.makeText(this, "Já estou escrevendo, um momento…", Toast.LENGTH_SHORT).show()
         if (modelos.isEmpty()) return Toast.makeText(this, "Todas foram editadas por você; use \"Gerar de novo\" em cada uma.", Toast.LENGTH_LONG).show()

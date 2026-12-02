@@ -22,7 +22,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 
 /**
- * Tela de ajustes com a identidade da Vênus: fundo escuro, cartões de vidro, orbe pequeno no topo,
+ * Tela de ajustes com a identidade da Valenial AI: fundo escuro, cartões de vidro, orbe pequeno no topo,
  * cor de destaque que acompanha o orbe e textos inteiros (nada cortado).
  */
 class TelaDeAjustes(
@@ -349,7 +349,7 @@ class TelaDeAjustes(
         for (m in marcasDeEscolha) m.setTextColor(c)
     }
 
-    /** Interruptor desenhado à mão, com brilho na cor da Vênus. */
+    /** Interruptor desenhado à mão, com brilho na cor da Valenial AI. */
     private class Interruptor(contexto: Context, corInicial: Int) : View(contexto) {
         var cor = corInicial
             set(v) {
@@ -388,7 +388,7 @@ class TelaDeAjustes(
             val trilhoAltura = 22 * d
             val topo = (h - trilhoAltura) / 2
             caixa.set(2 * d, topo, w - 2 * d, topo + trilhoAltura)
-            // trilho: cinza quando desligado, cor da Vênus quando ligado
+            // trilho: cinza quando desligado, cor da Valenial AI quando ligado
             val desligado = Color.argb(46, 255, 255, 255)
             pincel.style = Paint.Style.FILL
             pincel.color = misturar(desligado, Color.argb(150, Color.red(cor), Color.green(cor), Color.blue(cor)), posicao)

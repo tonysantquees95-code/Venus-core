@@ -1,5 +1,5 @@
 {
-  "name": "Vênus (Android + web)",
+  "name": "Valenial AI (Android + web)",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
     "ghcr.io/devcontainers/features/java:1": { "version": "17", "installGradle": false },

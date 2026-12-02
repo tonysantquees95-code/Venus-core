@@ -25,9 +25,9 @@ internal object Caderninho {
     data class Fiado(
         val id: Int, val numero: String, val cliente: String, val telefone: String, val linhas: List<Linha>, val forma: String,
         val criado: Long, val venceEm: Long, val pagoEm: Long = 0L, val pedidoId: Int = 0, val interno: Boolean = true, val cobrancas: Int = 0,
-        /** Link de pagamento (Mercado Pago/InfinitePay): o cliente paga por ele e a Vênus descobre sozinha. Vazio = sem link (cobra pelo QR da chave Pix). */
+        /** Link de pagamento (Mercado Pago/InfinitePay): o cliente paga por ele e a Valenial AI descobre sozinha. Vazio = sem link (cobra pelo QR da chave Pix). */
         val linkRef: String = "", val linkUrl: String = "", val linkProvedor: String = "",
-        /** Quando a Vênus viu o pagamento no link (0 = ainda não) e por qual forma; a baixa só sai quando a pessoa confirma. */
+        /** Quando a Valenial AI viu o pagamento no link (0 = ainda não) e por qual forma; a baixa só sai quando a pessoa confirma. */
         val linkPagoEm: Long = 0L, val linkForma: String = "",
     ) {
         val total: Int get() = linhas.sumOf { it.quantidade * it.precoCentavos }

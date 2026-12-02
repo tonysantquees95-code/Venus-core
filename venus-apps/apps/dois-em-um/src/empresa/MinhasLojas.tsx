@@ -81,7 +81,7 @@ export function MinhasLojas({ aoCriada }: { aoCriada: () => void }) {
           <h3 className="mb-3 text-base font-semibold">Criar outra loja ({lojas.length} de {max})</h3>
           <div className="grid max-w-xl gap-3">
             <div><label className="mb-1 block text-sm text-suave">Nome da loja</label><input className={campo} value={nome} maxLength={80} onChange={(e) => setNome(e.target.value)} placeholder="Ex.: Tecnologia Já" /></div>
-            <div><label className="mb-1 block text-sm text-suave">Site da loja (opcional)</label><input className={campo} value={site} onChange={(e) => setSite(e.target.value)} placeholder="minhaloja.com.br" /><p className="mt-1 text-xs text-suave">Com o site, a Vênus pega a cor e o logo dele para o cartão, o panfleto e a vitrine.</p></div>
+            <div><label className="mb-1 block text-sm text-suave">Site da loja (opcional)</label><input className={campo} value={site} onChange={(e) => setSite(e.target.value)} placeholder="minhaloja.com.br" /><p className="mt-1 text-xs text-suave">Com o site, a Valenial AI pega a cor e o logo dele para o cartão, o panfleto e a vitrine.</p></div>
             <div><button className={botaoPrimario} disabled={ocupado} onClick={() => void nova()}>{ocupado ? "Criando…" : "Criar loja"}</button></div>
           </div>
         </section>

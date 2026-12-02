@@ -74,7 +74,7 @@ class LojaTest {
     @Test fun frasesDaLoja() {
         assertEquals("loja_resumo", acao("como foram as vendas hoje")!!.nome)
         assertEquals("ontem", acao("quanto eu vendi ontem")!!.args["periodo"])
-        assertEquals("mes", acao("Vênus, quanto a loja faturou esse mês")!!.args["periodo"])
+        assertEquals("mes", acao("Valen, quanto a loja faturou esse mês")!!.args["periodo"])
         assertEquals("loja_pedidos", acao("tem pedido novo?")!!.nome)
         assertEquals("loja_pedidos", acao("quais pedidos eu tenho que enviar")!!.nome)
         assertEquals("loja_acabando", acao("quais produtos estão acabando")!!.nome)

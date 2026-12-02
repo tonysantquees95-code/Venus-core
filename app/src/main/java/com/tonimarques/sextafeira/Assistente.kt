@@ -11,7 +11,7 @@ import android.speech.RecognitionService
 import android.speech.SpeechRecognizer
 
 /*
- * Peças que permitem escolher a Vênus como "app assistente digital" do celular.
+ * Peças que permitem escolher a Valenial AI como "app assistente digital" do celular.
  * Com isso, segurar o botão de início (ou o de ligar, dependendo do aparelho) abre o pop-up do orbe.
  */
 
@@ -38,9 +38,9 @@ class VenusSessao(contexto: Context) : VoiceInteractionSession(contexto) {
 }
 
 /**
- * Quando a Vênus vira assistente padrão, o Android também passa a usar o reconhecedor de voz dela.
+ * Quando a Valenial AI vira assistente padrão, o Android também passa a usar o reconhecedor de voz dela.
  * Este serviço apenas repassa tudo para o reconhecedor do Google, para nada parar de funcionar
- * (nem na Vênus, nem em outros apps que usam reconhecimento de voz).
+ * (nem na Valenial AI, nem em outros apps que usam reconhecimento de voz).
  */
 class VenusReconhecimentoService : RecognitionService() {
 

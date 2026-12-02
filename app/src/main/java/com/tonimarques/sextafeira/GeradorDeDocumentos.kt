@@ -28,7 +28,7 @@ object GeradorDeDocumentos {
     private const val ETIQ_A = 425f // 15 cm
     private val DESTAQUE = Color.rgb(0xC2, 0x18, 0x5B)
     private val CINZA = Color.rgb(0x55, 0x55, 0x55)
-    private const val MARCA = "Feito com a Vênus"
+    private const val MARCA = "Feito com a Valenial AI"
 
     class Pagina(val largura: Int, val altura: Int)
 

@@ -16,9 +16,9 @@ import android.service.notification.StatusBarNotification
 /**
  * O ouvido do robô: quando chega mensagem de uma cliente no WhatsApp Business ou no Instagram, pega o texto
  * da notificação, espera uns segundos (se ela mandar várias mensagens seguidas, junta tudo), pergunta à
- * Vênus da loja e responde pelo botão "Responder" da própria notificação.
+ * Valenial AI da loja e responde pelo botão "Responder" da própria notificação.
  * Não responde em grupos, nem mídia (foto, áudio), nem as próprias mensagens.
- * Quando a Vênus passa a conversa para a loja, avisa com uma notificação "cliente esperando você".
+ * Quando a Valenial AI passa a conversa para a loja, avisa com uma notificação "cliente esperando você".
  */
 class OuvinteRobo : NotificationListenerService() {
 
@@ -41,7 +41,7 @@ class OuvinteRobo : NotificationListenerService() {
     private fun tratar(sbn: StatusBarNotification) {
         val pacote = sbn.packageName
         if (pacote !in Robo.NOMES.keys || !Robo.ligado(this) || !Robo.canalLigado(this, pacote)) return
-        // período de testes da Vênus encerrado sem código de liberação: o robô também pausa
+        // período de testes da Valenial AI encerrado sem código de liberação: o robô também pausa
         if (RegrasDaVenus.ler(this)?.liberada == false) return
         val n = sbn.notification ?: return
         if (n.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
@@ -158,7 +158,7 @@ class OuvinteRobo : NotificationListenerService() {
     private fun acaoDeResponder(n: Notification): Notification.Action? =
         n.actions?.firstOrNull { a -> a.remoteInputs?.any { it.allowFreeFormInput } == true }
 
-    /** "Cliente esperando você" quando a Vênus passa a conversa para a loja. */
+    /** "Cliente esperando você" quando a Valenial AI passa a conversa para a loja. */
     private fun avisarLoja(cliente: String, canal: String, pergunta: String) {
         val gerente = getSystemService(NotificationManager::class.java)
         gerente.createNotificationChannel(NotificationChannel(CANAL, "Clientes esperando você", NotificationManager.IMPORTANCE_HIGH))
@@ -169,7 +169,7 @@ class OuvinteRobo : NotificationListenerService() {
             .setSmallIcon(android.R.drawable.stat_notify_chat)
             .setContentTitle("$cliente está esperando você ($canal)")
             .setContentText(pergunta.take(120))
-            .setStyle(Notification.BigTextStyle().bigText("A Vênus passou essa conversa para você e fica 12 horas sem responder essa cliente.\n\n“${pergunta.take(300)}”"))
+            .setStyle(Notification.BigTextStyle().bigText("A Valenial AI passou essa conversa para você e fica 12 horas sem responder essa cliente.\n\n“${pergunta.take(300)}”"))
             .setAutoCancel(true)
         if (abrir != null) b.setContentIntent(abrir)
         try {

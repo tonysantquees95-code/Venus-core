@@ -13,8 +13,8 @@ export const ORBES: { id: OrbeId; nome: string; descricao: string }[] = [
 const SEM_BRILHO = "none";
 export const PACOTES_ICONES: Record<PacoteIconesId, { nome: string; descricao: string; vars: VarsIcones }> = {
   venus: {
-    nome: "Vênus",
-    descricao: "Identidade da Vênus",
+    nome: "Valenial AI",
+    descricao: "Identidade da Valenial AI",
     vars: { "--icone-traco": "1.8", "--icone-ponta": "round", "--icone-junta": "round", "--icone-preench": "0.1", "--icone-brilho": "drop-shadow(0 0 3px rgb(var(--venus-rgb) / .45))" }
   },
   linha: {
@@ -45,7 +45,7 @@ const par = (hex: number): Cores => ({ destaque: rgb(hex), secundaria: paraSecun
 /** Mesma paleta do celular (Tema.PREDEFINIDAS). "auto" = Automática. */
 export const PRESETS_CORES: { id: string; nome: string; auto?: boolean; cores: Cores }[] = [
   { id: "auto", nome: "Automática", auto: true, cores: par(0xe36bd0) },
-  { id: "venus", nome: "Vênus", cores: par(0xe36bd0) },
+  { id: "venus", nome: "Valenial AI", cores: par(0xe36bd0) },
   { id: "ciano", nome: "Ciano", cores: par(0x36d6ff) },
   { id: "ambar", nome: "Âmbar", cores: par(0xf5b93a) },
   { id: "esmeralda", nome: "Esmeralda", cores: par(0x2ecc8f) },

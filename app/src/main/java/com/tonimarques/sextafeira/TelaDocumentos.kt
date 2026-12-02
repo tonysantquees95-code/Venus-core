@@ -21,7 +21,7 @@ import java.io.FileOutputStream
 /*
  * Recibos e etiquetas: a partir de um pedido (ou avulso), gera recibo A4, notinha 80 mm e etiqueta de envio 10x15,
  * com o nome, o logo e os dados da loja. Prévia na tela; compartilhar (WhatsApp), abrir ou imprimir.
- * Sem valor fiscal. Plano grátis: 15 documentos por mês e a marca da Vênus no rodapé; plano pago: sem limite e sem marca.
+ * Sem valor fiscal. Plano grátis: 15 documentos por mês e a marca da Valenial AI no rodapé; plano pago: sem limite e sem marca.
  * Tudo fica no aparelho: nada é enviado a nenhum servidor.
  */
 
@@ -79,7 +79,7 @@ private fun MainActivity.mostrarDocumentos(todos: List<Loja.Pedido>) {
     val f = Formulario(this, "Recibos e etiquetas", "Sem valor fiscal · tudo fica no seu aparelho")
     val livre = semLimiteDeDocumentos()
     f.cartao("Seu uso")
-    f.adicionar(f.aviso(Documentos.resumoDoUso(cotaDeDocumentos(), mesAgora(), livre) + if (livre) "" else " Nos planos pagos não tem limite nem a marca da Vênus."), 2)
+    f.adicionar(f.aviso(Documentos.resumoDoUso(cotaDeDocumentos(), mesAgora(), livre) + if (livre) "" else " Nos planos pagos não tem limite nem a marca da Valenial AI."), 2)
     f.cartao("Sua loja nos documentos")
     val e = emissor()
     f.adicionar(f.aviso(listOf(e.nome, e.documento, e.contato).filter { it.isNotBlank() }.joinToString(" · ") + "\n" + e.enderecoLinhas.joinToString(" · ") +

@@ -12,9 +12,9 @@ class ConversaNaturalTest {
     private fun c(s: String) = ComandosLocais.normalizar(s)
 
     @Test fun tiraOQueESoConversa() {
-        assertEquals("qual é a menor cidade da Itália", Cerebro.limparFala("muito interessante Vênus e qual é a menor cidade da Itália"))
+        assertEquals("qual é a menor cidade da Itália", Cerebro.limparFala("muito interessante Valenial AI e qual é a menor cidade da Itália"))
         assertEquals("qual é a menor cidade da Itália", Cerebro.limparFala("não eu quis perguntar qual é a menor cidade da Itália"))
-        assertEquals("abre o WhatsApp", Cerebro.limparFala("abre o WhatsApp, Vênus"))
+        assertEquals("abre o WhatsApp", Cerebro.limparFala("abre o WhatsApp, Valenial AI"))
         assertEquals("abre o WhatsApp", Cerebro.limparFala("beleza, abre o WhatsApp"))
         assertEquals("quanto é 2 mais 2", Cerebro.limparFala("legal e quanto é 2 mais 2"))
         for (f in listOf("boa noite", "obrigado", "legal", "certo", "o que é o planeta Vênus", "show do Gusttavo Lima quando é")) {

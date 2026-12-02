@@ -1,9 +1,9 @@
-// Controle do computador pela Vênus: entende o pedido (texto ou voz) e devolve uma AÇÃO de uma lista fixa.
+// Controle do computador pela Valenial AI: entende o pedido (texto ou voz) e devolve uma AÇÃO de uma lista fixa.
 // Nada aqui executa comando livre: o que vem do usuário só escolhe entre alternativas conhecidas (ou vira o termo de uma busca).
 
 const semAcento = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-/** Programas que a Vênus sabe abrir. `iniciar` é sempre texto nosso, nunca do usuário. */
+/** Programas que a Valenial AI sabe abrir. `iniciar` é sempre texto nosso, nunca do usuário. */
 export const PROGRAMAS = {
   "bloco de notas": { nome: "o Bloco de Notas", exe: "notepad.exe" },
   "calculadora": { nome: "a Calculadora", exe: "calc.exe" },
@@ -56,7 +56,7 @@ const limpar = (t) =>
   semAcento(t)
     .replace(/[?!,;:]+/g, " ")
     .replace(/\.+(\s|$)/g, " ") // ponto final cai, mas "site.com.br" fica
-    .replace(/^(oi |ola |ei |e |entao |bom |ok )?(venus|vênus)[ ,]+/, "")
+    .replace(/^(oi |ola |ei |e |entao |bom |ok )?(valen|venus|vênus)[ ,]+/, "")
     .replace(/\b(por favor|pf|pfv|pra mim|para mim|agora|ai|ae)\b/g, " ")
     .replace(/^(voce )?(pode|consegue|poderia|podia|quer)( voce)? /, "")
     .replace(/\s+/g, " ")
@@ -83,7 +83,7 @@ export function interpretar(textoBruto) {
   if (/^(desligar|desliga|apagar) (o |a )?(computador|pc|maquina|notebook|windows)$|^desligar$/.test(t)) return { acao: "perigosa", tipo: "desligar" };
   if (/^(reiniciar|reinicia) (o |a )?(computador|pc|maquina|notebook|windows)$|^reiniciar$/.test(t)) return { acao: "perigosa", tipo: "reiniciar" };
   if (/^(suspender|suspende|hibernar|dormir|colocar) ?(o |a )?(computador|pc|notebook)?( para dormir)?$/.test(t) && /(suspend|hibern|dormir)/.test(t)) return { acao: "perigosa", tipo: "suspender" };
-  if (/^(sair|deslogar|fazer logoff|logoff)( d[ao] (minha )?(conta|windows|usuario))?$/.test(t) && !/vetorial|venus/.test(t)) return { acao: "perigosa", tipo: "sair-da-conta" };
+  if (/^(sair|deslogar|fazer logoff|logoff)( d[ao] (minha )?(conta|windows|usuario))?$/.test(t) && !/vetorial|venus|valen/.test(t)) return { acao: "perigosa", tipo: "sair-da-conta" };
 
   if (/^(aumentar|aumenta|subir|sobe|mais) (o )?volume|^volume (mais|maior|alto)/.test(t)) return { acao: "volume", direcao: "mais" };
   if (/^(diminuir|diminui|abaixar|abaixa|baixar|baixa|menos) (o )?volume|^volume (menos|menor|baixo)/.test(t)) return { acao: "volume", direcao: "menos" };
@@ -103,7 +103,7 @@ export function interpretar(textoBruto) {
   const conf = alvo.match(/^(as |a |o )?(configuracoes?|ajustes) ?(d[eoa]s? |do |da )?(.*)$/);
   if (conf) {
     const chave = achar(CONFIGURACOES, conf[4] || "");
-    if (conf[4] && !chave && /venus|vetorial/.test(conf[4])) return null; // ajustes da própria Vênus ficam no app
+    if (conf[4] && !chave && /venus|valen|vetorial/.test(conf[4])) return null; // ajustes da própria Valenial AI ficam no app
     return { acao: "configuracoes", chave: chave ?? "geral" };
   }
   const pasta = achar(PASTAS, alvo.replace(/^(a )?(pasta )?(de |do |da )?/, ""));
@@ -170,7 +170,7 @@ export function montarExecucao(a) {
   }
 }
 
-/** O que a Vênus responde depois de fazer. */
+/** O que a Valenial AI responde depois de fazer. */
 export function respostaDa(a) {
   switch (a.acao) {
     case "programa": return `Abrindo ${PROGRAMAS[a.chave]?.nome ?? a.chave}.`;

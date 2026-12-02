@@ -58,7 +58,7 @@ export function TelaEmpresa({ alvo }: { alvo?: string }) {
         {secao === "vitrine" && <VitrineECatalogo />}
         {secao === "painel" && <PainelAoVivo />}
         {secao === "agenda" && <PaginaDoServidor titulo="Agenda de serviços" descricao="Para salão, barbearia e quem atende com hora marcada: o cliente escolhe o serviço e o horário, e a equipe vê a agenda por um link." caminho="/agenda/painel" />}
-        {secao === "meusite" && <PaginaDoServidor titulo="Criar meu site" descricao="Escolha um dos 5 modelos, deixe com a sua cara e publique. Já tem site ou loja? Continue com o seu, ligado à Vênus." caminho="/criar/" />}
+        {secao === "meusite" && <PaginaDoServidor titulo="Criar meu site" descricao="Escolha um dos 5 modelos, deixe com a sua cara e publique. Já tem site ou loja? Continue com o seu, ligado à Valenial AI." caminho="/criar/" />}
       </div>
     </PaginaComLateral>
   );

@@ -6,7 +6,7 @@ import java.net.URL
 
 /**
  * Identidade visual da loja lida do próprio site (logo, cor principal e fonte), para panfletos, cartões e QR Codes.
- * É independente da personalização do app Vênus (tema, orbe, ícones).
+ * É independente da personalização do app Valenial AI (tema, orbe, ícones).
  */
 object IdentidadeDoSite {
     class Identidade(val cor: Int?, val logo: String?, val fonte: String?) {

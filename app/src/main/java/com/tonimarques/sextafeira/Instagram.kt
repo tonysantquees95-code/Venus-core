@@ -11,14 +11,14 @@ import java.util.Locale
 import java.util.TimeZone
 
 /**
- * Ligação da Vênus com o Instagram da loja, pela API oficial da Meta ("Instagram API com login do Instagram").
+ * Ligação da Valenial AI com o Instagram da loja, pela API oficial da Meta ("Instagram API com login do Instagram").
  * Não precisa de página do Facebook: só a conta profissional do Instagram e um token gerado no painel da Meta.
  *
  * O que dá para fazer: publicar foto no feed e story (a foto sobe antes para o site da loja, porque o Instagram
  * busca a imagem por um endereço público), ver seguidores e como foram os últimos posts, ler os comentários que
  * ainda não foram respondidos e responder.
  * Aceita os dois tipos de token da Meta:
- *  - "IG…" (login do Instagram): usa graph.instagram.com, vale 60 dias e a Vênus renova sozinha toda semana;
+ *  - "IG…" (login do Instagram): usa graph.instagram.com, vale 60 dias e a Valenial AI renova sozinha toda semana;
  *  - "EAA…" (login unificado, o padrão dos apps novos): usa graph.facebook.com, é de usuário do sistema e não vence.
  * As funções com rede rodam fora da thread principal.
  */

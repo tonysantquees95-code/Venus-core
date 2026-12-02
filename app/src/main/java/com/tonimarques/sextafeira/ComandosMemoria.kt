@@ -13,7 +13,7 @@ object ComandosMemoria {
         /** Guarda um valor único (apelido, cidade, favorito). */
         data class Definir(val categoria: String, val valor: String) : Pedido()
 
-        /** "Salva o endereço do meu trabalho" sem dizer o endereço: a Vênus pergunta. */
+        /** "Salva o endereço do meu trabalho" sem dizer o endereço: a Valenial AI pergunta. */
         data class PerguntarLugar(val lugar: String) : Pedido()
 
         data class Esquecer(val trecho: String) : Pedido()

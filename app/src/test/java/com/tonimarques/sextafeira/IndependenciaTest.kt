@@ -11,7 +11,7 @@ import org.junit.Test
 import java.util.Calendar
 import kotlin.random.Random
 
-/** Correção de frases, pesquisa própria e notícias: o que deixa a Vênus menos dependente do Gemini. */
+/** Correção de frases, pesquisa própria e notícias: o que deixa a Valenial AI menos dependente do Gemini. */
 class IndependenciaTest {
 
     private fun acao(frase: String, nome: String): Acao {

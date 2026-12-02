@@ -38,7 +38,7 @@ class PaletaECriativosTest {
         val h = Paleta.harmonia(0xE36BD0)
         assertEquals(4, h.size)
         assertTrue(Tema.hsv(h[3])[2] < 0.2f)
-        assertEquals(Paleta.corDoNome("Vênus"), Paleta.corDoNome("vênus")) // estável
+        assertEquals(Paleta.corDoNome("Valen"), Paleta.corDoNome("valen")) // estável
     }
 
     @Test

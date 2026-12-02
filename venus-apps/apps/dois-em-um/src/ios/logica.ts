@@ -18,5 +18,5 @@ export function mostrarTutorialIOS(o: { ua: string; maxToque?: number; standalon
 export const PASSOS_IOS = (navegador: "safari" | "chrome" | "outro") => [
   { titulo: "Toque em Compartilhar", texto: navegador === "chrome" ? "No Chrome, é o ícone de quadrado com seta para cima, na barra de endereço (no topo ou no menu ⋯)." : "É o ícone de quadrado com seta para cima, na barra inferior do Safari.", icone: "enviar" },
   { titulo: "Role e escolha “Adicionar à Tela de Início”", texto: "Role a lista de opções para baixo até achar “Adicionar à Tela de Início” (ícone de um + dentro de um quadrado).", icone: "mais" },
-  { titulo: "Toque em Adicionar", texto: "Confirme no canto superior direito. A Vênus aparece na tela inicial e abre em tela cheia, sem a barra do navegador.", icone: "certo" }
+  { titulo: "Toque em Adicionar", texto: "Confirme no canto superior direito. A Valenial AI aparece na tela inicial e abre em tela cheia, sem a barra do navegador.", icone: "certo" }
 ];
