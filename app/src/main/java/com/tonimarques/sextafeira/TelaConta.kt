@@ -15,7 +15,7 @@ import org.json.JSONObject
 
 private fun JSONArray?.itens(): List<JSONObject> = if (this == null) emptyList() else (0 until length()).mapNotNull { optJSONObject(it) }
 
-/** Qualquer falha ao montar a janela da conta vira aviso (e fica no registro) em vez de fechar a Vênus. */
+/** Qualquer falha ao montar a janela da conta vira aviso (e fica no registro) em vez de fechar a Valen AI. */
 private inline fun MainActivity.protegido(onde: String, bloco: () -> Unit) {
     try { bloco() } catch (e: Throwable) {
         Registro.anotar(this, "erro", "$onde → " + Registro.resumoDoErro(e).replace("\n", " | "))
@@ -42,7 +42,7 @@ private fun MainActivity.formularioDeConta(criar: Boolean, email0: String = "", 
     val pendente = VetorialId.pegarAviso(this)
     CaixaBuilder(this)
         .setTitle(if (criar) "Criar conta Vetorial ID" else "Entrar com o Vetorial ID")
-        .setMessage(pendente.ifBlank { "Um login só para a Vênus (celular, Windows e iPhone), o Vindex e o Vortex." })
+        .setMessage(pendente.ifBlank { "Um login só para a Valen AI (celular, Windows e iPhone), o Vindex e o Vortex." })
         .setView(android.widget.ScrollView(this).apply { addView(coluna) })
         .setPositiveButton(if (criar) "Criar conta" else "Entrar") { _, _ ->
             val e = email.text.toString().trim(); val s = senha.text.toString(); val n = nome?.text?.toString().orEmpty().trim()
@@ -73,6 +73,11 @@ private fun MainActivity.tentarLogin(criar: Boolean, email: String, senha: Strin
                     resp.json.optJSONArray("dispositivos").itens().map { d ->
                         "Remover ${d.optString("nome")}" to { tentarLogin(false, email, senha, nome, null, d.optString("id")) }
                     } + ("Cancelar login neste aparelho" to { aviso("Login cancelado.") }))
+                resp.status == 402 -> CaixaBuilder(this).setTitle("Assine para continuar").setMessage(resp.erro() + "\n\nDepois de pagar, volte aqui e entre de novo.")
+                    .setPositiveButton("Assinar") { _, _ ->
+                        val url = VetorialId.enderecoDeAssinar(codigo)
+                        try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) } catch (e: Exception) { aviso(url) }
+                    }.setNegativeButton("Sair", null).show()
                 else -> aviso(resp.erro())
             }
         }
@@ -127,7 +132,7 @@ internal fun MainActivity.abrirLicenca() {
             CaixaBuilder(this).setTitle("Licença").setMessage("$estado\n\n" + (j.optJSONObject("promocao")?.let { "Promoção de lançamento: a suíte completa por ${reaisDoPlano(it.optInt("precoCentavos"))} por mês. Quem assinar até o fim da promoção mantém esse preço por ${it.optInt("meses")} meses.\n\n" } ?: "") + "Planos a partir de R$ 49,90 por mês. Pague no cartão de crédito (renova sozinho) ou no Pix/débito (30 dias por vez, sem renovar sozinho).")
                 .setPositiveButton("Escolher plano e pagar") { _, _ ->
                     val planos = j.optJSONArray("pacotes")
-                    if (planos == null || planos.length() == 0) escolherFormaDePagar("venus", "Vênus")
+                    if (planos == null || planos.length() == 0) escolherFormaDePagar("venus", "Valen AI")
                     else escolher("Escolha o plano", (0 until planos.length()).map { i ->
                         val p = planos.getJSONObject(i)
                         "${p.optString("nome")} · ${reaisDoPlano(p.optInt("precoCentavos"))}/mês" + (if (p.optBoolean("promocao")) " (promoção)" else "") to { escolherFormaDePagar(p.optString("chave"), p.optString("nome")) }
@@ -288,7 +293,7 @@ internal object SincroniaId {
 
     private fun arredonda(x: Float) = Math.round(x * 100) / 100.0
 
-    /** Voz da Vênus (neural + velocidade e tom). Só vai para a conta depois de configurada: o padrão não apaga o que está em outro aparelho. */
+    /** Voz da Valen AI (neural + velocidade e tom). Só vai para a conta depois de configurada: o padrão não apaga o que está em outro aparelho. */
     private fun vozAtual(a: MainActivity): JSONObject? {
         val mexeu = VozNeural.chave(a).isNotBlank() || a.prefs.contains(MainActivity.PREF_VELOCIDADE) || a.prefs.contains(MainActivity.PREF_TOM)
         if (!mexeu) return null

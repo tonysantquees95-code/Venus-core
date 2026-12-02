@@ -6,7 +6,7 @@ import org.json.JSONObject
 
 /**
  * Vendas do Caixa em lojas COM site (Floot, Shopify, WooCommerce, Nuvemshop): o estoque baixa no site, mas o site não recebe
- * um pedido, então a Vênus guarda aqui, neste celular, cada venda de balcão. Elas viram pedidos pagos (ids a partir de
+ * um pedido, então a Valen AI guarda aqui, neste celular, cada venda de balcão. Elas viram pedidos pagos (ids a partir de
  * 1.000.000, que nunca colidem com os do site) para entrar no caixa do Vyntem e em "Sua loja hoje". Na loja sem site o
  * registro é o próprio catálogo interno ([CatalogoInterno.registrarVenda]).
  */

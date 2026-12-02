@@ -127,7 +127,7 @@ export function ThemingPanel() {
                 );
               })}
             </div>
-            <p className="text-xs text-suave">Automática: as cores mudam devagar, nos tons da Vênus.</p>
+            <p className="text-xs text-suave">Automática: as cores mudam devagar, nos tons da Valen AI.</p>
 
             <div className="flex flex-col gap-3 rounded-2xl border border-borda bg-painel p-4">
               <span className="w-fit rounded-full bg-venus px-4 py-1.5 text-sm font-medium text-sobre-venus">Destaque</span>

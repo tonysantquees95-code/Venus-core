@@ -27,7 +27,7 @@ import { useCatalogo } from "./empresa/CatalogoProvider";
 import { usePreferencias } from "./ajustes/Preferencias";
 import { CHAVE_PAINEL, chaveDoDia, deveMostrar, montarPainel } from "./ajustes/painelDoDia";
 
-const TITULOS: Record<Tela, string> = { chat: "Chat", robo: "Vênus Robô", empresa: "Minha loja", tema: "Aparência", ajustes: "Ajustes" };
+const TITULOS: Record<Tela, string> = { chat: "Chat", robo: "Valen AI Robô", empresa: "Minha loja", tema: "Aparência", ajustes: "Ajustes" };
 
 /**
  * Uma interface só, igual ao app Android: o chat é a tela principal e o resto abre pelo menu em gaveta (sem barra fixa).

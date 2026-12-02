@@ -15,7 +15,7 @@
         <item name="android:alertDialogTheme">@style/Tema.Dialogo</item>
     </style>
 
-    <!-- Janelas de diálogo com a cara da Vênus -->
+    <!-- Janelas de diálogo com a cara da Valen AI -->
     <style name="Tema.Dialogo" parent="android:Theme.Material.Dialog.Alert">
         <item name="android:windowBackground">@drawable/fundo_dialogo</item>
         <item name="android:colorAccent">@color/destaque</item>

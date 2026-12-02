@@ -178,7 +178,7 @@ internal fun MainActivity.administrarLicencas() {
                 try {
                     val p = Licenca.criarChaveAdmin(this)
                     (getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager)
-                        .setPrimaryClip(android.content.ClipData.newPlainText("Chave pública da Vênus", p))
+                        .setPrimaryClip(android.content.ClipData.newPlainText("Chave pública da Valen AI", p))
                     responder("Chave pública copiada. Mande para o Claude embutir no app; depois disso você já consegue gerar códigos aqui.")
                 } catch (e: Exception) {
                     responder("Não consegui criar a chave: ${e.message}")

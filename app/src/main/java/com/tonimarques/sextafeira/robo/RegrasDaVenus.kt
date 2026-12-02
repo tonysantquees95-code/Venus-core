@@ -4,8 +4,8 @@ import android.content.Context
 import org.json.JSONArray
 
 /**
- * Lê as regras de venda que o dono preencheu na Vênus (pagamento, frete, retirada…). As respostas prontas dessas perguntas saem daqui, exatas, sem passar pela IA.
- * Se a Vênus não estiver instalada (ou for antiga), devolve null e o robô pergunta à Vênus da loja no site.
+ * Lê as regras de venda que o dono preencheu na Valen AI (pagamento, frete, retirada…). As respostas prontas dessas perguntas saem daqui, exatas, sem passar pela IA.
+ * Se a Valen AI não estiver instalada (ou for antiga), devolve null e o robô pergunta à Valen AI da loja no site.
  */
 object RegrasDaVenus {
 

@@ -23,7 +23,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 /**
- * Páginas do servidor que o lojista usa dentro da Vênus, em tela cheia: a agenda de serviços e o criador de sites.
+ * Páginas do servidor que o lojista usa dentro da Valen AI, em tela cheia: a agenda de serviços e o criador de sites.
  * O token vai no #fragmento (nunca sai do aparelho) e a loja aberta, se for uma das extras, vai junto em `l=`.
  * Escolher foto (galeria/câmera) e baixar o logo funcionam aqui dentro; links de fora (WhatsApp etc.) abrem no app certo.
  */
@@ -118,12 +118,12 @@ internal fun MainActivity.abrirFeedback() {
     abrirPaginaDoServidor("Feedback", "/feedback?app=venus&v=" + Uri.encode(versao) + "&p=android", semConta = true)
 }
 
-/** Aprender a usar a Vênus: vídeos curtos e passo a passo (página pública do servidor, sem login; abre sem o cabeçalho do site). */
+/** Aprender a usar a Valen AI: vídeos curtos e passo a passo (página pública do servidor, sem login; abre sem o cabeçalho do site). */
 internal fun MainActivity.abrirAprender() {
-    abrirPaginaDoServidor("Aprender a usar a Vênus", "/aprender.html#app=venus", semConta = true)
+    abrirPaginaDoServidor("Aprender a usar a Valen AI", "/aprender.html#app=venus", semConta = true)
 }
 
-/** O que a página pode pedir ao app: guardar um arquivo (o logo em PNG/SVG) na pasta Download › Vênus. */
+/** O que a página pode pedir ao app: guardar um arquivo (o logo em PNG/SVG) na pasta Download › Valen AI. */
 internal class PonteDaPagina(private val atividade: MainActivity) {
     @JavascriptInterface
     fun baixar(nome: String, mime: String, base64: String) {
@@ -139,11 +139,11 @@ internal class PonteDaPagina(private val atividade: MainActivity) {
                     put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Vênus")
                 }
                 val uri = atividade.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v)
-                if (uri == null) null else { atividade.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }; "Download › Vênus" }
+                if (uri == null) null else { atividade.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }; "Download › Valen AI" }
             } else {
                 val pasta = java.io.File(atividade.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS), "Vênus").apply { mkdirs() }
                 java.io.File(pasta, limpo).writeBytes(bytes)
-                "a pasta Documentos do app Vênus"
+                "a pasta Documentos do app Valen AI"
             }
         } catch (e: Exception) { null }
         atividade.runOnUiThread { atividade.aviso(if (onde != null) "Guardado em $onde: $limpo" else "Não consegui guardar o arquivo.") }

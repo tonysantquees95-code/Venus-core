@@ -5,7 +5,7 @@ import android.database.sqlite.SQLiteDatabase
 import java.util.concurrent.TimeUnit
 
 /**
- * O que a Vênus sabe por conta própria, guardado no celular:
+ * O que a Valen AI sabe por conta própria, guardado no celular:
  *  - novidades dos assuntos que ela acompanha (atualizadas sozinhas a cada 6 horas);
  *  - respostas que ela já deu (inclusive as que vieram do Gemini), para não precisar perguntar de novo.
  */

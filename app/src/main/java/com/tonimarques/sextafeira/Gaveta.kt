@@ -115,7 +115,7 @@ class Gaveta(private val a: MainActivity) : FrameLayout(a) {
     private fun grupos(): List<Pair<String, List<Item>>> = listOf(
         "Assistente" to listOf(
             Item(R.drawable.ic_conversas, "Conversa", true) { fechar() },
-            Item(R.drawable.ic_robo, "Vênus Robô") { fechar(); a.abrirRobo() },
+            Item(R.drawable.ic_robo, "Valen AI Robô") { fechar(); a.abrirRobo() },
         ),
         "Negócio" to listOf(
             Item(R.drawable.ic_publicacoes, "Minha loja") { fechar(); a.abrirCentral() },

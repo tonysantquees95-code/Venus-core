@@ -107,7 +107,7 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk Venus.apk
 
       # Assinatura v1/v2 com a chave antiga (Android 8) e v3 com a chave nova + linhagem (Android 9 em diante):
-      # quem já tem a Vênus instalada recebe a atualização por cima, sem perder nada.
+      # quem já tem a Valen AI instalada recebe a atualização por cima, sem perder nada.
       - name: Assinar com a chave nova (linhagem)
         if: env.CHAVE_NOVA == 'sim'
         env:
@@ -126,13 +126,13 @@ jobs:
 
       - name: Notas da versão
         run: |
-          { git log -1 --format=%B | grep -v -i -e "^Co-Authored-By" -e "^Claude-Session" || true; echo; echo "Baixe o arquivo Venus.apk abaixo e toque nele para instalar. Ele atualiza a Vênus mantendo seus dados."; } > notas.txt
+          { git log -1 --format=%B | grep -v -i -e "^Co-Authored-By" -e "^Claude-Session" || true; echo; echo "Baixe o arquivo Venus.apk abaixo e toque nele para instalar. Ele atualiza a Valen AI mantendo seus dados."; } > notas.txt
 
       - name: Publicar para download
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
-          name: Vênus 1.${{ github.run_number }}
+          name: Valen AI 1.${{ github.run_number }}
           body_path: notas.txt
           files: Venus.apk
           make_latest: true

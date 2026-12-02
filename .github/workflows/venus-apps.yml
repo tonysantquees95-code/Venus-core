@@ -130,7 +130,7 @@ jobs:
           ls -la exe
           arq=$(ls exe/*.exe | head -n 1)
           cp "$arq" "exe/VenusSetup.exe"
-          gh release create "win-1.${{ github.run_number }}" exe/VenusSetup.exe --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Vênus para Windows 1.${{ github.run_number }}" --notes "Instalador da Vênus para Windows."
+          gh release create "win-1.${{ github.run_number }}" exe/VenusSetup.exe --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Valen AI para Windows 1.${{ github.run_number }}" --notes "Instalador da Valen AI para Windows."
 
   mac:
     # App Mac (Electron): .dmg universal (Apple Silicon e Intel), sem assinatura da Apple.
@@ -184,4 +184,4 @@ jobs:
           ls -la dmg
           arq=$(ls dmg/*.dmg | head -n 1)
           cp "$arq" "dmg/Venus.dmg"
-          gh release create "mac-1.${{ github.run_number }}" dmg/Venus.dmg --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Vênus para Mac 1.${{ github.run_number }}" --notes "Instalador da Vênus para Mac (universal, sem assinatura da Apple: na primeira vez, clique com o botão direito e escolha Abrir)."
+          gh release create "mac-1.${{ github.run_number }}" dmg/Venus.dmg --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Valen AI para Mac 1.${{ github.run_number }}" --notes "Instalador da Valen AI para Mac (universal, sem assinatura da Apple: na primeira vez, clique com o botão direito e escolha Abrir)."

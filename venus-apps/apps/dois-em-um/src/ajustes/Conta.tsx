@@ -1,3 +1,4 @@
+import { URL_API } from "@venus/nucleo";
 import { ponteDesktop } from "../desktop/ponte";
 import { useEffect, useState, type FormEvent } from "react";
 import { ErroId, type AparelhoDaConta, type Licenca, type ListaDeAparelhos } from "../id/api";
@@ -7,6 +8,10 @@ import { haQuantoTempo, NOMES_DE_PLATAFORMA } from "./logica";
 import { IconeNomeado } from "../components/Icones";
 
 const ICONE: Record<string, string> = { android: "dispositivos", ios: "dispositivos", windows: "computador", mac: "computador", web: "site" };
+
+/** Página de assinar, no mesmo servidor do app, com o motivo do bloqueio. */
+export const enderecoDeAssinar = (motivo: string) =>
+  `${URL_API}/assinar.html?motivo=${["teste_acabou", "assinatura_vencida", "sem_plano"].includes(motivo) ? motivo : "teste_acabou"}`;
 
 /** Entrar ou criar conta, com o aviso inteligente de aparelhos (3 vinculados, 2 ativos). */
 /** Recuperar a senha sem e-mail: e-mail → escolhe 6 números ou pergunta secreta → senha nova. */
@@ -134,11 +139,13 @@ export function Entrar() {
   const [recuperando, setRecuperando] = useState(false);
   const [outroJeito, setOutroJeito] = useState(false);
   const [erro, setErro] = useState("");
+  const [assinar, setAssinar] = useState<{ motivo: string; mensagem: string } | null>(null);
   const [ocupado, setOcupado] = useState(false);
   const [escolha, setEscolha] = useState<{ tipo: "encerrar" | "remover"; itens: { id: string; titulo: string }[] } | null>(null);
 
   async function enviar(extra: { encerrar?: string; remover?: string } = {}) {
     setErro("");
+    setAssinar(null);
     setOcupado(true);
     limparAviso();
     try {
@@ -152,6 +159,8 @@ export function Entrar() {
       } else if (e instanceof ErroId && e.codigo === "limite_dispositivos") {
         setCriar(false);
         setEscolha({ tipo: "remover", itens: (e.dados.dispositivos ?? []).map((d: any) => ({ id: d.id, titulo: `${d.nome} (${NOMES_DE_PLATAFORMA[d.plataforma as keyof typeof NOMES_DE_PLATAFORMA] ?? d.plataforma})` })) });
+      } else if (e instanceof ErroId && e.status === 402) {
+        setAssinar({ motivo: e.codigo, mensagem: e.message });
       } else setErro(e instanceof Error ? e.message : "Não deu certo.");
     }
     setOcupado(false);
@@ -185,6 +194,14 @@ export function Entrar() {
         <button className={`${botaoPrimario} w-full`} disabled={ocupado}>{criar ? "Criar conta" : "Entrar"}</button>
       </form>
       {erro && <p role="alert" className="text-sm text-rose-300">{erro}</p>}
+      {assinar && (
+        <div role="alertdialog" aria-labelledby="assinar-titulo" className="space-y-3 rounded-2xl border border-white/15 bg-white/10 p-4 text-center text-sm">
+          <p id="assinar-titulo" className="text-base font-semibold">Assine para continuar</p>
+          <p className="text-suave">{assinar.mensagem} Depois de pagar, volte aqui e entre de novo.</p>
+          <a className={`${botaoPrimario} flex w-full items-center justify-center`} href={enderecoDeAssinar(assinar.motivo)} target="_blank" rel="noopener noreferrer">Assinar</a>
+          <button type="button" className={`${botaoSuave} w-full`} onClick={() => setAssinar(null)}>Sair</button>
+        </div>
+      )}
       {!criar && <button type="button" className="w-full text-center text-sm text-suave underline" onClick={() => setRecuperando(true)}>Esqueci minha senha</button>}
       {recuperando && (outroJeito
         ? <RecuperarSenha emailInicial={email} aoFechar={() => { setRecuperando(false); setOutroJeito(false); }} />
@@ -219,7 +236,7 @@ function ManutencaoDoWindows({ setMsg }: { setMsg: (m: string) => void }) {
       <p className="text-xs text-suave">Manutenção deste computador. Reinstalar ou limpar não renova o teste grátis: o computador continua reconhecido.</p>
       <div className="flex flex-wrap gap-2">
         <button className={botaoSuave} onClick={() => void rodar(p.limparDados)}>Limpar dados e reiniciar</button>
-        <button className={botaoSuave} onClick={() => void rodar(p.desinstalar)}>Desinstalar a Vênus</button>
+        <button className={botaoSuave} onClick={() => void rodar(p.desinstalar)}>Desinstalar a Valen AI</button>
       </div>
     </div>
   );

@@ -2,7 +2,7 @@
   "name": "venus-desktop",
   "version": "1.0.0",
   "private": true,
-  "description": "Vênus para Windows e Mac (Vetorial Tech): dashboard completo com bandeja do sistema, atalho global e notificações nativas.",
+  "description": "Valen AI para Windows e Mac (Vetorial Tech): dashboard completo com bandeja do sistema, atalho global e notificações nativas.",
   "author": "Vetorial Tech",
   "license": "UNLICENSED",
   "main": "main.js",
@@ -19,7 +19,7 @@
   },
   "build": {
     "appId": "tech.vetorial.venus",
-    "productName": "Vênus",
+    "productName": "Valen AI",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -35,6 +35,7 @@
       "build/tray.png"
     ],
     "win": {
+      "executableName": "Vênus",
       "icon": "build/icon.ico",
       "target": [
         "nsis"
@@ -45,7 +46,7 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Vênus",
+      "shortcutName": "Valen AI",
       "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
       "installerIcon": "build/icon.ico",
@@ -67,11 +68,11 @@
       "identity": null,
       "artifactName": "Venus-Mac-${version}.${ext}",
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "A Vênus usa o microfone para você falar com ela."
+        "NSMicrophoneUsageDescription": "A Valen AI usa o microfone para você falar com ela."
       }
     },
     "dmg": {
-      "title": "Vênus"
+      "title": "Valen AI"
     }
   }
 }

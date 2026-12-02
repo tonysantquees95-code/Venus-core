@@ -100,7 +100,7 @@ internal fun MainActivity.abrirDestinos() {
                     pedirNuvem("PUT", "/marketing/destinos/instagram", JSONObject().put("igUserId", v[0]).put("token", v[1])) { aviso("Instagram conectado.") }
                 }
             },
-            "Webhook / Vênus Robô (${marca("webhook")})" to {
+            "Webhook / Valen AI Robô (${marca("webhook")})" to {
                 perguntar("Webhook (https)", listOf("Endereço do webhook" to "")) { v ->
                     pedirNuvem("PUT", "/marketing/destinos/webhook", JSONObject().put("url", v[0])) { r ->
                         val seg = r.optString("segredo")

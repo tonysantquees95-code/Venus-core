@@ -27,11 +27,11 @@ export function PesquisaDeAssinatura({ fase, dias, plataforma, versao, aoFechar 
 
   const lista = decisao ? motivos(decisao) : [];
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-label="Você vai assinar a Vênus?">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-label="Você vai assinar a Valen AI?">
       <div className="flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col gap-3 overflow-y-auto rounded-2xl border border-borda p-5" style={{ background: "var(--color-painel)" }}>
         {!decisao ? (
           <>
-            <div><h2 className="text-xl font-black">Como está sendo?</h2><p className="text-sm text-suave">Você pretende assinar a Vênus? Sua resposta nos ajuda a melhorar.</p></div>
+            <div><h2 className="text-xl font-black">Como está sendo?</h2><p className="text-sm text-suave">Você pretende assinar a Valen AI? Sua resposta nos ajuda a melhorar.</p></div>
             <div role="group" aria-label="Sua decisão" className="flex flex-col gap-2">
               {DECISOES.map((d) => <button key={d.id} onClick={() => setDecisao(d.id)} className={`${botaoSuave} w-full py-3 text-base`}>{d.nome}</button>)}
             </div>

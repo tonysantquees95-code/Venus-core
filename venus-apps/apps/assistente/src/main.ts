@@ -2,7 +2,7 @@ import "./estilo.css";
 import { rodandoNoApp, saudeDoServidor } from "@venus/nucleo";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
-app.innerHTML = `<main><h1>VÊNUS</h1><p>Assistente pessoal e comercial</p><p id="estado">Conectando…</p></main>`;
+app.innerHTML = `<main><h1>VALEN AI</h1><p>Assistente pessoal e comercial</p><p id="estado">Conectando…</p></main>`;
 
 const estado = document.querySelector<HTMLParagraphElement>("#estado")!;
 saudeDoServidor()

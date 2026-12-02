@@ -1,5 +1,5 @@
-// Atualização da Vênus para Windows: só a lógica pura (testável). O download e a instalação ficam no main.js.
-// O servidor da Vênus diz qual é a versão mais nova em /atualizacao?app=windows e dá o link do instalador.
+// Atualização da Valen AI para Windows: só a lógica pura (testável). O download e a instalação ficam no main.js.
+// O servidor da Valen AI diz qual é a versão mais nova em /atualizacao?app=windows e dá o link do instalador.
 
 const HOSTS = [/^github\.com$/i, /(^|\.)githubusercontent\.com$/i];
 export const LIMITE_DE_BYTES = 500 * 1024 * 1024;
@@ -41,5 +41,5 @@ export function arquivoConfere(info, tamanhoBaixado, sha256Baixado) {
   return tamanhoBaixado > 1_000_000; // um instalador de verdade tem megabytes
 }
 
-/** Instalação silenciosa do NSIS: atualiza por cima e abre a Vênus de novo. */
+/** Instalação silenciosa do NSIS: atualiza por cima e abre a Valen AI de novo. */
 export const argsDoInstalador = () => ["/S", "--updated", "--force-run"];

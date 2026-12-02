@@ -111,7 +111,7 @@ function JanelaDaLoja({ tipo, aoFechar }: { tipo: Tipo; aoFechar: (texto?: strin
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
           {!ponte ? (
-            <p className="text-sm text-suave">Esta janelinha funciona no app da Vênus para Windows. No celular, use a Vênus do próprio celular.</p>
+            <p className="text-sm text-suave">Esta janelinha funciona no app da Valen AI para Windows. No celular, use a Valen AI do próprio celular.</p>
           ) : estado === "carregando" ? (
             <p className="text-sm text-suave">Abrindo…</p>
           ) : estado === "entrar" ? (

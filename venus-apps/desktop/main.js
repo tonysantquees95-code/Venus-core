@@ -1,4 +1,4 @@
-// Vênus para Windows: janela do dashboard + bandeja do sistema + atalho global + notificações nativas
+// Valen AI para Windows: janela do dashboard + bandeja do sistema + atalho global + notificações nativas
 // + monitor de conexão com os Workers. A interface é o mesmo app React (Dois em Um) dos outros aparelhos.
 const { app, BrowserWindow, Tray, Menu, Notification, globalShortcut, ipcMain, nativeImage, protocol, net, shell, dialog, session, safeStorage } = require("electron");
 const fs = require("node:fs");
@@ -29,6 +29,10 @@ let novaVersao = null; // { numero, ... } quando o servidor tem versão mais nov
 let instalando = false;
 let jaPerguntou = 0;
 
+// o app mudou de nome (antes Vênus): quem já usava continua com a mesma pasta de dados (login, loja, conversas)
+const pastaAntiga = require("node:path").join(app.getPath("appData"), "Vênus");
+if (require("node:fs").existsSync(pastaAntiga)) app.setPath("userData", pastaAntiga);
+
 const trava = app.requestSingleInstanceLock();
 if (!trava) app.quit();
 app.on("second-instance", () => mostrar());
@@ -43,25 +47,25 @@ function mostrar() {
 function criarJanela(oculta) {
   janela = new BrowserWindow({
     width: 1280, height: 820, minWidth: 420, minHeight: 600,
-    show: !oculta, backgroundColor: "#08080F", title: "Vênus", autoHideMenuBar: true,
+    show: !oculta, backgroundColor: "#08080F", title: "Valen AI", autoHideMenuBar: true,
     ...(MAC ? {} : { icon: path.join(__dirname, "build", "icon.ico") }),
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true },
   });
-  // só o microfone (para falar com a Vênus) e as notificações; o resto é negado
+  // só o microfone (para falar com a Valen AI) e as notificações; o resto é negado
   janela.webContents.session.setPermissionRequestHandler((_wc, permissao, ok) => ok(permissao === "media" || permissao === "notifications"));
   janela.webContents.session.setPermissionCheckHandler((_wc, permissao) => permissao === "media" || permissao === "notifications");
   janela.loadURL("app://venus/index.html");
   // links de fora abrem no navegador; o app nunca navega para outro site
   janela.webContents.setWindowOpenHandler(({ url }) => { if (statusModulo.linkExterno(url)) shell.openExternal(url); return { action: "deny" }; });
   janela.webContents.on("will-navigate", (e, url) => { if (!statusModulo.ehDoApp(url)) { e.preventDefault(); if (statusModulo.linkExterno(url)) shell.openExternal(url); } });
-  // fechar a janela esconde na bandeja: a Vênus continua em segundo plano
+  // fechar a janela esconde na bandeja: a Valen AI continua em segundo plano
   janela.on("close", (e) => { if (!saindo) { e.preventDefault(); janela.hide(); } });
   janela.on("closed", () => { janela = null; });
 }
 
 function montarBandeja() {
   bandeja = new Tray(nativeImage.createFromPath(path.join(__dirname, "build", "tray.png")));
-  bandeja.setToolTip("Vênus");
+  bandeja.setToolTip("Valen AI");
   bandeja.on("click", () => (janela && janela.isVisible() && janela.isFocused() ? janela.hide() : mostrar()));
   atualizarMenu();
 }
@@ -70,11 +74,11 @@ function atualizarMenu() {
   if (!bandeja) return;
   const iniciar = app.getLoginItemSettings().openAtLogin;
   bandeja.setContextMenu(Menu.buildFromTemplate([
-    { label: "Abrir a Vênus", click: mostrar },
+    { label: "Abrir a Valen AI", click: mostrar },
     { label: `Chamar de qualquer tela: ${NOME_ATALHO}`, enabled: false },
     { type: "separator" },
     { label: statusModulo.textoDoStatus(ultimoStatus), enabled: false },
-    ...(novaVersao ? [{ label: `Atualizar a Vênus para a versão 1.${novaVersao.numero}`, click: () => void conferirAtualizacao(true) }] : []),
+    ...(novaVersao ? [{ label: `Atualizar a Valen AI para a versão 1.${novaVersao.numero}`, click: () => void conferirAtualizacao(true) }] : []),
     { label: "Verificar atualizações", click: () => void conferirAtualizacao(true) },
     { label: MAC ? "Iniciar com o Mac" : "Iniciar com o Windows", type: "checkbox", checked: iniciar, click: (i) => definirIniciar(i.checked) },
     { type: "separator" },
@@ -110,8 +114,8 @@ async function medir(monitor) {
   ultimoStatus = { online: r.online, ms: r.ms, quando: Date.now() };
   if (r.mudou) atualizarMenu();
   if (janela) janela.webContents.send("venus:status", ultimoStatus);
-  if (r.aviso === "caiu") notificar("Vênus sem conexão", "Não consegui falar com o servidor. Vou avisar quando voltar.");
-  if (r.aviso === "voltou") notificar("Vênus conectada de novo", "A conexão com o servidor voltou.");
+  if (r.aviso === "caiu") notificar("Valen AI sem conexão", "Não consegui falar com o servidor. Vou avisar quando voltar.");
+  if (r.aviso === "voltou") notificar("Valen AI conectada de novo", "A conexão com o servidor voltou.");
 }
 
 app.whenReady().then(async () => {
@@ -186,7 +190,7 @@ async function baixarAtualizacao() {
   const avisar = (p) => { if (janela) janela.webContents.send("venus:atualizacao-progresso", p); };
   try {
     const info = await infoDoServidor(); // o link do GitHub vale poucos minutos: pede de novo na hora de baixar
-    if (!info || !atualizador.temNovaVersao(app.getVersion(), info.numero)) return { ok: false, erro: "A Vênus já está na versão mais nova." };
+    if (!info || !atualizador.temNovaVersao(app.getVersion(), info.numero)) return { ok: false, erro: "A Valen AI já está na versão mais nova." };
     if (baixada && baixada.numero === info.numero && fs.existsSync(baixada.arquivo)) return { ok: true, pronta: true };
     const arquivo = path.join(os.tmpdir(), `VenusSetup-${info.numero}.exe`);
     const r = await net.fetch(info.url);
@@ -220,7 +224,7 @@ async function baixarAtualizacao() {
   }
 }
 
-/** Etapa 2: roda o instalador já baixado em modo silencioso e fecha a Vênus para ela ser trocada. */
+/** Etapa 2: roda o instalador já baixado em modo silencioso e fecha a Valen AI para ela ser trocada. */
 function instalarBaixada() {
   if (!baixada || !fs.existsSync(baixada.arquivo)) return { ok: false, erro: "Ainda não há atualização baixada." };
   const filho = spawn(baixada.arquivo, atualizador.argsDoInstalador(), { detached: true, stdio: "ignore" });
@@ -235,24 +239,24 @@ function instalarBaixada() {
 async function conferirAtualizacao(manual) {
   const r = await verificarAtualizacao();
   if (!r.disponivel) {
-    if (manual) void dialog.showMessageBox({ type: r.erro ? "warning" : "info", title: "Vênus", message: r.erro || `A Vênus já está na versão mais nova (${r.atual}).`, buttons: ["OK"] });
+    if (manual) void dialog.showMessageBox({ type: r.erro ? "warning" : "info", title: "Valen AI", message: r.erro || `A Valen AI já está na versão mais nova (${r.atual}).`, buttons: ["OK"] });
     return;
   }
   if (!manual && jaPerguntou === novaVersao.numero) return;
   jaPerguntou = novaVersao.numero;
   const alvo = janela && janela.isVisible() ? janela : undefined;
   const { response } = await dialog.showMessageBox(alvo, {
-    type: "question", title: "Atualização da Vênus", buttons: ["Baixar agora", "Depois"], defaultId: 0, cancelId: 1,
-    message: `Tem uma versão nova da Vênus (${r.nova}).`,
-    detail: (r.notas ? r.notas + "\n\n" : "") + (MAC ? "Vou abrir o download. Depois de baixar, abra o arquivo e arraste a Vênus para a pasta Aplicativos, trocando a antiga." : "Vou baixar agora, mostrando o andamento em Ajustes › Atualizações. Quando terminar, você escolhe a hora de instalar."),
+    type: "question", title: "Atualização da Valen AI", buttons: ["Baixar agora", "Depois"], defaultId: 0, cancelId: 1,
+    message: `Tem uma versão nova da Valen AI (${r.nova}).`,
+    detail: (r.notas ? r.notas + "\n\n" : "") + (MAC ? "Vou abrir o download. Depois de baixar, abra o arquivo e arraste a Valen AI para a pasta Aplicativos, trocando a antiga." : "Vou baixar agora, mostrando o andamento em Ajustes › Atualizações. Quando terminar, você escolhe a hora de instalar."),
   });
   if (response === 0) {
     const i = await baixarAtualizacao();
-    if (!i.ok) { void dialog.showMessageBox({ type: "warning", title: "Vênus", message: i.erro, buttons: ["OK"] }); return; }
+    if (!i.ok) { void dialog.showMessageBox({ type: "warning", title: "Valen AI", message: i.erro, buttons: ["OK"] }); return; }
     if (i.pronta) {
       const { response: r2 } = await dialog.showMessageBox(janela && janela.isVisible() ? janela : undefined, {
-        type: "question", title: "Atualização da Vênus", buttons: ["Instalar agora", "Depois"], defaultId: 0, cancelId: 1,
-        message: `A Vênus ${r.nova} está pronta para instalar.`, detail: "A Vênus fecha, atualiza sozinha e abre de novo em alguns segundos.",
+        type: "question", title: "Atualização da Valen AI", buttons: ["Instalar agora", "Depois"], defaultId: 0, cancelId: 1,
+        message: `A Valen AI ${r.nova} está pronta para instalar.`, detail: "A Valen AI fecha, atualiza sozinha e abre de novo em alguns segundos.",
       });
       if (r2 === 0) instalarBaixada();
     }
@@ -352,9 +356,9 @@ function idDoComputador() {
 const ID_DO_COMPUTADOR = idDoComputador();
 ipcMain.on("venus:id-do-computador", (e) => { e.returnValue = ID_DO_COMPUTADOR; });
 
-/** Limpeza: apaga tudo o que a Vênus guardou neste computador (login, conversas, cache) e abre limpa. */
+/** Limpeza: apaga tudo o que a Valen AI guardou neste computador (login, conversas, cache) e abre limpa. */
 ipcMain.handle("venus:limpar-dados", async () => {
-  const { response } = await dialog.showMessageBox({ type: "warning", title: "Vênus", message: "Limpar os dados da Vênus neste computador?", detail: "Você sai da conta e as conversas guardadas aqui são apagadas. O que está na sua conta Vetorial ID continua lá.", buttons: ["Limpar e reiniciar", "Cancelar"], defaultId: 1, cancelId: 1 });
+  const { response } = await dialog.showMessageBox({ type: "warning", title: "Valen AI", message: "Limpar os dados da Valen AI neste computador?", detail: "Você sai da conta e as conversas guardadas aqui são apagadas. O que está na sua conta Vetorial ID continua lá.", buttons: ["Limpar e reiniciar", "Cancelar"], defaultId: 1, cancelId: 1 });
   if (response !== 0) return { ok: false };
   try {
     await session.defaultSession.clearStorageData();
@@ -366,14 +370,14 @@ ipcMain.handle("venus:limpar-dados", async () => {
   return { ok: true };
 });
 
-/** Desinstalar: abre o desinstalador do Windows da própria Vênus (o de "Aplicativos instalados") e fecha o app. */
+/** Desinstalar: abre o desinstalador do Windows da própria Valen AI (o de "Aplicativos instalados") e fecha o app. */
 ipcMain.handle("venus:desinstalar", async () => {
-  const { response } = await dialog.showMessageBox({ type: "warning", title: "Vênus", message: "Desinstalar a Vênus deste computador?", detail: "Para instalar de novo depois, baixe o instalador no Painel Dev ou no site. Sua conta e seus dados na nuvem não são apagados.", buttons: ["Desinstalar", "Cancelar"], defaultId: 1, cancelId: 1 });
+  const { response } = await dialog.showMessageBox({ type: "warning", title: "Valen AI", message: "Desinstalar a Valen AI deste computador?", detail: "Para instalar de novo depois, baixe o instalador no Painel Dev ou no site. Sua conta e seus dados na nuvem não são apagados.", buttons: ["Desinstalar", "Cancelar"], defaultId: 1, cancelId: 1 });
   if (response !== 0) return { ok: false };
-  if (MAC) return { ok: false, erro: "No Mac, feche a Vênus e arraste o app da pasta Aplicativos para a Lixeira." };
+  if (MAC) return { ok: false, erro: "No Mac, feche a Valen AI e arraste o app da pasta Aplicativos para a Lixeira." };
   const pasta = require("node:path").dirname(process.execPath);
   const alvo = require("node:fs").readdirSync(pasta).find((f) => /^Uninstall .*\.exe$/i.test(f));
-  if (!alvo) return { ok: false, erro: "Não achei o desinstalador. Use Configurações do Windows → Aplicativos → Vênus → Desinstalar." };
+  if (!alvo) return { ok: false, erro: "Não achei o desinstalador. Use Configurações do Windows → Aplicativos → Valen AI → Desinstalar." };
   try {
     const f = spawn(require("node:path").join(pasta, alvo), [], { detached: true, stdio: "ignore" });
     f.on("error", () => {});

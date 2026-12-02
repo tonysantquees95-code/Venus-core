@@ -5,7 +5,7 @@ import android.os.Build
 import org.json.JSONObject
 
 /**
- * Vetorial ID no Android: login único (e-mail e senha) que vale na Vênus, no Windows, no iPhone, no Vindex e no Vortex.
+ * Vetorial ID no Android: login único (e-mail e senha) que vale na Valen AI, no Windows, no iPhone, no Vindex e no Vortex.
  * Até 3 aparelhos vinculados e 2 usando ao mesmo tempo; o app dá um batimento (ping) a cada minuto.
  */
 object VetorialId {
@@ -129,6 +129,10 @@ object VetorialId {
 
     private fun aparelho(ctx: Context) = JSONObject().put("id", Nuvem.dispositivo(ctx).ifBlank { "android-${Build.MODEL}-${Build.ID}".padEnd(8, 'x') })
         .put("nome", Build.MODEL.orEmpty().ifBlank { "Android" }).put("plataforma", "android")
+
+    /** Página de assinar, no mesmo servidor do app, com o motivo do bloqueio. */
+    fun enderecoDeAssinar(motivo: String): String =
+        Servidor.ENDERECO + "/assinar.html?motivo=" + (motivo.takeIf { it in setOf("teste_acabou", "assinatura_vencida", "sem_plano") } ?: "teste_acabou")
 
     // ------------------------------------------------------------------ rede (chamar fora da tela principal)
     fun entrar(ctx: Context, email: String, senha: String, encerrar: String? = null, remover: String? = null): Nuvem.Resposta {

@@ -5,7 +5,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Liga a Vênus ao Vyntem (app grátis de finanças): cada venda PAGA e confirmada vira uma entrada no caixa do Vyntem,
+ * Liga a Valen AI ao Vyntem (app grátis de finanças): cada venda PAGA e confirmada vira uma entrada no caixa do Vyntem,
  * com o número do pedido e o nome do cliente. Pedido aguardando pagamento nunca é enviado; venda cancelada ou devolvida
  * depois de enviada vira um estorno. O servidor guarda uma vez só por pedido (reenviar não duplica) e o Vyntem busca e lança.
  * Roda junto do vigia da loja (~15 min). Só vale para vendas a partir do momento em que a pessoa liga.

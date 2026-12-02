@@ -25,6 +25,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-02 | A Vênus passou a se chamar **Valen AI**; a chamada por voz é "Ei Valen" ("Ei Vênus" ainda é aceito). Login recusado por falta de plano (402) mostra o botão Assinar. NÃO mudar: `applicationId`, `appId`, nomes dos instaladores, pastas "Vênus" dos arquivos salvos e a pasta de dados do Windows. | `Marca.kt`, `Cerebro.kt`, `Interruptor.kt`, `desktop/package.json`, `desktop/main.js` |
 | 29/11/2026 | Menu trocado pelo padrão da suíte (modelo: Painel Dev, `barra.css`): grupos, Ir para, item encaixado no trilho de atalhos | menu |
 | 29/11/2026 | Visual padrão da suíte: marca no canto com o botão do menu abaixo, marca discreta no fundo e menu de vidro; a conversa continua abrindo primeiro | `MainActivity.kt`, `Gaveta.kt`, `dois-em-um/src` |
 | 28/11/2026 | Análise de segurança do código (CodeQL) a cada mudança e toda segunda; os avisos ficam na aba Security. Não usa segredos nem publica | `.github/workflows/codeql.yml` |

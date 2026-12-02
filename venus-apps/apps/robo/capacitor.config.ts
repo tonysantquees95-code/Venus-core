@@ -2,7 +2,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
   appId: "com.vetorialtech.venus.robo",
-  appName: "Vênus Robô",
+  appName: "Valen AI Robô",
   webDir: "dist",
   android: { allowMixedContent: false },
   server: { androidScheme: "https" }

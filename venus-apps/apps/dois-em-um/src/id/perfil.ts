@@ -25,9 +25,9 @@ export function textoDaAssinatura(l: Pick<Licenca, "acesso" | "emTeste" | "diasD
 export type ComandoConta = "status" | "conectar" | "sair" | "dispositivos";
 const sem = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 
-/** Entende "Vênus, qual é o status da minha conta?", "sair da minha conta aqui", "conectar minha conta no novo dispositivo"… */
+/** Entende "Valen, qual é o status da minha conta?", "sair da minha conta aqui", "conectar minha conta no novo dispositivo"… */
 export function interpretarComandoConta(texto: string): ComandoConta | null {
-  const t = sem(texto).replace(/^(venus|vênus) /, "");
+  const t = sem(texto).replace(/^(valen( ai)?|venus|vênus) /, "");
   if (/\b(sair|deslogar|desconectar|encerrar|fazer logout|logout)\b.*\b(conta|login|sessao)\b/.test(t) || /^(sair|logout|deslogar)$/.test(t)) return "sair";
   if (/\b(conectar|entrar|logar|vincular|fazer login|login)\b.*\b(conta|vetorial id)\b/.test(t) || /\bconta\b.*\b(novo dispositivo|novo aparelho|outro aparelho|outro celular)\b/.test(t)) return "conectar";
   if (/\b(quais|ver|mostrar|listar|meus|onde)\b.*\b(dispositivos|aparelhos|conectad[oa]s?)\b/.test(t) && /\b(dispositivos|aparelhos|conta)\b/.test(t)) return "dispositivos";

@@ -242,7 +242,7 @@ object GeradorDeCatalogo {
     /** A foto do produto, quadrada e pequena (o PDF guarda a imagem sem compressão JPEG: 768px por foto dava 33 MB). */
     private fun foto(p: Loja.Produto): Bitmap? {
         val url = p.bruto?.optString("imageUrl")?.takeIf { it.isNotBlank() && it != "null" } ?: return null
-        // foto no site (Floot, Shopify…): baixa; no catálogo da Vênus: lê do celular. Nos dois casos, reduzida
+        // foto no site (Floot, Shopify…): baixa; no catálogo da Valen AI: lê do celular. Nos dois casos, reduzida
         val bytes = if (url.startsWith("file://")) java.io.File(url.removePrefix("file://")).takeIf { it.exists() }?.readBytes()
         else {
             val c = java.net.URL(Loja.enderecoCompleto(url)).openConnection() as java.net.HttpURLConnection

@@ -5,13 +5,13 @@ import java.io.InputStream
 import java.util.zip.GZIPInputStream
 
 /**
- * O dicionário da Vênus: cerca de 367 mil palavras do português (verbetes, conjugações, plurais e formas
+ * O dicionário da Valen AI: cerca de 367 mil palavras do português (verbetes, conjugações, plurais e formas
  * do dia a dia), guardadas no próprio app, sem internet. Serve para:
  *  - nunca "corrigir" uma palavra que existe ("charada" não vira "chamada");
  *  - responder se uma palavra existe e sugerir a escrita certa ("dacueba" → não existe).
  *
  * Fontes: léxico e conjugações de fserb/pt-br (MIT) e frequência de uso do OpenSubtitles (FrequencyWords, CC BY-SA 4.0).
- * As palavras ficam sem acento, como a Vênus compara tudo.
+ * As palavras ficam sem acento, como a Valen AI compara tudo.
  */
 object Lexico {
 

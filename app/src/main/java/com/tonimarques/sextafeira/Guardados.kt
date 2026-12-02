@@ -11,8 +11,8 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Textos que a pessoa guarda das respostas da Vênus ("Guardar" embaixo da resposta).
- * Viram um arquivo de texto na pasta Download › Vênus (no Android 10+ sem pedir permissão),
+ * Textos que a pessoa guarda das respostas da Valen AI ("Guardar" embaixo da resposta).
+ * Viram um arquivo de texto na pasta Download › Valen AI (no Android 10+ sem pedir permissão),
  * para a pessoa achar depois no app Arquivos.
  */
 object Guardados {
@@ -36,11 +36,11 @@ object Guardados {
                 }
                 val uri = contexto.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, valores) ?: return null
                 contexto.contentResolver.openOutputStream(uri)?.use { it.write(texto.toByteArray(Charsets.UTF_8)) } ?: return null
-                "Download › Vênus"
+                "Download › Valen AI"
             } else {
                 val pasta = File(contexto.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS), "Vênus").apply { mkdirs() }
                 File(pasta, nome).writeText(texto)
-                "a pasta Documentos do app Vênus"
+                "a pasta Documentos do app Valen AI"
             }
         } catch (e: Exception) {
             null

@@ -10,10 +10,10 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Entrega as regras de venda ao Vênus Robô (outro app), lendo na hora do Perfil: uma linha com o JSON das regras,
+ * Entrega as regras de venda ao Valen AI Robô (outro app), lendo na hora do Perfil: uma linha com o JSON das regras,
  * o texto para as IAs e as perguntas e respostas prontas (pagamento, frete, retirada…).
- * Só apps assinados com a mesma chave da Vênus podem ler (permissão de assinatura LER_REGRAS).
- * Somente leitura: as regras mudam só nos ajustes da Vênus.
+ * Só apps assinados com a mesma chave da Valen AI podem ler (permissão de assinatura LER_REGRAS).
+ * Somente leitura: as regras mudam só nos ajustes da Valen AI.
  */
 class ProvedorDeRegras : ContentProvider() {
 
@@ -37,12 +37,12 @@ class ProvedorDeRegras : ContentProvider() {
     }
 
     /**
-     * "atender": o Vênus Robô pergunta à Vênus deste celular (cada lojista com a sua loja). Bloqueante, roda numa
-     * thread do sistema. Só apps assinados com a chave da Vênus (permissão de assinatura) podem chamar.
+     * "atender": o Valen AI Robô pergunta à Valen AI deste celular (cada lojista com a sua loja). Bloqueante, roda numa
+     * thread do sistema. Só apps assinados com a chave da Valen AI (permissão de assinatura) podem chamar.
      */
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
         val ctx = context ?: return null
-        ctx.enforceCallingOrSelfPermission(PERMISSAO, "Só o Vênus Robô pode pedir respostas à Vênus.")
+        ctx.enforceCallingOrSelfPermission(PERMISSAO, "Só o Valen AI Robô pode pedir respostas à Valen AI.")
         if (method != "atender" || extras == null) return null
         val saida = AtendenteDoRobo.atender(
             ctx, extras.getString("pacote").orEmpty(), extras.getString("cliente").orEmpty(),

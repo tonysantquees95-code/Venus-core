@@ -95,7 +95,7 @@ export type IntencaoDaLoja = "cadastrar" | "atualizar" | null;
 export function intencaoDaLoja(texto: string): IntencaoDaLoja {
   const t = semAcento(texto).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
   if (t.split(" ").length > 8) return null; // frase longa é conversa (ex.: pergunta sobre como cadastrar)
-  if (/^(venus )?(quero |preciso |pode |vamos |vou )?(cadastr\w+|adicion\w+|cri\w+|inclu\w+)( um| o| outro)?( novo)? produto\b/.test(t) || /^(venus )?(novo produto|cadastro de produto)\b/.test(t)) return "cadastrar";
-  if (/^(venus )?(quero |preciso |pode |vamos |vou )?(atualiz\w+|alter\w+|edit\w+|mud\w+|troc\w+)( um| o| os| a| as)? (produtos?|estoque|preco|precos|valor|foto|descricao|custo)\b/.test(t)) return "atualizar";
+  if (/^((?:valen(?: ai)?|venus) )?(quero |preciso |pode |vamos |vou )?(cadastr\w+|adicion\w+|cri\w+|inclu\w+)( um| o| outro)?( novo)? produto\b/.test(t) || /^((?:valen(?: ai)?|venus) )?(novo produto|cadastro de produto)\b/.test(t)) return "cadastrar";
+  if (/^((?:valen(?: ai)?|venus) )?(quero |preciso |pode |vamos |vou )?(atualiz\w+|alter\w+|edit\w+|mud\w+|troc\w+)( um| o| os| a| as)? (produtos?|estoque|preco|precos|valor|foto|descricao|custo)\b/.test(t)) return "atualizar";
   return null;
 }

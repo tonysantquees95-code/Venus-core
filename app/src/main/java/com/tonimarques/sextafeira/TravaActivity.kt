@@ -20,7 +20,7 @@ import android.widget.TextView
 import org.json.JSONObject
 
 /**
- * Trava de segurança: o Vênus só abre com Vetorial ID e licença válida (teste de 7 dias ou plano).
+ * Trava de segurança: o Valen AI só abre com Vetorial ID e licença válida (teste de 7 dias ou plano).
  * Tela única com três estados: entrar/criar conta (com recuperação de senha), "o seu teste acabou" e "confirmando a conta".
  */
 class TravaActivity : Activity() {
@@ -71,7 +71,7 @@ class TravaActivity : Activity() {
     private fun link(rotulo: String, acao: () -> Unit) = TextView(this).apply {
         text = rotulo; textSize = 13f; setTextColor(Color.rgb(170, 170, 190)); gravity = Gravity.CENTER; setPadding(0, dp(14), 0, dp(14)); setOnClickListener { acao() }
     }.also { corpo.addView(it, LinearLayout.LayoutParams(-1, -2)) }
-    private fun limparTela() { corpo.removeAllViews(); corpo.addView(titulo("Vênus").also { it.textSize = 30f }) }
+    private fun limparTela() { corpo.removeAllViews(); corpo.addView(titulo("Valen AI").also { it.textSize = 30f }) }
     private fun aviso(t: String) = android.widget.Toast.makeText(this, t, android.widget.Toast.LENGTH_LONG).show()
     private fun emFundo(trabalho: () -> Nuvem.Resposta, pronto: (Nuvem.Resposta?) -> Unit) {
         if (ocupado) return
@@ -85,7 +85,7 @@ class TravaActivity : Activity() {
     // ------------------------------------------------------------------ entrar / criar conta
     private fun mostrarLogin(email0: String = "") {
         limparTela()
-        corpo.addView(texto(VetorialId.pegarAviso(this).ifBlank { if (criar) "Crie o seu Vetorial ID. Conta nova ganha 7 dias de teste grátis." else "Entre com o seu Vetorial ID para usar a Vênus." }))
+        corpo.addView(texto(VetorialId.pegarAviso(this).ifBlank { if (criar) "Crie o seu Vetorial ID. Conta nova ganha 7 dias de teste grátis." else "Entre com o seu Vetorial ID para usar a Valen AI." }))
         val nome = if (criar) campo("Nome da loja ou o seu nome", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS) else null
         val fone = if (criar) campo("Celular com DDD (para recuperar a senha)", InputType.TYPE_CLASS_PHONE) else null
         val email = campo("E-mail", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS).also { it.setText(email0) }
@@ -111,9 +111,20 @@ class TravaActivity : Activity() {
                     r.json.optJSONArray("ativas")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } }.orEmpty().map { a -> "Encerrar ${a.optString("nome")}" to { criar = false; enviarLogin(email, senha, nome, fone, a.optString("sessao"), null) } })
                 codigo == "limite_dispositivos" -> escolher("Você já tem 3 aparelhos vinculados. Remova um para vincular este:",
                     r.json.optJSONArray("dispositivos")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } }.orEmpty().map { d -> "Remover ${d.optString("nome")}" to { criar = false; enviarLogin(email, senha, nome, fone, null, d.optString("id")) } })
+                r.status == 402 -> mostrarAssinar(codigo, r.erro())
                 else -> aviso(r.erro())
             }
         }
+    }
+
+    /** Sem teste nem assinatura o app não abre: explica o motivo e leva para a página de assinar. */
+    private fun mostrarAssinar(motivo: String, mensagem: String) {
+        aviso(mensagem)
+        CaixaBuilder(this).setTitle("Assine para continuar").setMessage(mensagem + "\n\nDepois de pagar, volte aqui e entre de novo.")
+            .setPositiveButton("Assinar") { _, _ ->
+                val url = VetorialId.enderecoDeAssinar(motivo)
+                try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (e: Exception) { aviso(url) }
+            }.setNegativeButton("Sair", null).show()
     }
 
     private fun escolherFormaDePagar(chave: String, nome: String) = escolher("Como pagar o plano $nome?", listOf(
@@ -175,7 +186,7 @@ class TravaActivity : Activity() {
             // os planos vêm do servidor; depois a pessoa escolhe cartão de crédito (todo mês) ou Pix/débito (30 dias)
             emFundo({ VetorialId.licenca(this, false) }) { r ->
                 val planos = r?.json?.optJSONArray("pacotes")
-                if (planos == null || planos.length() == 0) escolherFormaDePagar("venus", "Vênus")
+                if (planos == null || planos.length() == 0) escolherFormaDePagar("venus", "Valen AI")
                 else escolher("Escolha o plano", (0 until planos.length()).map { i ->
                     val p = planos.getJSONObject(i)
                     "${p.optString("nome")} · R$ " + String.format(java.util.Locale("pt", "BR"), "%.2f", p.optInt("precoCentavos") / 100.0) + "/mês" + (if (p.optBoolean("promocao")) " (promoção)" else "") to { escolherFormaDePagar(p.optString("chave"), p.optString("nome")) }

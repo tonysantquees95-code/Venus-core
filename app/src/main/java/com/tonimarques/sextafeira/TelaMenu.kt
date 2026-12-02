@@ -477,7 +477,7 @@ internal fun MainActivity.alternarTelaApagada() {
     }
     if (!ligar) return
     val energia = getSystemService(android.os.PowerManager::class.java)
-    val explicacao = "Com a tela apagada, a ${Marca.nome} continua ouvindo \"Ei ${Marca.nome}\", os comandos de música e o gesto. " +
+    val explicacao = "Com a tela apagada, a ${Marca.nome} continua ouvindo \"Ei ${Marca.chamada}\", os comandos de música e o gesto. " +
         "Para o Android não desligar ela para economizar bateria, permita na próxima tela que ela funcione sem restrição de bateria."
     if (energia?.isIgnoringBatteryOptimizations(packageName) == true) {
         if (!prefs.getBoolean(PREF_FUNDO, false) && !prefs.getBoolean(VigiliaService.PREF_GESTO, false)) {
@@ -571,7 +571,7 @@ internal fun MainActivity.alternarEscutaDeFundo() {
         CaixaBuilder(this)
             .setTitle("Uma permissão a mais")
             .setMessage(
-                "Para o orbe aparecer por cima de outros apps quando você disser \"Ei ${Marca.nome}\", " +
+                "Para o orbe aparecer por cima de outros apps quando você disser \"Ei ${Marca.chamada}\", " +
                     "ative \"Sobrepor a outros apps\" (ou \"Exibir sobre outros apps\") para a ${Marca.nome} na próxima tela. " +
                     "Depois é só voltar aqui."
             )
@@ -589,7 +589,7 @@ internal fun MainActivity.alternarEscutaDeFundo() {
     }
     Toast.makeText(
         this,
-        "Com o app fechado e o celular desbloqueado, diga \"Ei ${Marca.nome}\". Fica uma notificação enquanto ela escuta.",
+        "Com o app fechado e o celular desbloqueado, diga \"Ei ${Marca.chamada}\". Fica uma notificação enquanto ela escuta.",
         Toast.LENGTH_LONG
     ).show()
 }

@@ -5,7 +5,7 @@ import kotlin.math.min
 
 /**
  * Corrige palavras que o reconhecimento de voz (ou a digitação) entendeu errado,
- * comparando com o vocabulário que a Vênus conhece:
+ * comparando com o vocabulário que a Valen AI conhece:
  *  - pelo SOM (chave fonética do português: "lanterma" ~ "lanterna", "xuva" ~ "chuva");
  *  - pela ESCRITA (letras trocadas, faltando ou sobrando);
  *  - pelo CONTEXTO (qual palavra costuma vir depois da anterior nos exemplos).

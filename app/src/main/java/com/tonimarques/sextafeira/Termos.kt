@@ -7,7 +7,7 @@ import android.content.Context
  * Ao mudar o texto de forma importante, suba a VERSAO: quem aceitou a anterior vê os termos de novo.
  */
 object Termos {
-    const val VERSAO = 1
+    const val VERSAO = 2
     private const val PREFS = "termos"
 
     fun aceitos(ctx: Context): Boolean =

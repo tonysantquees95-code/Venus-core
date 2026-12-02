@@ -85,7 +85,7 @@ internal fun MainActivity.abrirCadastro(args: Map<String, Any>, fotoInicial: Byt
     f.cartao("Produto")
     val (blocoNome, nome) = f.campo("Nome", nomeFalado, if (Perfil.ramoIntimo) "Ex.: Gel de massagem morango 60ml" else "Ex.: nome e tamanho do produto")
     f.adicionar(blocoNome, 2)
-    // sem site (catálogo na Vênus): a categoria é livre, do ramo de cada loja
+    // sem site (catálogo na Valen AI): a categoria é livre, do ramo de cada loja
     val interno = loja.ehInterno
     val categoria = f.seletor(categorias.map { it.second }, categorias.indexOfFirst { it.first == Loja.categoriaProvavel(nomeFalado) }.coerceAtLeast(0))
     val (blocoCategoria, categoriaLivre) = f.campo("Categoria", "", "Ex.: Vestidos, Bolsas, Acessórios")
@@ -105,7 +105,7 @@ internal fun MainActivity.abrirCadastro(args: Map<String, Any>, fotoInicial: Byt
     val (blocoPreco, preco) = f.campo("Preço de venda (R$)", (args["preco"] as? Int)?.let { "%d,%02d".format(it / 100, it % 100) }.orEmpty(), "29,90", numero)
     val (blocoCusto, custo) = f.campo("Preço de custo (R$)", (args["custo"] as? Int)?.let { "%d,%02d".format(it / 100, it % 100) }.orEmpty(), "15,00", numero)
     f.lado(blocoPreco, blocoCusto)
-    val margem = f.aviso("O custo só você vê. Com ele, a Vênus calcula o lucro de cada venda.")
+    val margem = f.aviso("O custo só você vê. Com ele, a Valen AI calcula o lucro de cada venda.")
     f.adicionar(margem, 6)
     fun centavosDe(e: EditText): Int? = e.text.toString().trim().takeIf { it.isNotBlank() }
         ?.let { ComandosLocais.centavos(it.replace(Regex("[^0-9,.]"), "")) }
@@ -119,7 +119,7 @@ internal fun MainActivity.abrirCadastro(args: Map<String, Any>, fotoInicial: Byt
                 if (lucro <= 0) "Atenção: o preço está abaixo do custo (prejuízo de ${Loja.dinheiro(-lucro)} por unidade)."
                 else "Lucro de ${Loja.dinheiro(lucro)} por unidade · margem de ${pct.toInt()}%"
             }
-            else -> "O custo só você vê. Com ele, a Vênus calcula o lucro de cada venda."
+            else -> "O custo só você vê. Com ele, a Valen AI calcula o lucro de cada venda."
         }
         margem.setTextColor(if (v != null && c != null && v <= c) Color.parseColor("#FF8A80") else Formulario.COR_APAGADA)
     }
@@ -380,7 +380,7 @@ internal fun MainActivity.editarFundo(fotoInicial: ByteArray?, aoUsar: ((ByteArr
                 aoUsar(r)
                 dialogo.dismiss()
             } else {
-                Toast.makeText(this, if (salvarNaGaleria(r)) "Foto salva na galeria (pasta Vênus)." else "Não consegui salvar. Use Compartilhar.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, if (salvarNaGaleria(r)) "Foto salva na galeria (pasta Valen AI)." else "Não consegui salvar. Use Compartilhar.", Toast.LENGTH_LONG).show()
             }
         }
         dialogo.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
@@ -428,7 +428,7 @@ internal fun MainActivity.mostrarImagem(titulo: String, imagem: android.graphics
         .setView(ScrollView(this).apply { addView(vista) })
         .setPositiveButton("Compartilhar") { _, _ -> compartilharFoto(jpeg) }
         .setNeutralButton("Salvar na galeria") { _, _ ->
-            Toast.makeText(this, if (salvarNaGaleria(jpeg)) "Salvo na galeria, na pasta Vênus." else "Não consegui salvar.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, if (salvarNaGaleria(jpeg)) "Salvo na galeria, na pasta Valen AI." else "Não consegui salvar.", Toast.LENGTH_SHORT).show()
         }
         .setNegativeButton("Fechar", null)
         .show()

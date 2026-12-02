@@ -3,9 +3,9 @@ import tailwindcss from "@tailwindcss/vite";
 import { criarConfigVite } from "@venus/build-config";
 
 export default criarConfigVite({
-  nome: "Vênus",
-  nomeCurto: "Vênus",
-  descricao: "Chat da Vênus e painel do Robô em um só app",
+  nome: "Valen AI",
+  nomeCurto: "Valen AI",
+  descricao: "Chat da Valen AI e painel do Robô em um só app",
   corTema: "#EC6FD6",
   corFundo: "#08080F",
   porta: 5175,

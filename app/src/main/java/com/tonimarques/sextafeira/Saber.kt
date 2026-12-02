@@ -1,7 +1,7 @@
 package com.tonimarques.sextafeira
 
 /**
- * Conhecimentos gerais que a Vênus sabe de cor, sem internet e sem o Gemini:
+ * Conhecimentos gerais que a Valen AI sabe de cor, sem internet e sem o Gemini:
  * dúvidas de português (porque/por que, mas/mais, mal/mau, crase...), tabela periódica,
  * estados e capitais do Brasil, ciências, geografia, corpo humano e fórmulas de matemática.
  * Recebe a frase normalizada (minúsculas, sem acentos). Devolve null se não souber.
@@ -267,10 +267,10 @@ object Saber {
         Regex("\\btemperatura (?:do|no) sol\\b") to "A superfície do Sol tem cerca de 5.500 °C; o núcleo chega a uns 15 milhões de °C.",
         Regex("\\bdistancia (?:da terra (?:ate|ao|para o) sol|do sol (?:ate|a|para) (?:a )?terra|entre a terra e o sol)\\b") to "A Terra fica, em média, a cerca de 150 milhões de km do Sol. A luz leva uns 8 minutos e 20 segundos para chegar aqui.",
         Regex("\\bdistancia (?:da terra (?:ate|a|para) (?:a )?lua|da lua (?:ate|a|para) (?:a )?terra|entre a terra e a lua)\\b") to "A Lua fica, em média, a cerca de 384 mil km da Terra.",
-        Regex("\\bquantos planetas\\b") to "O Sistema Solar tem 8 planetas: Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano e Netuno. Plutão é considerado planeta-anão desde 2006.",
+        Regex("\\bquantos planetas\\b") to "O Sistema Solar tem 8 planetas: Mercúrio, Valen AI, Terra, Marte, Júpiter, Saturno, Urano e Netuno. Plutão é considerado planeta-anão desde 2006.",
         Regex("\\bmaior planeta\\b") to "Júpiter é o maior planeta do Sistema Solar: caberiam mais de 1.300 Terras dentro dele.",
         Regex("\\bmenor planeta\\b") to "Mercúrio é o menor planeta do Sistema Solar e o mais próximo do Sol.",
-        Regex("\\bplaneta mais quente\\b") to "Vênus é o planeta mais quente: cerca de 465 °C, por causa do efeito estufa da atmosfera densa. Tenho orgulho do nome!",
+        Regex("\\bplaneta mais quente\\b") to "Valen AI é o planeta mais quente: cerca de 465 °C, por causa do efeito estufa da atmosfera densa. Tenho orgulho do nome!",
         Regex("\\bplaneta mais (?:frio|distante|longe)\\b") to "Netuno é o planeta mais distante do Sol, a cerca de 4,5 bilhões de km, e um dos mais frios (cerca de -200 °C).",
         Regex("\\bquantos ossos\\b") to "O corpo de um adulto tem 206 ossos. Um bebê nasce com cerca de 300, que vão se fundindo.",
         Regex("\\bquantos dentes\\b") to "Um adulto tem 32 dentes (contando os do siso); uma criança tem 20 dentes de leite.",

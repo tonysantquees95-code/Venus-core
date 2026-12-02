@@ -1,8 +1,8 @@
 import { criarConfigVite } from "@venus/build-config";
 
 export default criarConfigVite({
-  nome: "Vênus Robô",
-  nomeCurto: "Vênus Robô",
+  nome: "Valen AI Robô",
+  nomeCurto: "Valen AI Robô",
   descricao: "Atendimento automático das clientes",
   corTema: "#B98CFF",
   corFundo: "#08080F",
