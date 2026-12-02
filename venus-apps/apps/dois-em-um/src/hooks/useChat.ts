@@ -45,7 +45,7 @@ export function useChat() {
       marcarEnviando(id, true);
       const resposta = (texto: string, detalhe?: string): Mensagem => ({ id: novoId(), autor: "venus", texto, quando: Date.now(), ...(detalhe ? { detalhe } : {}) });
       try {
-        // comandos de conta ("status da minha conta", "sair da minha conta aqui"…) a Valen AI resolve sozinha
+        // comandos de conta ("status da minha conta", "sair da minha conta aqui"…) a Valenial AI resolve sozinha
         const local = await responderComandoDeConta(limpo, conta);
         if (local) {
           anexar(id, resposta(local.texto));
@@ -61,7 +61,7 @@ export function useChat() {
           forms.abrir(intencao, (t) => { anexar(id, resposta(t)); if (deveFalar(porVoz, prefs.falarRespostas)) falar(t); });
           return;
         }
-        // no Windows, "abrir calculadora", "aumentar volume", "bloquear a tela"… a Valen AI faz no próprio computador
+        // no Windows, "abrir calculadora", "aumentar volume", "bloquear a tela"… a Valenial AI faz no próprio computador
         const pc = await ponteDesktop()?.comando(limpo).catch(() => undefined);
         if (pc?.tratado) {
           const t = pc.texto ?? "Feito.";

@@ -53,7 +53,7 @@ object PesquisaDeAssinatura {
 
     /** Pergunta do 2º passo, de acordo com a decisão. */
     fun perguntaDoMotivo(decisao: String): String = when (decisao) {
-        "vai" -> "O que a Valen AI trouxe para você querer assinar?"
+        "vai" -> "O que a Valenial AI trouxe para você querer assinar?"
         "nao" -> "Por que você não vai assinar?"
         else -> "O que falta para você decidir?"
     }
@@ -88,7 +88,7 @@ object PesquisaDeAssinatura {
         val opcoes = listOf("vai" to "Vou assinar", "talvez" to "Ainda não sei", "nao" to "Não vou assinar")
         var d: AlertDialog? = null
         val col = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(a, 22), dp(a, 4), dp(a, 22), dp(a, 8)) }
-        col.addView(TextView(a).apply { text = "Você pretende assinar a Valen AI? Sua resposta nos ajuda a melhorar."; textSize = 15f; setTextColor(Color.parseColor("#D7DAEE")); setPadding(0, 0, 0, dp(a, 10)) })
+        col.addView(TextView(a).apply { text = "Você pretende assinar a Valenial AI? Sua resposta nos ajuda a melhorar."; textSize = 15f; setTextColor(Color.parseColor("#D7DAEE")); setPadding(0, 0, 0, dp(a, 10)) })
         opcoes.forEach { (id, nome) ->
             col.addView(TextView(a).apply {
                 text = nome; textSize = 16f; gravity = android.view.Gravity.CENTER; setTextColor(Color.WHITE)

@@ -35,11 +35,11 @@ class TextosDeCadaLojaTest {
     }
 
     @Test fun roboDasOutrasLojas() {
-        val menu = AtendenteDoRobo.menu("Loja X", "Valen AI", temRetirada = false, temDiscreta = false)
+        val menu = AtendenteDoRobo.menu("Loja X", "Valenial AI", temRetirada = false, temDiscreta = false)
         limpo(menu)
         assertTrue(menu.contains("6 - Falar com a loja"))
         val produtos = AtendenteDoRobo.decidir("1", AtendenteDoRobo.Conversa(listOf(AtendenteDoRobo.Msg(true, "oi", 1000L)), 0L, "principal", 1000L),
-            emptyMap(), "Loja X", "Valen AI", "", 2000L, temRetirada = false, temDiscreta = false, ramoIntimo = false)
+            emptyMap(), "Loja X", "Valenial AI", "", 2000L, temRetirada = false, temDiscreta = false, ramoIntimo = false)
         limpo(produtos!!.texto)
         val respostas = Respostas.modelos(entregaDiscreta = false, ramoIntimo = false)
         respostas.forEach { limpo(it.pergunta) }
@@ -63,7 +63,7 @@ class TextosDeCadaLojaTest {
         assertEquals("Como faço o pedido pelo site?", Respostas.modelos(true, true, temSite = true).first { it.id == "pedido" }.pergunta)
         val conversa = AtendenteDoRobo.Conversa(listOf(AtendenteDoRobo.Msg(true, "oi", 1000L)), 0L, "principal", 1000L)
         listOf("2", "3").forEach {
-            val d = AtendenteDoRobo.decidir(it, conversa, emptyMap(), "Loja X", "Valen AI", "", 2000L, temRetirada = false, temDiscreta = false, ramoIntimo = false)!!
+            val d = AtendenteDoRobo.decidir(it, conversa, emptyMap(), "Loja X", "Valenial AI", "", 2000L, temRetirada = false, temDiscreta = false, ramoIntimo = false)!!
             assertTrue(d.texto, d.texto.contains("equipe"))
             assertFalse(d.texto, d.texto.contains("site"))
         }

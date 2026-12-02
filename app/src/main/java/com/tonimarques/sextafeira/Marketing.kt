@@ -115,7 +115,7 @@ private fun MainActivity.siteConectado() = Perfil.site.isNotBlank() && prefs.get
 
 /**
  * Identidade da loja para panfleto, cartão e QR Code. Nada aqui vem da personalização do app (tema, orbe, ícones):
- * com site conectado, usa logo, cor e fonte lidos do site; sem site, o logotipo criado pela Valen AI e as cores que a pessoa escolheu.
+ * com site conectado, usa logo, cor e fonte lidos do site; sem site, o logotipo criado pela Valenial AI e as cores que a pessoa escolheu.
  */
 internal fun MainActivity.marcaAtual(): Criativos.Conceito {
     val salvo = prefs.getString(PREF_MARCA, "").orEmpty().split("|")
@@ -315,7 +315,7 @@ internal fun MainActivity.previa(titulo: String, imagens: List<Bitmap>, nome: St
 }
 
 // ------------------------------------------------------------------ QR Codes, cartão e panfleto (tudo gerado no celular)
-/** Link dos materiais: o site conectado da loja ou a vitrine criada pela Valen AI, conforme o que a pessoa escolheu. */
+/** Link dos materiais: o site conectado da loja ou a vitrine criada pela Valenial AI, conforme o que a pessoa escolheu. */
 internal fun MainActivity.linkDosMateriais(vitrine: String): String =
     DadosDaLoja.escolherLink(prefs.getString(DadosDaLoja.PREF_LINK, "site").orEmpty(), Perfil.site, vitrine)
 
@@ -328,11 +328,11 @@ internal fun MainActivity.escolherLinkDosMateriais(depois: () -> Unit = {}) {
     }
     val opcoes = mutableListOf<Pair<String, () -> Unit>>()
     if (Perfil.site.isNotBlank()) opcoes += "Site da minha loja\n${Perfil.site}" to { definir("site") }
-    opcoes += "Site criado pela Valen AI\nA vitrine da Valen AI, com catálogo, carrinho e pedidos funcionando." to { definir("vitrine") }
+    opcoes += "Site criado pela Valenial AI\nA vitrine da Valenial AI, com catálogo, carrinho e pedidos funcionando." to { definir("vitrine") }
     escolher("Link nos QR Codes, cartão e panfleto", opcoes)
 }
 
-/** Entrega o link da loja já escolhido. Só consulta o servidor se for usar a vitrine da Valen AI; sem erro de tela se falhar. */
+/** Entrega o link da loja já escolhido. Só consulta o servidor se for usar a vitrine da Valenial AI; sem erro de tela se falhar. */
 internal fun MainActivity.comLinkDaLoja(depois: (String) -> Unit) {
     val pref = prefs.getString(DadosDaLoja.PREF_LINK, "site").orEmpty()
     if (Perfil.site.isNotBlank() && pref != "vitrine") return depois(Perfil.site)
@@ -340,7 +340,7 @@ internal fun MainActivity.comLinkDaLoja(depois: (String) -> Unit) {
     emFundo({ Nuvem.pedir(this, "GET", "/loja/vitrine").json.optString("url") }) { r ->
         val v = r.getOrNull().orEmpty()
         val link = DadosDaLoja.escolherLink(pref, Perfil.site, v)
-        if (link.isBlank()) aviso("Ainda não há endereço da loja. Conecte o site em Ajustes → Site, ramo e regras de venda, ou crie a vitrine da Valen AI.")
+        if (link.isBlank()) aviso("Ainda não há endereço da loja. Conecte o site em Ajustes → Site, ramo e regras de venda, ou crie a vitrine da Valenial AI.")
         else depois(link)
     }
 }
@@ -367,7 +367,7 @@ internal fun MainActivity.abrirQr() {
     itens += "Link de pagamento" to { qrTexto("Link de pagamento", "Endereço https do link de pagamento") }
     itens += "Outro link ou rede social" to { qrTexto("QR Code de um link", "Endereço https (ex.: https://instagram.com/sualoja)") }
     itens += "Meus links curtos\nOs que você já criou." to { abrirLinksCurtos() }
-    itens += "Trocar o link da loja\nSite conectado ou site criado pela Valen AI." to { escolherLinkDosMateriais { abrirQr() } }
+    itens += "Trocar o link da loja\nSite conectado ou site criado pela Valenial AI." to { escolherLinkDosMateriais { abrirQr() } }
     escolher("QR Code de…", itens)
 }
 
@@ -405,7 +405,7 @@ internal fun MainActivity.abrirMateriais() {
     escolher("Materiais da loja", listOf(
         "Cartão de visita (frente e verso)\nJá sai com seu nome, WhatsApp, Instagram e o QR Code da loja." to { criarCartao() },
         "Panfleto de ofertas (A5)\nOfertas do catálogo, contato e QR Code, prontos." to { criarPanfleto() },
-        "Trocar o link da loja\nSite conectado ou site criado pela Valen AI." to { escolherLinkDosMateriais { abrirMateriais() } },
+        "Trocar o link da loja\nSite conectado ou site criado pela Valenial AI." to { escolherLinkDosMateriais { abrirMateriais() } },
     ))
 }
 

@@ -12,8 +12,8 @@ import org.json.JSONObject
 /**
  * Entrega as regras de venda ao Valen Robô (outro app), lendo na hora do Perfil: uma linha com o JSON das regras,
  * o texto para as IAs e as perguntas e respostas prontas (pagamento, frete, retirada…).
- * Só apps assinados com a mesma chave da Valen AI podem ler (permissão de assinatura LER_REGRAS).
- * Somente leitura: as regras mudam só nos ajustes da Valen AI.
+ * Só apps assinados com a mesma chave da Valenial AI podem ler (permissão de assinatura LER_REGRAS).
+ * Somente leitura: as regras mudam só nos ajustes da Valenial AI.
  */
 class ProvedorDeRegras : ContentProvider() {
 
@@ -37,12 +37,12 @@ class ProvedorDeRegras : ContentProvider() {
     }
 
     /**
-     * "atender": o Valen Robô pergunta à Valen AI deste celular (cada lojista com a sua loja). Bloqueante, roda numa
-     * thread do sistema. Só apps assinados com a chave da Valen AI (permissão de assinatura) podem chamar.
+     * "atender": o Valen Robô pergunta à Valenial AI deste celular (cada lojista com a sua loja). Bloqueante, roda numa
+     * thread do sistema. Só apps assinados com a chave da Valenial AI (permissão de assinatura) podem chamar.
      */
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
         val ctx = context ?: return null
-        ctx.enforceCallingOrSelfPermission(PERMISSAO, "Só o Valen Robô pode pedir respostas à Valen AI.")
+        ctx.enforceCallingOrSelfPermission(PERMISSAO, "Só o Valen Robô pode pedir respostas à Valenial AI.")
         if (method != "atender" || extras == null) return null
         val saida = AtendenteDoRobo.atender(
             ctx, extras.getString("pacote").orEmpty(), extras.getString("cliente").orEmpty(),

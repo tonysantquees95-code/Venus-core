@@ -40,7 +40,7 @@ class Despertador(
     private val aoComando: ((String) -> Unit)? = null,
     /** Lido a cada segundo: o usuário pode ligar e desligar nos ajustes. */
     private val modoMusicaLigado: () -> Boolean = { true },
-    /** Lido a cada fala: com o nome sozinho ("Valen AI") o orbe já ativa, sem precisar dizer "ei". */
+    /** Lido a cada fala: com o nome sozinho ("Valenial AI") o orbe já ativa, sem precisar dizer "ei". */
     private val acionarPeloNome: () -> Boolean = { false },
 ) {
     private val principal = Handler(Looper.getMainLooper())
@@ -59,7 +59,7 @@ class Despertador(
     @Volatile
     private var abertoEm = 0L
 
-    /** true enquanto a Valen AI deve esperar a frase (mesmo que, no momento, tenha cedido o microfone). */
+    /** true enquanto a Valenial AI deve esperar a frase (mesmo que, no momento, tenha cedido o microfone). */
     @Volatile
     var ativo = false
         private set
@@ -136,7 +136,7 @@ class Despertador(
 
     /**
      * Quantas gravações da lista do sistema NÃO são a nossa. Alguns celulares informam um número de sessão diferente
-     * do que o AudioRecord devolve; sem este cuidado a Valen AI achava que a própria gravação era de outro app, soltava
+     * do que o AudioRecord devolve; sem este cuidado a Valenial AI achava que a própria gravação era de outro app, soltava
      * o microfone, voltava, soltava... (o microfone ligando e desligando sem parar, e o player pausando e tocando).
      */
     private fun gravacoesDeOutros(lista: List<AudioRecordingConfiguration>): Int {
@@ -301,12 +301,12 @@ class Despertador(
                     // Com música tocando o reconhecedor quase nunca "termina" a frase: texto parado por 0,8 s vale como fim.
                     val parou = texto.isNotBlank() && agora - mudouMusicaEm >= 800
                     val comando = Cerebro.comandoDeMusica(texto, exigirNome = true)
-                    // "Ei Valen" abre o orbe; só o nome ("Valen AI") vale depois que a pessoa termina de falar
-                    // "Ei Valen" abre na hora; só "Valen AI" espera uma pausa maior (com música a pessoa fala o comando devagar e o
+                    // "Ei Valen" abre o orbe; só o nome ("Valenial AI") vale depois que a pessoa termina de falar
+                    // "Ei Valen" abre na hora; só "Valenial AI" espera uma pausa maior (com música a pessoa fala o comando devagar e o
                     // reconhecedor demora a escrever o resto: abrir cedo demais pausava a música à toa)
                     val comChamada = Cerebro.pedidoPorNome(texto, exigirChamada = true) != null || Cerebro.restoDepoisDaAtivacao(texto) != null
                     val parouDeVez = if (comChamada) parou else texto.isNotBlank() && agora - mudouMusicaEm >= 2500
-                    // com música ou vídeo tocando, o nome sozinho NÃO acorda (um som parecido com "Valen AI" no vídeo abria o pop-up): só "Ei Valen" ou "Valen AI ativar"
+                    // com música ou vídeo tocando, o nome sozinho NÃO acorda (um som parecido com "Valenial AI" no vídeo abria o pop-up): só "Ei Valen" ou "Valenial AI ativar"
                     if (comando == null && acionou(texto, terminou || parouDeVez, agora, if (comChamada) 600L else 2500L, soNome = false)) break
                     if (comando != null && agora >= esperaAte) {
                         if (comando == candidato) repeticoes++ else {
@@ -343,7 +343,7 @@ class Despertador(
 
                 if (agora < vozAte) {
                     if (!analisando) {
-                        // Inclui o pedacinho antes da voz, para não perder o começo do "Valen AI".
+                        // Inclui o pedacinho antes da voz, para não perder o começo do "Valenial AI".
                         for (a in anteriores) rec.acceptWaveForm(a, a.size)
                         analisando = true
                     }
@@ -409,7 +409,7 @@ class Despertador(
         private const val LIMIAR_MINIMO = 180.0
 
         /**
-         * As palavras que a Valen AI aceita ouvir quando tem música tocando ("[unk]" = qualquer outra coisa). São palavras soltas,
+         * As palavras que a Valenial AI aceita ouvir quando tem música tocando ("[unk]" = qualquer outra coisa). São palavras soltas,
          * não frases: assim ela entende "diminui o volume para dez por cento" ou "pula essa" do jeito que você falar,
          * mas nada fora da música é reconhecido; para conversar, é só chamar "Valen".
          */

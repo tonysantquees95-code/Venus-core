@@ -15,10 +15,10 @@ import org.json.JSONObject
 import kotlin.math.max
 
 /**
- * Deixa interromper a Valen AI enquanto ela fala, só dizendo "Valen AI": ela se cala na hora e passa a ouvir.
- * Usa o ouvido offline (sem internet, sem bipe). Para barulho e conversa não virarem "Valen AI", o ouvido conhece
+ * Deixa interromper a Valenial AI enquanto ela fala, só dizendo "Valenial AI": ela se cala na hora e passa a ouvir.
+ * Usa o ouvido offline (sem internet, sem bipe). Para barulho e conversa não virarem "Valenial AI", o ouvido conhece
  * também palavras comuns (que "absorvem" o resto) e só aceita a palavra com confiança alta, depois que a fala termina.
- * Ignora quando ela mesma está falando "Valen AI", para não se interromper com a própria voz.
+ * Ignora quando ela mesma está falando "Valenial AI", para não se interromper com a própria voz.
  */
 class Interruptor(private val contexto: Context, private val aoInterromper: () -> Unit) {
     private val principal = Handler(Looper.getMainLooper())
@@ -136,7 +136,7 @@ class Interruptor(private val contexto: Context, private val aoInterromper: () -
         /** O que interrompe (sem acento, como o reconhecedor devolve depois de normalizado): só chamar "Valen". */
         val PALAVRAS = listOf("valem", "ei valem", "oi valem", "valem para", "venus", "ei venus", "oi venus", "venus para")
 
-        /** Confiança mínima (0 a 1) para aceitar que foi "Valen AI" mesmo. */
+        /** Confiança mínima (0 a 1) para aceitar que foi "Valenial AI" mesmo. */
         const val CONFIANCA_MINIMA = 0.85
 
         /**

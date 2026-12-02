@@ -10,7 +10,7 @@ test("abre programas conhecidos, com ou sem educação", () => {
   assert.deepEqual(montarExecucao({ acao: "programa", chave: "word" }).args, ["/c", "start", "", "winword"]);
 });
 
-test("configurações do Windows por assunto; ajustes da Valen AI não são do computador", () => {
+test("configurações do Windows por assunto; ajustes da Valenial AI não são do computador", () => {
   assert.deepEqual(interpretar("abrir configurações de wi-fi"), { acao: "configuracoes", chave: "wi-fi" });
   assert.deepEqual(interpretar("abrir as configurações"), { acao: "configuracoes", chave: "geral" });
   assert.equal(montarExecucao(interpretar("abre as configurações de bluetooth")).url, "ms-settings:bluetooth");

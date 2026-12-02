@@ -120,7 +120,7 @@ internal fun MainActivity.abrirMenu(@Suppress("UNUSED_PARAMETER") ancora: View) 
         TelaDeAjustes.Secao(
             "Conta e modos de uso", listOf(
                 TelaDeAjustes.Ajuste("Vetorial ID", {
-                    if (VetorialId.logado(this)) "Conectada como ${VetorialId.email(this)}. Mesma conta no Windows, iPhone, Veltrix e Hyperion Game Hub."
+                    if (VetorialId.logado(this)) "Conectada como ${VetorialId.email(this)}. Mesma conta no Windows, iPhone, Vindexial e Vortexial."
                     else "Entre com e-mail e senha para usar a conta em todos os aparelhos e sincronizar o tema."
                 }) { abrirConta() },
                 TelaDeAjustes.Ajuste("Meus dispositivos", { "Até 3 aparelhos vinculados e 2 usando ao mesmo tempo. Encerre sessões à distância." }) { abrirDispositivos() },
@@ -207,8 +207,8 @@ internal fun MainActivity.abrirMenu(@Suppress("UNUSED_PARAMETER") ancora: View) 
                     "A cada 15 minutos, mais ou menos, a $n olha a loja e avisa por notificação quando entra um pedido pago " +
                         "ou um produto fica com 2 unidades ou menos."
                 }, { VigiaDaLoja.ligado(this) }) { alternarAvisosDaLoja() },
-                TelaDeAjustes.Ajuste("Ligar ao Valtym (caixa)", {
-                    "Cada venda paga e confirmada entra sozinha no caixa do Valtym, o app grátis de finanças, com o número do pedido e o nome do cliente. " +
+                TelaDeAjustes.Ajuste("Ligar ao Vyntenial (caixa)", {
+                    "Cada venda paga e confirmada entra sozinha no caixa do Vyntenial, o app grátis de finanças, com o número do pedido e o nome do cliente. " +
                         "Pedido aguardando pagamento não entra, e venda cancelada vira estorno. Vale para as vendas a partir de agora."
                 }, { CaixaDoVyntem.ligado(this) }) {
                     CaixaDoVyntem.definir(this, !CaixaDoVyntem.ligado(this))

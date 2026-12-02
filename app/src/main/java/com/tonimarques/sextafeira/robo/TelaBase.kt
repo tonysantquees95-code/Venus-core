@@ -16,7 +16,7 @@ import android.widget.TextView
 /** As peças visuais das telas do robô (fundo escuro, cartões, textos, campos e botões). */
 abstract class TelaBase : Activity() {
 
-    /** A cor de destaque escolhida na Aparência da Valen AI (o robô segue o mesmo tema). */
+    /** A cor de destaque escolhida na Aparência da Valenial AI (o robô segue o mesmo tema). */
     protected val destaque: Int get() = Aparencia.destaque
     protected val apagado = Color.parseColor("#8E87A8")
     protected lateinit var coluna: LinearLayout

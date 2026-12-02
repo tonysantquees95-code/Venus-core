@@ -36,7 +36,7 @@ import com.tonimarques.sextafeira.robo.TelaBase
 private fun Int.brl() = Loja.dinheiro(this)
 
 /**
- * O Caixa: a Valen AI vira um ponto de venda, em etapas, como um caixa de loja:
+ * O Caixa: a Valenial AI vira um ponto de venda, em etapas, como um caixa de loja:
  *   1. Loja (só se a conta tem mais de uma) → 2. Produtos e carrinho → 3. Pagamento (resumo para conferir + forma de pagar) → 4. Recibo (CPF e WhatsApp do cliente, os dois opcionais).
  * Tela cheia, tela sempre ligada, "Sair" em toda etapa. Funciona em qualquer loja (com ou sem site): usa o catálogo e os preços que ela já tem,
  * baixa o estoque (no site, se a loja tem site) e, com o Vyntem ligado, a venda vai para o caixa dele. O CPF do cliente nunca é guardado: só vai no recibo.
@@ -403,7 +403,7 @@ class CaixaActivity : TelaBase() {
             if (regras.aceitaPix) addView(botao("Caderninho Pix", false) { pedirCaderninho(Caderninho.FORMA_PIX) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             addView(botao("Caderninho dinheiro", false) { pedirCaderninho(Caderninho.FORMA_DINHEIRO) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { if (regras.aceitaPix) marginStart = dp(8) })
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        corpo.addView(TextView(this).apply { text = "No caderninho o estoque baixa na hora, mas a venda só entra no seu caixa (e no Valtym) quando você marcar “Pago”. Preço cheio, sem o desconto do Pix."; textSize = 12.5f; setTextColor(apagado); setPadding(dp(4), dp(8), 0, 0) })
+        corpo.addView(TextView(this).apply { text = "No caderninho o estoque baixa na hora, mas a venda só entra no seu caixa (e no Vyntenial) quando você marcar “Pago”. Preço cheio, sem o desconto do Pix."; textSize = 12.5f; setTextColor(apagado); setPadding(dp(4), dp(8), 0, 0) })
         corpo.addView(TextView(this).apply { text = "Só depois de escolher a forma e confirmar o recebimento a venda é registrada e o estoque baixa."; textSize = 12.5f; setTextColor(apagado); setPadding(dp(4), dp(12), 0, 0) })
         moldura("Pagamento", corpo, null) { etapa = Etapa.PRODUTOS; desenhar() }
     }
@@ -553,7 +553,7 @@ class CaixaActivity : TelaBase() {
         val corpo = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), 0)
             addView(TextView(this@CaixaActivity).apply {
-                text = "A página segura do $nome abre para o cliente digitar os dados do cartão. Entregue o aparelho a ele (os dados não passam pela Valen AI). A venda fecha sozinha quando o pagamento for aprovado."
+                text = "A página segura do $nome abre para o cliente digitar os dados do cartão. Entregue o aparelho a ele (os dados não passam pela Valenial AI). A venda fecha sozinha quando o pagamento for aprovado."
                 textSize = 13.5f; setTextColor(Color.parseColor("#D7DAEE")); setPadding(0, 0, 0, dp(10))
             })
             addView(botao("Abrir a página de pagamento", true) { abrirLink(link.url) })
@@ -750,7 +750,7 @@ class CaixaActivity : TelaBase() {
             } catch (e: Exception) {
                 falha = "Não consegui registrar: ${e.message}"
             }
-            // caderninho no Pix com cobrança configurada: um link (Pix ou cartão) que a Valen AI confere sozinha; se falhar, a venda segue e a cobrança vai com o QR da chave Pix
+            // caderninho no Pix com cobrança configurada: um link (Pix ou cartão) que a Valenial AI confere sozinha; se falhar, a venda segue e a cobrança vai com o QR da chave Pix
             var link: Cobranca.Link? = null
             if (falha == null && fiado != null && fiado.comLink) {
                 try {
@@ -826,7 +826,7 @@ class CaixaActivity : TelaBase() {
         marcar()
         corpo.addView(alternar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
         corpo.addView(TextView(this).apply {
-            text = "O CPF só aparece no recibo deste cliente e não fica guardado na Valen AI. Recibo sem valor fiscal."
+            text = "O CPF só aparece no recibo deste cliente e não fica guardado na Valenial AI. Recibo sem valor fiscal."
             textSize = 12.5f; setTextColor(apagado); setPadding(dp(4), dp(8), 0, 0)
         })
 
@@ -932,7 +932,7 @@ class CaixaActivity : TelaBase() {
                 v.background = GradientDrawable().apply { cornerRadius = dp(22).toFloat(); if (sel) setColor(destaque) else setStroke(dp(1), destaque) }
             }
             data.visibility = if (escolha == -1) View.VISIBLE else View.GONE
-            vencimento.text = if (escolha == -1) "Digite o dia combinado para o pagamento." else "Vence em ${Caderninho.dataBR(Caderninho.vencimentoEmDias(agora, escolha))}. A Valen AI te avisa nesse dia."
+            vencimento.text = if (escolha == -1) "Digite o dia combinado para o pagamento." else "Vence em ${Caderninho.dataBR(Caderninho.vencimentoEmDias(agora, escolha))}. A Valenial AI te avisa nesse dia."
         }
         fun chip(valor: Int) = TextView(this).apply {
             textSize = 14f; gravity = Gravity.CENTER; setPadding(dp(10), dp(11), dp(10), dp(11)); setOnClickListener { escolha = valor; marcar() }
@@ -947,7 +947,7 @@ class CaixaActivity : TelaBase() {
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
         val comLink = forma == Caderninho.FORMA_PIX && Cobranca.configurada(this)
         if (comLink) corpo.addView(TextView(this).apply {
-            text = "Vai um link de pagamento (Pix ou cartão). Quando o cliente pagar, a Valen AI te avisa para confirmar."; textSize = 12.5f; setTextColor(apagado); setPadding(dp(4), dp(10), 0, 0)
+            text = "Vai um link de pagamento (Pix ou cartão). Quando o cliente pagar, a Valenial AI te avisa para confirmar."; textSize = 12.5f; setTextColor(apagado); setPadding(dp(4), dp(10), 0, 0)
         })
         corpo.addView(cabecalhoDeSecao("Até quando ele paga?"))
         corpo.addView(LinearLayout(this).apply {
@@ -991,7 +991,7 @@ class CaixaActivity : TelaBase() {
         if (prefs.getBoolean("caderninho_pediu_aviso", false)) return
         prefs.edit().putBoolean("caderninho_pediu_aviso", true).apply()
         CaixaBuilder(this).setTitle("Avisar no dia do pagamento?")
-            .setMessage("Para te lembrar no dia em que o cliente combinou de pagar, a Valen AI precisa de permissão para mostrar notificações. Ela só usa isso para o caderninho.")
+            .setMessage("Para te lembrar no dia em que o cliente combinou de pagar, a Valenial AI precisa de permissão para mostrar notificações. Ela só usa isso para o caderninho.")
             .setPositiveButton("Permitir") { _, _ -> requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 4711) }
             .setNegativeButton("Agora não", null).show()
     }
@@ -1009,7 +1009,7 @@ class CaixaActivity : TelaBase() {
         val pix = if (f.viaPix) primeiroPix(f.total) else null
         corpo.addView(botao(if (f.temLink) "Enviar cobrança com o link" else if (f.viaPix) "Enviar cobrança com QR Code" else "Enviar cobrança no WhatsApp", true) { enviarCobranca(f, false) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         val dica = buildString {
-            append(if (f.temLink) "Vai o resumo da compra, a data e o link de pagamento. Quando o cliente pagar, a Valen AI te avisa. " else if (f.viaPix) "Vai uma mensagem só: a imagem do QR Code com o texto e o Pix copia e cola embaixo. " else "")
+            append(if (f.temLink) "Vai o resumo da compra, a data e o link de pagamento. Quando o cliente pagar, a Valenial AI te avisa. " else if (f.viaPix) "Vai uma mensagem só: a imagem do QR Code com o texto e o Pix copia e cola embaixo. " else "")
             append(if (f.telefone.isBlank()) "Sem número: o WhatsApp vai pedir para você escolher o contato. " else "Abre o WhatsApp Business (ou o comum) já com a mensagem pronta. ")
             if (f.viaPix && pix == null) append("Cadastre a chave Pix da loja para a cobrança levar o Pix copia e cola.")
         }
@@ -1092,7 +1092,7 @@ class CaixaActivity : TelaBase() {
                 desenhar()
                 val atual = CaderninhoNoCelular.ler(this).firstOrNull { it.id == f.id } ?: return@runOnUiThread
                 CaixaBuilder(this).setTitle("Link criado")
-                    .setMessage("Quando ${f.cliente} pagar, a Valen AI te avisa. Quer mandar o link agora pelo WhatsApp?")
+                    .setMessage("Quando ${f.cliente} pagar, a Valenial AI te avisa. Quer mandar o link agora pelo WhatsApp?")
                     .setPositiveButton("Enviar agora") { _, _ -> enviarZap(atual.telefone, Caderninho.textoDoLink(Perfil.loja, atual, Perfil.regras.formasDoLink)) }
                     .setNegativeButton("Depois", null).show()
             }
@@ -1111,7 +1111,7 @@ class CaixaActivity : TelaBase() {
             .setPositiveButton("Sim, recebi") { _, _ -> darBaixa(f) }.setNegativeButton("Ainda não", null).show()
     }
 
-    /** O dinheiro entrou: a venda vira paga (e vai para o Vyntem uma vez só) e a Valen AI oferece o "recebi, obrigado". */
+    /** O dinheiro entrou: a venda vira paga (e vai para o Vyntem uma vez só) e a Valenial AI oferece o "recebi, obrigado". */
     private fun darBaixa(f: Caderninho.Fiado) {
         if (baixando) return
         baixando = true

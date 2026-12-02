@@ -3,15 +3,15 @@ package com.tonimarques.sextafeira
 import java.util.Calendar
 
 /**
- * O painel do dia: na primeira vez que a pessoa abre a Valen AI em cada dia, aparece uma mensagem curta no chat com o que importa agora
- * (lembretes de hoje, como está a loja e uma dica de algo que a Valen AI sabe fazer). Só escreve, não fala. Dá para desligar no Menu.
+ * O painel do dia: na primeira vez que a pessoa abre a Valenial AI em cada dia, aparece uma mensagem curta no chat com o que importa agora
+ * (lembretes de hoje, como está a loja e uma dica de algo que a Valenial AI sabe fazer). Só escreve, não fala. Dá para desligar no Menu.
  * A lógica é pura (sem Android) para ser testada.
  */
 object PainelDoDia {
     const val PREF_LIGADO = "painel_dia_ligado"
     const val PREF_ULTIMO = "painel_dia_ultimo"
 
-    /** Dicas que giram pelos dias; todas são coisas que a Valen AI já faz. */
+    /** Dicas que giram pelos dias; todas são coisas que a Valenial AI já faz. */
     val DICAS = listOf(
         "Pergunte: o que está acabando na loja?",
         "Peça: uma ideia de post para hoje.",

@@ -11,7 +11,7 @@ import java.util.Locale
 
 /**
  * Voz neural da Microsoft (Azure Speech): vozes brasileiras naturais, bem menos "robô" que a voz do celular.
- * Plano grátis (F0): 500 mil caracteres por mês. A Valen AI conta o que usou e, perto do limite, volta sozinha
+ * Plano grátis (F0): 500 mil caracteres por mês. A Valenial AI conta o que usou e, perto do limite, volta sozinha
  * para a voz do celular até o mês virar (nunca gera cobrança por conta própria).
  * Sem internet, sem chave ou se a Microsoft não responder em poucos segundos, também usa a voz do celular.
  * Frases repetidas ("Pronto!", "Anotado") ficam guardadas e não gastam de novo.

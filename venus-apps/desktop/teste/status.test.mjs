@@ -25,8 +25,8 @@ test("começar offline não gera aviso de queda", () => {
 });
 
 test("textos e regras de navegação", () => {
-  assert.equal(textoDoStatus({ online: true, ms: 42 }), "Valen AI conectada (42 ms)");
-  assert.equal(textoDoStatus({ online: false }), "Valen AI sem conexão com o servidor");
+  assert.equal(textoDoStatus({ online: true, ms: 42 }), "Valenial AI conectada (42 ms)");
+  assert.equal(textoDoStatus({ online: false }), "Valenial AI sem conexão com o servidor");
   assert.equal(ehDoApp("app://venus/index.html"), true);
   assert.equal(ehDoApp("https://evil.com/"), false);
   assert.equal(linkExterno("https://vetorial.tech"), true);

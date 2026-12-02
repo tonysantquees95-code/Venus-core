@@ -13,7 +13,7 @@ class SegundaIATest {
 
     @Test fun converteConversaComFerramentas() {
         val gemini = JSONObject()
-            .put("systemInstruction", JSONObject().put("parts", JSONArray().put(parte("text" to "Você é a Valen AI."))))
+            .put("systemInstruction", JSONObject().put("parts", JSONArray().put(parte("text" to "Você é a Valenial AI."))))
             .put(
                 "contents", JSONArray()
                     .put(JSONObject().put("role", "user").put("parts", JSONArray().put(parte("text" to "liga a lanterna"))))

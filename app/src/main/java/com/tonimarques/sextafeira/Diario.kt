@@ -10,9 +10,9 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * O diário de ajustes da Valen AI: tudo o que ela mudou de verdade (no site, no Instagram, no caixa, nas conexões)
+ * O diário de ajustes da Valenial AI: tudo o que ela mudou de verdade (no site, no Instagram, no caixa, nas conexões)
  * e o que aconteceu de importante (estudo diário, erros consertados), com data, hora e de onde veio o pedido.
- * Serve para conferir "o que mudou hoje?", desfazer algo à mão se preciso, e mostrar a um cliente da Valen AI
+ * Serve para conferir "o que mudou hoje?", desfazer algo à mão se preciso, e mostrar a um cliente da Valenial AI
  * tudo o que ela fez por ele (transparência).
  * Fica só no celular (banco SQLite próprio, até 2.000 registros).
  */

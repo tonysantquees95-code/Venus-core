@@ -26,7 +26,7 @@ object DadosDaLoja {
     }
 
     fun nomeDoLink(preferencia: String, site: String): String =
-        if (preferencia == "vitrine" || site.isBlank()) "Site criado pela Valen AI (vitrine)" else "Site da loja conectado"
+        if (preferencia == "vitrine" || site.isBlank()) "Site criado pela Valenial AI (vitrine)" else "Site da loja conectado"
 
     /** "@sualoja" (aceita "sualoja", "@sualoja" e o endereço do perfil); vazio se não tiver. */
     fun arroba(usuario: String?): String {

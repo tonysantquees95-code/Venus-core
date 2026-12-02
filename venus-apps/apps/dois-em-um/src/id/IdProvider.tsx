@@ -251,7 +251,7 @@ export function useId(): Ctx {
 
 /**
  * SÓ para a demonstração do site (build com VITE_DEMO=1, que o build normal nunca usa): uma conta de mentira, sem servidor,
- * para a Valen AI de verdade abrir dentro do celular da página inicial. O app publicado continua exigindo o selo de licença assinado.
+ * para a Valenial AI de verdade abrir dentro do celular da página inicial. O app publicado continua exigindo o selo de licença assinado.
  */
 export function IdDemoProvider({ children }: { children: ReactNode }) {
   const valor = useMemo<Ctx>(() => {

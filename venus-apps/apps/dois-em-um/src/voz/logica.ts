@@ -26,7 +26,7 @@ export function limparParaFalar(texto: string, max = 700): string {
   return t;
 }
 
-/** A Valen AI só responde em voz alta quando a pessoa falou (e deixou a voz ligada); quem digita quer ler. */
+/** A Valenial AI só responde em voz alta quando a pessoa falou (e deixou a voz ligada); quem digita quer ler. */
 export const deveFalar = (porVoz: boolean, vozLigada: boolean): boolean => porVoz && vozLigada;
 
 /** Nome do arquivo ao guardar uma resposta: "2026-11-15 1430 - como fazer um bolo.txt". */

@@ -8,7 +8,7 @@ import java.util.Locale
  * As regras de venda da loja em campos (pagamento, frete, retirada, envio, trocas, atendimento, restrições).
  * É a fonte única: vira texto para as IAs ([texto]), perguntas e respostas na memória ([perguntas]),
  * contas exatas ([precoNoPix], [parcelas], [freteGratis]) e o JSON que vai para o site ([json]).
- * Campo null = a loja não informou; a Valen AI não inventa e diz que a equipe confirma.
+ * Campo null = a loja não informou; a Valenial AI não inventa e diz que a equipe confirma.
  * Os valores padrão são os da Desejo de Intimidade (os que estavam escritos no código).
  */
 data class RegrasDeVenda(
@@ -17,7 +17,7 @@ data class RegrasDeVenda(
     val pixValeEmPromocao: Boolean = false,
     val cartaoParcelasMax: Int = 3,
     val parcelasSemJuros: Int = 3,
-    /** Desligado: a forma some de tudo o que a Valen AI diz e cobra. Os números acima ficam guardados para quando religar. */
+    /** Desligado: a forma some de tudo o que a Valenial AI diz e cobra. Os números acima ficam guardados para quando religar. */
     val aceitaPix: Boolean = true,
     val aceitaCartao: Boolean = true,
     // frete
@@ -116,7 +116,7 @@ data class RegrasDeVenda(
         observacoes.trim().ifBlank { null },
     ).joinToString("; ") + "."
 
-    /** Os campos que a loja deixou sem informar (a Valen AI diz que a equipe confirma, sem inventar). */
+    /** Os campos que a loja deixou sem informar (a Valenial AI diz que a equipe confirma, sem inventar). */
     fun faltando(): List<String> = listOfNotNull(
         if (textoPagamento() == null) "formas de pagamento" else null,
         if (freteMetodos.isEmpty()) "formas de envio" else null,

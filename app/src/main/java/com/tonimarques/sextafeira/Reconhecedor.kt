@@ -8,7 +8,7 @@ import android.speech.SpeechRecognizer
 
 /**
  * Cria o reconhecedor de voz, escolhendo o do Google.
- * Quando a Valen AI vira assistente padrão, o Android passa a apontar o reconhecedor "padrão" para ela
+ * Quando a Valenial AI vira assistente padrão, o Android passa a apontar o reconhecedor "padrão" para ela
  * mesma; por isso escolhemos o serviço explicitamente, sem nunca usar o nosso.
  */
 object Reconhecedor {

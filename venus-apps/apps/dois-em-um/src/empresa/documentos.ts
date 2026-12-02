@@ -11,7 +11,7 @@ export const TIPOS_DE_DOC: { id: TipoDoc; rotulo: string; dica: string }[] = [
 ];
 export const LIMITE_GRATIS = 15;
 export const AVISO_SEM_VALOR_FISCAL = "Documento sem valor fiscal.";
-const MARCA = "Feito com a Valen AI";
+const MARCA = "Feito com a Valenial AI";
 
 export interface EmissorDoc { nome: string; documento: string; contato: string; enderecoLinhas: string[]; mensagem: string; logo?: string }
 export interface ItemDoc { nome: string; quantidade: number; precoCentavos: number }

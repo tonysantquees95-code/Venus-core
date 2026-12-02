@@ -85,7 +85,7 @@ function GaleriaDeLogos({ empresa, aoMudar, aoErro }: { empresa: Empresa; aoMuda
           </button>
         ))}
       </div>
-      <p className="mt-2 text-xs text-suave">Prefere o seu próprio logo? Use “Escolher o logo” acima: a Valen AI passa a usar a imagem que você enviar.</p>
+      <p className="mt-2 text-xs text-suave">Prefere o seu próprio logo? Use “Escolher o logo” acima: a Valenial AI passa a usar a imagem que você enviar.</p>
     </div>
   );
 }
@@ -175,7 +175,7 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
     <div className="fixed inset-0 z-50 flex flex-col pt-[env(safe-area-inset-top)]" style={{ background: "var(--color-fundo)" }} role="dialog" aria-modal="true" aria-label="Criar a sua loja">
       <div ref={topo} className="mx-auto flex min-h-0 w-full max-w-lg flex-1 flex-col overflow-y-auto px-5 pb-6 pt-5">
         <div className="mb-4 flex items-center justify-between">
-          <span className="font-semibold tracking-[0.3em] text-venus">VALEN AI</span>
+          <span className="font-semibold tracking-[0.3em] text-venus">VALENIAL AI</span>
           <button type="button" className="text-sm text-suave underline" onClick={() => concluir()}>Pular tudo e configurar depois</button>
         </div>
         {passo !== "como" && passo !== "pronto" && trilha === "loja" && (
@@ -187,11 +187,11 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
         {passo === "como" && (
           <>
             <h1 className="text-2xl font-black">Vamos configurar a sua loja</h1>
-            <p className="mt-1 text-suave">Como você vende hoje? Assim a Valen AI já começa sabendo do seu negócio. Dá para mudar depois.</p>
+            <p className="mt-1 text-suave">Como você vende hoje? Assim a Valenial AI já começa sabendo do seu negócio. Dá para mudar depois.</p>
             <div className="mt-5 flex flex-col gap-3">
               {([
-                ["site", "Tenho loja com site", "Shopify, Nuvemshop, WooCommerce ou site próprio. A Valen AI lê produtos, estoque e pedidos."],
-                ["interno", "Vendo sem site", "WhatsApp, Instagram e Facebook. Produtos, fotos e estoque ficam aqui na Valen AI."],
+                ["site", "Tenho loja com site", "Shopify, Nuvemshop, WooCommerce ou site próprio. A Valenial AI lê produtos, estoque e pedidos."],
+                ["interno", "Vendo sem site", "WhatsApp, Instagram e Facebook. Produtos, fotos e estoque ficam aqui na Valenial AI."],
                 ["nova", "Ainda não tenho loja", "Eu te ajudo a montar: nicho, nome, logo e cores. Leva poucos minutos."]
               ] as const).map(([id, titulo, sub]) => (
                 <button key={id} type="button" className="rounded-2xl border border-borda bg-painel p-4 text-left transition hover:border-venus active:scale-[0.99]"
@@ -235,7 +235,7 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
         {passo === "nome" && (
           <>
             <h1 className="text-2xl font-black">{trilha === "site" ? "Conte um pouco sobre você" : "Como se chama a sua loja?"}</h1>
-            <p className="mt-1 text-suave">É o nome que aparece para os clientes e nas respostas da Valen AI.</p>
+            <p className="mt-1 text-suave">É o nome que aparece para os clientes e nas respostas da Valenial AI.</p>
             <div className="mt-5 grid gap-3">
               <label className="flex flex-col gap-1 text-sm"><span className="text-suave">Nome da loja</span>
                 <input className={campo} maxLength={120} value={empresa.loja} onChange={(e) => salvar({ loja: e.target.value })} /></label>
@@ -283,7 +283,7 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
               {trilha === "loja" && <button type="button" className={botaoPrimario} onClick={() => concluir("vitrine")}>Cadastrar os produtos</button>}
               <button type="button" className={trilha === "loja" ? botaoSuave : botaoPrimario} onClick={() => concluir("regras")}>Cadastrar as regras de venda</button>
               {trilha === "site" && <button type="button" className={botaoSuave} onClick={() => setPasso("logo")}>Criar logo e cores agora</button>}
-              <button type="button" className="py-2 text-sm text-suave underline" onClick={() => concluir()}>Começar a conversar com a Valen AI</button>
+              <button type="button" className="py-2 text-sm text-suave underline" onClick={() => concluir()}>Começar a conversar com a Valenial AI</button>
             </div>
           </>
         )}

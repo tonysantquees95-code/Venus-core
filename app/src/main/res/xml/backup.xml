@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Backup automático do Google (Android 12+): só a memória e os ajustes da Valen AI.
+<!-- Backup automático do Google (Android 12+): só a memória e os ajustes da Valenial AI.
      Fica de fora o que é grande (modelo de voz) ou que não funciona em outro celular (senhas criptografadas). -->
 <data-extraction-rules>
     <cloud-backup>

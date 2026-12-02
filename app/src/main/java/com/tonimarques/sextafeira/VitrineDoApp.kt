@@ -3,7 +3,7 @@ package com.tonimarques.sextafeira
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** O que a Valen AI manda do catálogo da loja (site conectado ou catálogo interno) para a vitrine pública do servidor. */
+/** O que a Valenial AI manda do catálogo da loja (site conectado ou catálogo interno) para a vitrine pública do servidor. */
 object VitrineDoApp {
     const val MAXIMO = 500
 

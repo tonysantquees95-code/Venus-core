@@ -247,7 +247,7 @@ internal fun MainActivity.procurarAtualizacao(manual: Boolean) {
         } catch (e: Exception) {
             Result.failure(e)
         }
-        // a Valen AI primeiro; o robô só quando ela já está em dia (ou se a busca dela falhou)
+        // a Valenial AI primeiro; o robô só quando ela já está em dia (ou se a busca dela falhou)
         val robo = if (resultado.getOrNull() == null) atualizador.procurarRobo() else null
         runOnUiThread {
             if (isFinishing) return@runOnUiThread
@@ -297,7 +297,7 @@ internal fun MainActivity.instalarAtualizacao(v: Atualizador.Versao) {
     }
     val dialogo = CaixaBuilder(this).setTitle(if (v.ehRobo) "Atualizando o Valen Robô" else "Atualizando a ${Marca.nome}")
         .setView(aviso).setCancelable(false).show()
-    // depois que a Valen AI reabrir atualizada, ela procura de novo e já oferece o robô
+    // depois que a Valenial AI reabrir atualizada, ela procura de novo e já oferece o robô
     if (!v.ehRobo) atualizador.esquecerBusca()
     Thread {
         try {

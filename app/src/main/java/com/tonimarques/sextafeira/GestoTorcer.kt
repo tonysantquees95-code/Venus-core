@@ -10,7 +10,7 @@ import kotlin.math.abs
 import kotlin.math.max
 
 /**
- * Gesto para chamar a Valen AI: torcer o pulso para um lado e para o outro, duas vezes
+ * Gesto para chamar a Valenial AI: torcer o pulso para um lado e para o outro, duas vezes
  * (o mesmo movimento do atalho da câmera do Motorola). Usa o giroscópio:
  * procura giros fortes em volta do eixo comprido do celular, alternando o sentido.
  */

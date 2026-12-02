@@ -5,10 +5,10 @@ import org.json.JSONObject
 import java.io.File
 
 /**
- * Cópia local do que a Valen AI lê do site (produtos e pedidos), para usar menos o site:
+ * Cópia local do que a Valenial AI lê do site (produtos e pedidos), para usar menos o site:
  * - dentro da validade, responde com a cópia, sem ir ao site;
  * - se o site estiver fora do ar ou pausado, responde com a última cópia (até 2 dias), em vez de falhar;
- * - qualquer mudança feita pela Valen AI no site (preço, estoque, pedido) invalida a cópia.
+ * - qualquer mudança feita pela Valenial AI no site (preço, estoque, pedido) invalida a cópia.
  * Fica no armazenamento do app (sobrevive a fechar o app).
  */
 object CacheDoSite {

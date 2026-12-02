@@ -13,14 +13,14 @@ class EnderecosEMusicaTest {
     @Test fun salvarEnderecosComoNoPrint() {
         assertEquals(
             Pedido.Definir("lugar:casa", "Rua Maranhão Vidal Martins 45 em Porto Alegre"),
-            ComandosMemoria.interpretar("Valen AI o meu endereço é na Rua Maranhão Vidal Martins 45 em Porto Alegre grave este endereço como minha casa")
+            ComandosMemoria.interpretar("Valenial AI o meu endereço é na Rua Maranhão Vidal Martins 45 em Porto Alegre grave este endereço como minha casa")
         )
         assertEquals(
             Pedido.Definir("lugar:trabalho", "Hotel Intercity aeroporto Porto Alegre"),
             ComandosMemoria.interpretar("grave também o meu endereço do trabalho eu trabalho no Hotel Intercity aeroporto Porto Alegre")
         )
-        assertEquals(Pedido.PerguntarLugar("trabalho"), ComandosMemoria.interpretar("Valen AI o endereço do meu trabalho"))
-        assertEquals(Pedido.PerguntarLugar("trabalho"), ComandosMemoria.interpretar("Valen AI salve o endereço do meu trabalho"))
+        assertEquals(Pedido.PerguntarLugar("trabalho"), ComandosMemoria.interpretar("Valenial AI o endereço do meu trabalho"))
+        assertEquals(Pedido.PerguntarLugar("trabalho"), ComandosMemoria.interpretar("Valenial AI salve o endereço do meu trabalho"))
         assertEquals(Pedido.PerguntarLugar("trabalho"), ComandosMemoria.interpretar("salvar endereço do trabalho"))
         assertEquals(Pedido.Definir("lugar:casa", "Rua X, 10"), ComandosMemoria.interpretar("meu endereço é Rua X, 10"))
         assertEquals(
@@ -52,7 +52,7 @@ class EnderecosEMusicaTest {
     }
 
     @Test fun lugaresPerto() {
-        val a = acao("Valen AI Qual é ferragem mais próxima da onde eu estou")!!
+        val a = acao("Valenial AI Qual é ferragem mais próxima da onde eu estou")!!
         assertEquals("buscar_perto", a.nome)
         assertEquals("ferragem", a.args["oque"])
         assertEquals("farmácia", acao("onde tem farmácia perto de mim")!!.args["oque"])

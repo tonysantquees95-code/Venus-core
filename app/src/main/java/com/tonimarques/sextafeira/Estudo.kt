@@ -13,7 +13,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * O estudo diário da Valen AI, em segundo plano (mesmo com o app fechado, com internet e bateria boa).
+ * O estudo diário da Valenial AI, em segundo plano (mesmo com o app fechado, com internet e bateria boa).
  * Roda em etapas: cada uma fica marcada quando termina e, se o Android interromper, a próxima rodada continua dali.
  *  - preparar: passa o banco antigo para vetores, completa os que faltam e compacta os vetores antigos;
  *  - frases: 50 jeitos novos de pedir as coisas que ela sabe fazer;
@@ -424,7 +424,7 @@ object Estudo {
 
     // ------------------------------------------------------------------ pedidos ao Gemini
     fun pedidoDeFrases(jaConhecidas: List<String>): String =
-        "Você treina a Valen AI, assistente de voz em português do Brasil do ${Perfil.dono}, dono da loja online ${Perfil.loja}. " +
+        "Você treina a Valenial AI, assistente de voz em português do Brasil do ${Perfil.dono}, dono da loja online ${Perfil.loja}. " +
             "Ações que ela executa (nome: para que serve | argumentos):\n" +
             Roteador.ACOES.joinToString("\n") { "- ${it.first}: ${it.second}" + if (it.third.isNotBlank()) " | ${it.third}" else "" } +
             "\n\nEscreva exatamente $FRASES_POR_DIA frases DIFERENTES que um brasileiro falaria de verdade para pedir essas ações: " +
@@ -447,7 +447,7 @@ object Estudo {
             perguntas.mapIndexed { i, p -> "${i + 1}. $p" }.joinToString("\n")
 
     fun pedidoDeVoz(jaConhecidas: List<String>): String =
-        "Você treina a Valen AI, assistente de voz do ${Perfil.dono} (${Perfil.cidade}, ${Perfil.uf}). Ações que ela executa:\n" +
+        "Você treina a Valenial AI, assistente de voz do ${Perfil.dono} (${Perfil.cidade}, ${Perfil.uf}). Ações que ela executa:\n" +
             Roteador.ACOES.joinToString("\n") { "- ${it.first}: ${it.second}" + if (it.third.isNotBlank()) " | ${it.third}" else "" } +
             "\n\nEscreva exatamente $VOZ_POR_DIA pedidos para essas ações do jeito que chegam ERRADOS ou informais: " +
             "erros comuns do reconhecimento de voz em português (palavras trocadas por outras de som parecido, falta de acento, " +
@@ -501,18 +501,18 @@ object Estudo {
             "Responda só com JSON: {\"ideias\":[{\"titulo\":\"...\",\"quando\":\"...\",\"formato\":\"feed|story|reels\",\"legenda\":\"...\"}]}"
 
     fun pedidoDeLicoes(msgs: List<Memoria.Mensagem>, erros: List<String>, jaSabidas: List<String>): String =
-        "Você ajuda a Valen AI, a assistente pessoal e comercial do ${Perfil.dono} (app Android), a aprender com os próprios erros. " +
+        "Você ajuda a Valenial AI, a assistente pessoal e comercial do ${Perfil.dono} (app Android), a aprender com os próprios erros. " +
             "Leia as conversas e os erros abaixo e escreva até $LICOES_MAXIMO lições NOVAS para ela seguir daqui para frente.\n" +
             "Cada lição: uma regra curta e geral, no imperativo, em até 25 palavras (ex.: \"Quando o ${Perfil.dono} pedir preço de concorrente, pesquise antes de responder\"), " +
             "e o porquê em uma frase, citando o que aconteceu. Só lições que mudam o comportamento dela; nada óbvio, nada sobre um caso único. " +
             "Se nada deu errado, devolva a lista vazia.\n" +
             (if (jaSabidas.isNotEmpty()) "Ela já segue estas (não repita nem contradiga sem motivo):\n" + jaSabidas.joinToString("\n") { "- $it" } + "\n" else "") +
             (if (erros.isNotEmpty()) "\nErros registrados no app:\n" + erros.joinToString("\n") { "- $it" } + "\n" else "") +
-            (if (msgs.isNotEmpty()) "\nConversas:\n" + msgs.joinToString("\n") { (if (it.doUsuario) "${Perfil.dono}: " else "Valen AI: ") + it.texto.replace('\n', ' ').take(300) } + "\n" else "") +
+            (if (msgs.isNotEmpty()) "\nConversas:\n" + msgs.joinToString("\n") { (if (it.doUsuario) "${Perfil.dono}: " else "Valenial AI: ") + it.texto.replace('\n', ' ').take(300) } + "\n" else "") +
             "\nResponda só com JSON: {\"licoes\":[{\"licao\":\"...\",\"resposta\":\"o porquê\"}]}"
 
     fun pedidoDeSaberes(area: String, jaConhecidas: List<String>): String =
-        "Você monta o estudo diário da Valen AI, assistente pessoal e comercial do ${Perfil.dono}: ele ${Perfil.sobre.ifBlank { "mora em ${Perfil.cidade}" }} " +
+        "Você monta o estudo diário da Valenial AI, assistente pessoal e comercial do ${Perfil.dono}: ele ${Perfil.sobre.ifBlank { "mora em ${Perfil.cidade}" }} " +
             "e tem a ${Perfil.loja}, loja online de ${Perfil.ramo}, e faz tudo pelo celular Android.\n" +
             "Área de hoje: $area.\n" +
             "Escreva exatamente $SABERES_POR_DIA perguntas DIFERENTES que o ${Perfil.dono} poderia fazer sobre essa área, úteis na vida ou no negócio dele, " +
@@ -531,10 +531,10 @@ object Estudo {
             pares.mapIndexed { i, (p, r) -> "${i + 1}. Pergunta: $p\n   Resposta: $r" }.joinToString("\n")
 
     fun pedidoDeRevisao(msgs: List<Memoria.Mensagem>): String =
-        "Você revisa as conversas do ${Perfil.dono} com a Valen AI, a assistente de voz dele, para ela aprender com os erros. Ações que ela executa:\n" +
+        "Você revisa as conversas do ${Perfil.dono} com a Valenial AI, a assistente de voz dele, para ela aprender com os erros. Ações que ela executa:\n" +
             Roteador.ACOES.joinToString("\n") { "- ${it.first}: ${it.second}" + if (it.third.isNotBlank()) " | ${it.third}" else "" } +
-            "\n\nConversas:\n" + msgs.joinToString("\n") { (if (it.doUsuario) "${Perfil.dono}: " else "Valen AI: ") + it.texto.replace('\n', ' ').take(300) } +
-            "\n\nAche até $REVISAO_MAXIMO momentos em que a Valen AI entendeu errado, não soube fazer, disse que não conseguiu, " +
+            "\n\nConversas:\n" + msgs.joinToString("\n") { (if (it.doUsuario) "${Perfil.dono}: " else "Valenial AI: ") + it.texto.replace('\n', ' ').take(300) } +
+            "\n\nAche até $REVISAO_MAXIMO momentos em que a Valenial AI entendeu errado, não soube fazer, disse que não conseguiu, " +
             "ou o ${Perfil.dono} teve que repetir ou corrigir. Para cada um: a frase do ${Perfil.dono} exatamente como ele disse; se era um pedido de ação, " +
             "a ação certa da lista e os argumentos ditos; se era uma pergunta de conhecimento geral que não muda com o tempo, " +
             "uma resposta certa e curta (senão deixe vazia). Ignore o que ela fez certo e o que nenhuma ação resolve. " +

@@ -26,7 +26,7 @@
 
     <!-- Necessário a partir do Android 11 para ver os apps instalados, a voz e a fala -->
     <queries>
-        <!-- para saber se o Valen Robô está instalado e em qual versão (atualização pela Valen AI) -->
+        <!-- para saber se o Valen Robô está instalado e em qual versão (atualização pela Valenial AI) -->
         <package android:name="com.tonimarques.venusrobo" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -60,7 +60,7 @@
         android:supportsRtl="true"
         android:theme="@style/Tema">
 
-        <!-- Trava de segurança: Vetorial ID + licença antes de abrir a Valen AI -->
+        <!-- Trava de segurança: Vetorial ID + licença antes de abrir a Valenial AI -->
         <activity
             android:name=".TravaActivity"
             android:exported="false"
@@ -105,7 +105,7 @@
                 <data android:mimeType="application/msword" />
                 <data android:mimeType="application/vnd.ms-excel" />
             </intent-filter>
-            <!-- "Abrir com Valen AI" -->
+            <!-- "Abrir com Valenial AI" -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -152,7 +152,7 @@
             android:value="subject_segment" />
 
         <!-- As regras de venda para o Valen Robô (somente leitura, mesma assinatura) -->
-        <!-- Valen Robô (agora parte da Valen AI): tela, respostas prontas do Instagram e o ouvido das notificações -->
+        <!-- Valen Robô (agora parte da Valenial AI): tela, respostas prontas do Instagram e o ouvido das notificações -->
         <!-- singleTask + venus-tap://resultado: o app da InfinitePay devolve o resultado do cartão por aproximação (InfiniteTap) para o Caixa já aberto. Só vale se o order_id for o da venda em andamento. -->
         <activity android:name=".CaixaActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter>
@@ -167,7 +167,7 @@
         <service
             android:name=".robo.OuvinteRobo"
             android:exported="true"
-            android:label="Valen AI (Robô de atendimento)"
+            android:label="Valenial AI (Robô de atendimento)"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
@@ -209,7 +209,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- Estudo diário da Valen AI (memória vetorial) -->
+        <!-- Estudo diário da Valenial AI (memória vetorial) -->
         <service
             android:name=".EstudoDiario"
             android:exported="false"
