@@ -1,7 +1,10 @@
 name: Testar o app (sem publicar)
 
-# Nas propostas de mudança: roda os testes e compila a versão de teste. Não assina, não publica e não usa segredos.
+# Nas propostas de mudança e nos ramos de trabalho: roda os testes e compila a versão de teste. Não assina, não publica e não usa segredos.
 on:
+  push:
+    branches: ["nomes-novos"]
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths: ["app/**", "build.gradle.kts", "settings.gradle.kts", "gradle.properties", ".github/workflows/testar.yml"]
