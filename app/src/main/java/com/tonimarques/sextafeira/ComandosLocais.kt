@@ -532,7 +532,7 @@ object ComandosLocais {
 
     /** Conta do Vetorial ID pela conversa: status da assinatura, conectar este aparelho, ver dispositivos e sair. */
     internal fun conta(c0: String): Resultado? {
-        val c = c0.replace(Regex("^(?:venus|vênus)\\s+"), "").trim()
+        val c = c0.replace(Regex("^(?:valen|venus|vênus)\\s+"), "").trim()
         val acao = when {
             Regex("\\b(?:sair|deslogar|desconectar|encerrar|fazer logout|logout)\\b.*\\b(?:conta|login|sessao)\\b").containsMatchIn(c) || Regex("^(?:sair|logout|deslogar)$").matches(c) -> "sair"
             Regex("\\b(?:conectar|entrar|logar|vincular|fazer login|login)\\b.*\\b(?:conta|vetorial id)\\b").containsMatchIn(c) ||
@@ -701,7 +701,7 @@ object ComandosLocais {
             "|^(?:por favor|por gentileza|pode|voce pode|voce poderia|poderia|consegue|voce consegue|" +
             "quero que voce|preciso que voce|eu quero que voce)\\b\\s*,?\\s*"
     )
-    private val SUFIXO = Regex("\\s*,?\\s*(?:por favor|por gentileza|sexta[- ]?feira|venus|valeu|obrigad[oa])\\s*[.!?]*$")
+    private val SUFIXO = Regex("\\s*,?\\s*(?:por favor|por gentileza|sexta[- ]?feira|valen|venus|valeu|obrigad[oa])\\s*[.!?]*$")
 
     private val COMPOSTO = Regex(
         "\\s(?:e|depois|entao|e depois|e entao)\\s+(?:toca|tocar|toque|coloca|coloque|manda|mande|envia|envie|" +

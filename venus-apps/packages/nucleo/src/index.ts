@@ -1,4 +1,4 @@
-// Código compartilhado entre assistente e Vênus Robô. Sem nada de loja/site aqui.
+// Código compartilhado entre assistente e Valen Robô. Sem nada de loja/site aqui.
 export const URL_API: string =
   (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_URL ??
   "https://venus-servidor.tonysantquees95.workers.dev";

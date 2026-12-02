@@ -20,7 +20,7 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 
 /**
- * Escuta "Ei Vênus" com o app fechado (celular desbloqueado).
+ * Escuta "Ei Valen" com o app fechado (celular desbloqueado).
  * Roda como serviço em primeiro plano, com notificação fixa, como o Android exige.
  * Quando ouve a frase, abre o pop-up do orbe por cima do que estiver na tela.
  * Fica em pausa enquanto a tela do app ou o pop-up estão abertos (eles mesmos escutam).
@@ -138,8 +138,8 @@ class VigiliaService : Service() {
             .setContentTitle(if (escutaLigada()) "${Marca.nome} está ouvindo" else "${Marca.nome} está pronta")
             .setContentText(
                 when {
-                    escutaLigada() && gestoLigado() -> "Diga “Ei ${Marca.nome}” ou torça o pulso 2 vezes"
-                    escutaLigada() -> "Diga “Ei ${Marca.nome}”"
+                    escutaLigada() && gestoLigado() -> "Diga “Ei ${Marca.chamada}” ou torça o pulso 2 vezes"
+                    escutaLigada() -> "Diga “Ei ${Marca.chamada}”"
                     else -> "Torça o pulso 2 vezes para chamar"
                 }
             )
@@ -233,7 +233,7 @@ class VigiliaService : Service() {
     }
 
     private fun abrirPopup(resto: String, ouvirDireto: Boolean = false) {
-        // Pedido seco de música ("Vênus, próxima música", "Vênus, toca pagode"): só faz, sem abrir o pop-up nem ficar ouvindo.
+        // Pedido seco de música ("Valen, próxima música", "Valen, toca pagode"): só faz, sem abrir o pop-up nem ficar ouvindo.
         // Vale para qualquer caminho de escuta (voz offline ou reconhecimento do Google).
         if (!ouvirDireto && resto.isNotBlank() && prefs.getBoolean(PREF_MUSICA, true)) {
             val seco = Cerebro.pedidoDeMusica("vênus $resto")

@@ -10,7 +10,7 @@ import org.junit.Test
 class VetorialIdTest {
     @Test
     fun temaVaiEVoltaEntreAndroidEWeb() {
-        // Respirar=0, Vênus=0, cor rosa
+        // Respirar=0, Valen AI=0, cor rosa
         val j = VetorialId.temaParaJson(0, 0, 0xE36BD0)
         assertEquals("respirar", j.getString("orbe"))
         assertEquals("venus", j.getString("icones"))
@@ -95,11 +95,11 @@ class ContaPelaConversaTest {
 
     @Test
     fun comandosDeConta() {
-        assertEquals("status", acao("Vênus, qual é o status da minha conta?"))
+        assertEquals("status", acao("Valen, qual é o status da minha conta?"))
         assertEquals("status", acao("quantos dias de teste ainda tenho"))
         assertEquals("status", acao("quando vence minha assinatura"))
-        assertEquals("conectar", acao("Vênus, conectar minha conta no novo dispositivo"))
-        assertEquals("sair", acao("Vênus, sair da minha conta aqui"))
+        assertEquals("conectar", acao("Valen, conectar minha conta no novo dispositivo"))
+        assertEquals("sair", acao("Valen, sair da minha conta aqui"))
         assertEquals("dispositivos", acao("quais dispositivos estão na minha conta"))
         assertEquals("dispositivos", acao("meus dispositivos"))
     }

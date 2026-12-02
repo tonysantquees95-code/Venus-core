@@ -12,7 +12,7 @@ import android.widget.LinearLayout
 import android.widget.Toast
 
 /*
- * Catálogo da loja: para quem vende sem site (Instagram, WhatsApp, Facebook), os produtos ficam na Vênus.
+ * Catálogo da loja: para quem vende sem site (Instagram, WhatsApp, Facebook), os produtos ficam na Valen AI.
  * Lista com foto, preço, estoque e o que falta completar; novo produto, nota de compra, venda, logo e o catálogo em PDF.
  * Para quem tem site, a mesma tela gera o catálogo em PDF com os produtos do site.
  */
@@ -32,7 +32,7 @@ private fun miniatura(url: String?, lado: Int): android.graphics.Bitmap? {
 
 internal fun MainActivity.abrirCatalogo() {
     val loja = ferramentas.loja
-    if (!loja.conectada) return responder("A loja ainda não está configurada. Nos ajustes, toque em Plataforma da loja (para quem não tem site: Sem site, catálogo na Vênus).")
+    if (!loja.conectada) return responder("A loja ainda não está configurada. Nos ajustes, toque em Plataforma da loja (para quem não tem site: Sem site, catálogo na Valen AI).")
     Thread {
         val r = try {
             Result.success(loja.produtos() to (if (loja.ehInterno) loja.pedidos() else emptyList()))
@@ -151,7 +151,7 @@ private fun MainActivity.mostrarCatalogo(produtos: List<Loja.Produto>, vendas: L
     f.mostrar()
 }
 
-/** Editar um produto do catálogo da Vênus: dados, foto (câmera, galeria, trocar o fundo), mostrar ou esconder, apagar. */
+/** Editar um produto do catálogo da Valen AI: dados, foto (câmera, galeria, trocar o fundo), mostrar ou esconder, apagar. */
 internal fun MainActivity.editarProdutoInterno(p: Loja.Produto) {
     val cat = CatalogoInterno(this)
     val f = Formulario(this, "Editar produto", p.nome)
@@ -271,7 +271,7 @@ internal fun MainActivity.registrarVenda(inicial: Loja.Produto?) {
     f.cartao("Cliente e pagamento")
     val (bCli, cliente) = f.campo("Cliente (opcional)", "", "Ex.: Maria (WhatsApp)")
     f.adicionar(bCli, 2)
-    // com a cobrança ligada, o link de pagamento vem primeiro (a Vênus confere e dá baixa sozinha)
+    // com a cobrança ligada, o link de pagamento vem primeiro (a Valen AI confere e dá baixa sozinha)
     val aceita = Perfil.regras
     val LINK = "Link de pagamento (${aceita.formasDoLink})"
     val pagamentos = (if (Cobranca.configurada(this)) listOf(LINK, "Pix (já pago)", "Cartão (já pago)", "Dinheiro", "Outro")

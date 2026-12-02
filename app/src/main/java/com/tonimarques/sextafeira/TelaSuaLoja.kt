@@ -3,8 +3,8 @@ package com.tonimarques.sextafeira
 import java.util.Calendar
 
 /**
- * Minha loja › Sua loja hoje: o que a Vênus atendeu e o que a loja vendeu, hoje e nos últimos 7 dias, mais o que fica para fazer.
- * Funciona sem loja conectada (mostra só os atendimentos). Os números vêm do que a Vênus registrou neste celular e da loja conectada.
+ * Minha loja › Sua loja hoje: o que a Valen AI atendeu e o que a loja vendeu, hoje e nos últimos 7 dias, mais o que fica para fazer.
+ * Funciona sem loja conectada (mostra só os atendimentos). Os números vêm do que a Valen AI registrou neste celular e da loja conectada.
  */
 internal fun MainActivity.abrirSuaLojaHoje() {
     aviso("Abrindo…")
@@ -42,8 +42,8 @@ internal fun MainActivity.abrirSuaLojaHoje() {
         }
         secoes += TelaDeAjustes.Secao(
             "Como é contado", listOf(
-                TelaDeAjustes.Ajuste("Só o que a Vênus registrou", {
-                    "Os atendimentos são as respostas do robô neste celular. As vendas são os pedidos pagos da loja. A Vênus não afirma quais vendas vieram das conversas."
+                TelaDeAjustes.Ajuste("Só o que a Valen AI registrou", {
+                    "Os atendimentos são as respostas do robô neste celular. As vendas são os pedidos pagos da loja. A Valen AI não afirma quais vendas vieram das conversas."
                 }) {}
             )
         )

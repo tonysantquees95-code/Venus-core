@@ -3,14 +3,14 @@ import assert from "node:assert/strict";
 import { ehConfirmacao, ehNegacao, interpretar, montarExecucao, respostaDa, urlSegura } from "../computador.mjs";
 
 test("abre programas conhecidos, com ou sem educação", () => {
-  assert.deepEqual(interpretar("Vênus, abre a calculadora"), { acao: "programa", chave: "calculadora" });
+  assert.deepEqual(interpretar("Valen, abre a calculadora"), { acao: "programa", chave: "calculadora" });
   assert.deepEqual(interpretar("pode abrir o bloco de notas por favor?"), { acao: "programa", chave: "bloco de notas" });
   assert.deepEqual(interpretar("abrir excel"), { acao: "programa", chave: "excel" });
   assert.deepEqual(montarExecucao({ acao: "programa", chave: "calculadora" }), { tipo: "processo", arquivo: "calc.exe", args: [] });
   assert.deepEqual(montarExecucao({ acao: "programa", chave: "word" }).args, ["/c", "start", "", "winword"]);
 });
 
-test("configurações do Windows por assunto; ajustes da Vênus não são do computador", () => {
+test("configurações do Windows por assunto; ajustes da Valen AI não são do computador", () => {
   assert.deepEqual(interpretar("abrir configurações de wi-fi"), { acao: "configuracoes", chave: "wi-fi" });
   assert.deepEqual(interpretar("abrir as configurações"), { acao: "configuracoes", chave: "geral" });
   assert.equal(montarExecucao(interpretar("abre as configurações de bluetooth")).url, "ms-settings:bluetooth");

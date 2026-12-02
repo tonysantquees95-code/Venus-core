@@ -17,7 +17,7 @@ class RotasTest {
     }
 
     @Test fun pedidosDeRota() {
-        assertEquals("casa", rota("Vênus, trace uma rota para casa").args["destino"])
+        assertEquals("casa", rota("Valen, trace uma rota para casa").args["destino"])
         assertEquals("trabalho", rota("me leve para o trabalho").args["destino"])
         assertEquals("casa", rota("quero ir pra casa").args["destino"])
         assertEquals("casa", rota("vamos pra casa").args["destino"])

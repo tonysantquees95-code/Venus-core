@@ -9,7 +9,7 @@ import org.junit.Test
 
 class EiVenusTest {
     @Test fun eiVenusSempreAtiva() {
-        for (f in listOf("ei vênus", "Ei Vênus", "ei venus", "oi vênus", "hey venus", "ei, Vênus")) {
+        for (f in listOf("ei vênus", "Ei Valen", "ei venus", "oi vênus", "hey venus", "ei Valen")) {
             assertTrue(f, Cerebro.pareceAtivacao(f))
         }
     }
@@ -39,7 +39,7 @@ class EiVenusTest {
     @Test fun pedidoVemJuntoDaChamada() {
         assertEquals("", Cerebro.pedidoPorNome("ei vênus"))
         assertEquals("coloca a música tal", Cerebro.pedidoPorNome("ei vênus coloca a música tal"))
-        assertEquals("coloca a música tal", Cerebro.pedidoPorNome("Ei, Vênus, coloca a música tal"))
+        assertEquals("coloca a música tal", Cerebro.pedidoPorNome("Ei Valen, coloca a música tal"))
         assertEquals("aumentar o volume", Cerebro.pedidoPorNome("vênus aumentar o volume"))
         assertEquals("aumentar o volume", Cerebro.pedidoPorNome("ei sexta feira aumentar o volume"))
         assertNull(Cerebro.pedidoPorNome("vênus aumentar o volume", exigirChamada = true))

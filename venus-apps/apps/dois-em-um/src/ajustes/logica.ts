@@ -11,7 +11,7 @@ export const CATEGORIAS: { id: Categoria; nome: string; icone: string }[] = [
 
 export type ModoDeUso = "conversacional" | "orbe" | "bolha" | "silencioso";
 export const MODOS: { id: ModoDeUso; nome: string; descricao: string }[] = [
-  { id: "conversacional", nome: "Conversa direta", descricao: "Chat tradicional: você escreve, a Vênus responde por texto." },
+  { id: "conversacional", nome: "Conversa direta", descricao: "Chat tradicional: você escreve, a Valen AI responde por texto." },
   { id: "orbe", nome: "Orbe por voz", descricao: "Chame pelo nome ou toque no orbe. Escuta contínua ou só quando chamada." },
   { id: "bolha", nome: "Bolha flutuante", descricao: "Uma bolinha sobre os outros apps, sem ocupar a tela." },
   { id: "silencioso", nome: "Silencioso", descricao: "Só automações, webhooks e alertas da loja, sem abrir o chat." }
@@ -59,18 +59,18 @@ export interface ItemDeAjuste {
 /** Tudo o que dá para achar na busca. O id aponta para o cartão na tela. */
 export const CATALOGO: ItemDeAjuste[] = [
   { id: "tema", categoria: "aparencia", titulo: "Tema, cores e orbe", descricao: "Cor de destaque, modelo do orbe e pacote de ícones.", palavras: ["cor", "cores", "orbe", "icone", "aparencia", "visual", "estilo"] },
-  { id: "modo", categoria: "comportamento", titulo: "Como usar a Vênus", descricao: "Conversa direta, orbe por voz, bolha flutuante ou silencioso.", palavras: ["modo", "bolha", "widget", "silencioso", "segundo plano", "inicializacao", "iniciar"] },
-  { id: "escutaContinua", categoria: "comportamento", titulo: "Escuta contínua", descricao: "A Vênus fica ouvindo o seu chamado (mostra o ícone de microfone do Android).", palavras: ["escuta", "microfone", "ouvir", "continua", "voz", "sempre"] },
-  { id: "acionarPeloNome", categoria: "comportamento", titulo: "Acionar sem dizer \"ei\"", descricao: "Dizer só \"Vênus\" ou \"Vênus, aumentar o volume\" já funciona, sem o \"ei\".", palavras: ["nome", "chamar", "ei", "ativar", "orbe", "voz"] },
-  { id: "falarRespostas", categoria: "comportamento", titulo: "Falar as respostas", descricao: "Lê em voz alta o que a Vênus responde.", palavras: ["falar", "voz", "audio", "som", "leitura"] },
-  { id: "voz", categoria: "comportamento", titulo: "Voz da Vênus", descricao: "Escolher a voz, a velocidade e o tom; voz neural da Microsoft.", palavras: ["voz", "tom", "velocidade", "falar", "neural", "azure", "francisca", "audio", "grave", "agudo"] },
+  { id: "modo", categoria: "comportamento", titulo: "Como usar a Valen AI", descricao: "Conversa direta, orbe por voz, bolha flutuante ou silencioso.", palavras: ["modo", "bolha", "widget", "silencioso", "segundo plano", "inicializacao", "iniciar"] },
+  { id: "escutaContinua", categoria: "comportamento", titulo: "Escuta contínua", descricao: "A Valen AI fica ouvindo o seu chamado (mostra o ícone de microfone do Android).", palavras: ["escuta", "microfone", "ouvir", "continua", "voz", "sempre"] },
+  { id: "acionarPeloNome", categoria: "comportamento", titulo: "Acionar sem dizer \"ei\"", descricao: "Dizer só \"Valen AI\" ou \"Valen, aumentar o volume\" já funciona, sem o \"ei\".", palavras: ["nome", "chamar", "ei", "ativar", "orbe", "voz"] },
+  { id: "falarRespostas", categoria: "comportamento", titulo: "Falar as respostas", descricao: "Lê em voz alta o que a Valen AI responde.", palavras: ["falar", "voz", "audio", "som", "leitura"] },
+  { id: "voz", categoria: "comportamento", titulo: "Voz da Valen AI", descricao: "Escolher a voz, a velocidade e o tom; voz neural da Microsoft.", palavras: ["voz", "tom", "velocidade", "falar", "neural", "azure", "francisca", "audio", "grave", "agudo"] },
   { id: "notificacoes", categoria: "comportamento", titulo: "Notificações", descricao: "Avisos do sistema para pedidos, estoque e lembretes.", palavras: ["notificacao", "aviso", "alerta", "push"] },
   { id: "alertasDaLoja", categoria: "comportamento", titulo: "Alertas da loja", descricao: "Pedido novo, estoque baixo e pagamentos.", palavras: ["loja", "pedido", "estoque", "pagamento", "alerta"] },
-  { id: "painelDoDia", categoria: "comportamento", titulo: "Painel do dia", descricao: "Uma vez por dia, ao abrir a Vênus, aparece um resumo curto no chat: a loja e uma dica.", palavras: ["painel", "dia", "resumo", "bom dia", "dica", "manha"] },
+  { id: "painelDoDia", categoria: "comportamento", titulo: "Painel do dia", descricao: "Uma vez por dia, ao abrir a Valen AI, aparece um resumo curto no chat: a loja e uma dica.", palavras: ["painel", "dia", "resumo", "bom dia", "dica", "manha"] },
   { id: "iniciarComOSistema", categoria: "comportamento", titulo: "Iniciar com o sistema", descricao: "No Windows e no Mac, abre junto com o computador, na bandeja.", palavras: ["windows", "mac", "bandeja", "iniciar", "boot", "tray"] },
   { id: "atualizacoes", categoria: "comportamento", titulo: "Atualizações", descricao: "No Windows: versão instalada e botão para verificar e instalar a versão nova.", palavras: ["atualizar", "atualizacao", "versao", "nova", "verificar", "update", "baixar"] },
   { id: "cadastroLoja", categoria: "conexoes", titulo: "Cadastro guiado da loja", descricao: "Passo a passo para criar a loja: nicho, nome, logo e cores. Dá para pular o que quiser.", palavras: ["loja", "criar", "logo", "cores", "nicho", "cadastro", "identidade", "primeiro acesso"] },
-  { id: "servidor", categoria: "conexoes", titulo: "Conexão com o servidor", descricao: "Estado do servidor da Vênus (Workers).", palavras: ["servidor", "worker", "conexao", "status", "online", "internet"] },
+  { id: "servidor", categoria: "conexoes", titulo: "Conexão com o servidor", descricao: "Estado do servidor da Valen AI (Workers).", palavras: ["servidor", "worker", "conexao", "status", "online", "internet"] },
   { id: "canais", categoria: "conexoes", titulo: "Canais de venda", descricao: "Nuvemshop, Mercado Livre e site próprio (até 3) são conectados na Central da loja do app.", palavras: ["nuvemshop", "mercado livre", "site", "canal", "loja", "ecommerce", "estoque"] },
   { id: "pagamentos", categoria: "conexoes", titulo: "Pagamentos e chaves do lojista", descricao: "Cada lojista usa a própria conta de pagamento (Mercado Pago ou InfinitePay). A inteligência artificial é da Vetorial Tech.", palavras: ["pagamento", "api", "chave", "mercado pago", "infinitepay", "pix", "cobranca", "token", "inteligencia", "ia", "cadastro", "empresa", "cnpj"] },
   { id: "conta", categoria: "seguranca", titulo: "Conta Vetorial ID", descricao: "Entrar com e-mail e senha em todos os seus aparelhos.", palavras: ["conta", "login", "entrar", "sair", "senha", "email", "vetorial id"] },

@@ -79,11 +79,11 @@ export function SidebarDrawer({ aberto, aoFechar, aoNavegar, aoIr, roboLigado }:
       >
         {/* menu padrão da suíte (modelo: Painel Dev); o histórico de conversas fica dentro dele */}
         <BarraSuite
-          nome="Vênus" sub="Vetorial Tech" logo={aberto ? <HolographicOrb tamanho={44} /> : null}
+          nome="Valen AI" sub="Vetorial Tech" logo={aberto ? <HolographicOrb tamanho={44} /> : null}
           aba="chat" ir={(id) => (id === "chat" ? aoNavegar() : aoIr(id as Tela))} aoFechar={aoFechar} className="barra-gaveta"
           itens={[
             { id: "chat", rotulo: "Conversa", icone: <IconeChat width={19} height={19} /> },
-            { id: "robo", rotulo: "Vênus Robô", icone: <IconeRobo className="size-5" /> },
+            { id: "robo", rotulo: "Valen Robô", icone: <IconeRobo className="size-5" /> },
             { id: "empresa", rotulo: "Minha loja", icone: <IconeEmpresa className="size-5" /> },
             { id: "tema", rotulo: "Aparência", icone: <IconeTema className="size-5" /> },
             { id: "ajustes", rotulo: "Ajustes", icone: <IconeAjustes className="size-5" /> }

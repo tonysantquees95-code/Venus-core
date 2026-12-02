@@ -9,7 +9,7 @@ import java.util.zip.ZipInputStream
 /**
  * Abre arquivos que chegam pelo "Compartilhar" ou "Abrir com": PDF, imagens, áudios (inclusive os do WhatsApp),
  * Word, Excel, PowerPoint, CSV e textos. PDF, imagem e áudio vão inteiros para o Gemini ler;
- * dos documentos do Office a Vênus tira o texto no próprio celular.
+ * dos documentos do Office a Valen AI tira o texto no próprio celular.
  */
 object Arquivos {
 

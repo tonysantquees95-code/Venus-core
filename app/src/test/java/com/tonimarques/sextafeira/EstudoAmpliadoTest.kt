@@ -60,7 +60,7 @@ class EstudoAmpliadoTest {
         assertNull(rev[1].rota)
         assertEquals("Camberra.", rev[1].resposta)
         assertTrue(Estudo.pedidoDeRevisao(listOf(Memoria.Mensagem(0, true, "abre o zap", "Conversa"), Memoria.Mensagem(0, false, "Não entendi", "Conversa")))
-            .contains("Toni: abre o zap\nVênus: Não entendi"))
+            .contains("Toni: abre o zap\nValen AI: Não entendi"))
         assertTrue(Estudo.pedidoDeVoz(emptyList()).contains("bah"))
     }
 
@@ -75,10 +75,10 @@ class EstudoAmpliadoTest {
     }
 
     @Test fun estudeECadastroDeProduto() {
-        for (f in listOf("Vênus estude", "estude", "estude agora", "estudo agora", "vai estudar")) {
+        for (f in listOf("Valen AI estude", "estude", "estude agora", "estudo agora", "vai estudar")) {
             assertEquals(f, "estudo_agora", (ComandosLocais.interpretar(f) as? Acao)?.nome)
         }
-        for (f in listOf("Vênus quero adicionar um produto na loja", "vamos cadastrar um produto", "abrir tela de cadastro de produto", "cadastra um produto")) {
+        for (f in listOf("Valen AI quero adicionar um produto na loja", "vamos cadastrar um produto", "abrir tela de cadastro de produto", "cadastra um produto")) {
             assertEquals(f, "loja_cadastrar", (ComandosLocais.interpretar(f) as? Acao)?.nome)
         }
     }

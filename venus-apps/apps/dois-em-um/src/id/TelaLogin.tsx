@@ -9,7 +9,7 @@ export function TelaLogin() {
         <div className="flex flex-col items-center gap-3 text-center">
           <HolographicOrb tamanho={120} />
           <h1 className="text-2xl font-semibold">Vetorial ID</h1>
-          <p className="text-sm text-suave">Uma conta só para a Vênus, o Vindex e o Vortex. Entre com o seu Vetorial ID para usar o aplicativo. Conta nova ganha 7 dias de teste grátis.</p>
+          <p className="text-sm text-suave">Uma conta só para a Valen AI, o Veltrix e o Hyperion Game Hub. Entre com o seu Vetorial ID para usar o aplicativo. Conta nova ganha 7 dias de teste grátis.</p>
         </div>
         <Entrar />
         <p className="text-center text-xs text-suave">Até 3 aparelhos vinculados, 2 usando ao mesmo tempo. Vetorial Tech.</p>

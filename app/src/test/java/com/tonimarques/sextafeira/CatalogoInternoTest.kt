@@ -27,7 +27,7 @@ class CatalogoInternoTest {
         assertEquals("", p[0].link)
         assertNull(p[1].precoCentavos)
         assertNull(p[1].estoque)
-        // o bruto sempre tem o campo de custo: a Vênus sabe que este catálogo guarda custo
+        // o bruto sempre tem o campo de custo: a Valen AI sabe que este catálogo guarda custo
         assertTrue(p[1].bruto!!.has(Loja.CAMPO_CUSTO))
     }
 

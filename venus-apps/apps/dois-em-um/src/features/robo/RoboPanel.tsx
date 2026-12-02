@@ -27,7 +27,7 @@ export function RoboPanel({ robo }: { robo: ReturnType<typeof useRobo> }) {
       <header className="flex items-center gap-3 border-b border-borda px-4 py-3">
         <IconeRobo className="text-robo" width={28} height={28} />
         <div className="min-w-0 flex-1">
-          <h2 className="text-base font-semibold">Vênus Robô</h2>
+          <h2 className="text-base font-semibold">Valen Robô</h2>
           <p className="text-xs text-suave">
             {ligado ? `Trabalhando · ${ativas} automaç${ativas === 1 ? "ão" : "ões"} ativa${ativas === 1 ? "" : "s"}` : "Desligado"}
           </p>

@@ -3,18 +3,20 @@ package com.tonimarques.sextafeira
 import java.util.Locale
 
 /**
- * A identidade da assistente: Vênus, pessoal e comercial (ela nasceu da Sexta-feira).
+ * A identidade da assistente: Valen AI, pessoal e comercial (ela nasceu da Sexta-feira).
  * Tudo que diz o nome, a personalidade e as cores fica aqui.
  */
 object Marca {
 
-    val nome: String = "Vênus"
+    val nome: String = "Valen AI"
+    /** Como a pessoa chama: "Ei Valen". */
+    val chamada: String = "Valen"
     val nomeMaiusculo: String = nome.uppercase(Locale("pt", "BR"))
     val subtitulo: String = "ASSISTENTE PESSOAL E COMERCIAL"
 
     /** Primeiras linhas das instruções da IA. */
     val personalidade: String get() =
-        "Você é a Vênus, assistente pessoal e comercial do usuário, no celular Android dele. " +
+        "Você é a Valen AI, assistente pessoal e comercial do usuário, no celular Android dele. " +
             "Ele é dono da ${Perfil.descricaoDaLoja()} chamada ${Perfil.loja}" +
             (if (Perfil.entregaDiscreta) ", com entrega discreta" else "") + ". Você cuida tanto da vida pessoal (apps, música, mensagens, clima, " +
             "lembretes, conversa) quanto da loja. Você é elegante, discreta, eficiente e simpática, " +
@@ -37,7 +39,7 @@ object Marca {
             "realmente sabe fazer (tocar uma música, abrir um app); nunca ofereça criar playlist ou outra coisa que não está nas suas ferramentas."
 
     // ------------------------------------------------------------- cores
-    /** false = cores oscilam em torno dos tons da Vênus (roxo, magenta, rosa e dourado). */
+    /** false = cores oscilam em torno dos tons da Valen AI (roxo, magenta, rosa e dourado). */
     val cicloCompleto: Boolean = false
 
     /** Matiz central e quanto ele oscila (graus no círculo de cores). */

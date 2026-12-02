@@ -26,7 +26,7 @@ export function criarMonitor() {
   };
 }
 
-export const textoDoStatus = (s) => (s.online ? `Vênus conectada${s.ms != null ? ` (${s.ms} ms)` : ""}` : "Vênus sem conexão com o servidor");
+export const textoDoStatus = (s) => (s.online ? `Valen AI conectada${s.ms != null ? ` (${s.ms} ms)` : ""}` : "Valen AI sem conexão com o servidor");
 
 /** Só deixa abrir dentro do app o que é do próprio app; o resto vai para o navegador. */
 export const ehDoApp = (url) => url.startsWith("app://venus/");

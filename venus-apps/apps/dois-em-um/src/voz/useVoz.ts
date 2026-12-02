@@ -151,7 +151,7 @@ export function useVoz(aoTexto: (texto: string) => void) {
     } catch (e) {
       soltarMic();
       setEstado("parado");
-      setErro((e as Error).message === "sem_suporte" ? "Este aparelho não grava áudio." : "Libere o microfone para falar com a Vênus.");
+      setErro((e as Error).message === "sem_suporte" ? "Este aparelho não grava áudio." : "Libere o microfone para falar com a Valen AI.");
     }
   }, []);
 

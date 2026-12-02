@@ -247,7 +247,7 @@ internal fun MainActivity.procurarAtualizacao(manual: Boolean) {
         } catch (e: Exception) {
             Result.failure(e)
         }
-        // a Vênus primeiro; o robô só quando ela já está em dia (ou se a busca dela falhou)
+        // a Valen AI primeiro; o robô só quando ela já está em dia (ou se a busca dela falhou)
         val robo = if (resultado.getOrNull() == null) atualizador.procurarRobo() else null
         runOnUiThread {
             if (isFinishing) return@runOnUiThread
@@ -274,7 +274,7 @@ internal fun MainActivity.oferecerAtualizacao(v: Atualizador.Versao) {
     val novidades = v.notas.ifBlank { "Melhorias e correções." }
     if (v.ehRobo) {
         CaixaBuilder(this)
-            .setTitle("Nova versão do Vênus Robô: 1.${v.numero}")
+            .setTitle("Nova versão do Valen Robô: 1.${v.numero}")
             .setMessage("$novidades\n\nO robô continua com a chave, os canais e o acesso às notificações. Toque em Atualizar na tela do Android.")
             .setPositiveButton("Atualizar o robô") { _, _ -> instalarAtualizacao(v) }
             .setNegativeButton("Depois", null)
@@ -295,9 +295,9 @@ internal fun MainActivity.instalarAtualizacao(v: Atualizador.Versao) {
         setPadding(dp(24), dp(16), dp(24), dp(8))
         textSize = 16f
     }
-    val dialogo = CaixaBuilder(this).setTitle(if (v.ehRobo) "Atualizando o Vênus Robô" else "Atualizando a ${Marca.nome}")
+    val dialogo = CaixaBuilder(this).setTitle(if (v.ehRobo) "Atualizando o Valen Robô" else "Atualizando a ${Marca.nome}")
         .setView(aviso).setCancelable(false).show()
-    // depois que a Vênus reabrir atualizada, ela procura de novo e já oferece o robô
+    // depois que a Valen AI reabrir atualizada, ela procura de novo e já oferece o robô
     if (!v.ehRobo) atualizador.esquecerBusca()
     Thread {
         try {
@@ -333,8 +333,8 @@ internal fun MainActivity.resultadoDaInstalacao(intent: Intent) {
         android.content.pm.PackageInstaller.STATUS_SUCCESS -> {
             val robo = intent.getBooleanExtra(Atualizador.EXTRA_ROBO, false)
             val numero = intent.getIntExtra(Atualizador.EXTRA_VERSAO, 0)
-            if (robo) Diario.anotar(this, "app", "Vênus Robô atualizado para a versão 1.$numero", "atualizacao")
-            Toast.makeText(this, if (robo) "Vênus Robô atualizado!" else "${Marca.nome} atualizada!", Toast.LENGTH_SHORT).show()
+            if (robo) Diario.anotar(this, "app", "Valen Robô atualizado para a versão 1.$numero", "atualizacao")
+            Toast.makeText(this, if (robo) "Valen Robô atualizado!" else "${Marca.nome} atualizada!", Toast.LENGTH_SHORT).show()
         }
         -999 -> {}
         else -> {

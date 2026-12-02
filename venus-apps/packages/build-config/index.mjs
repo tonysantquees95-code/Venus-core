@@ -8,7 +8,7 @@ import { VitePWA } from "vite-plugin-pwa";
 export function criarConfigVite({ nome, nomeCurto, descricao, corTema, corFundo, porta, plugins = [] }) {
   return defineConfig(({ mode }) => {
     const nativo = mode === "capacitor";
-    // Endereço onde o app web fica (o servidor da Vênus serve em /app/; no resto, raiz)
+    // Endereço onde o app web fica (o servidor da Valen AI serve em /app/; no resto, raiz)
     const raiz = (process.env.VENUS_BASE || "/").replace(/\/?$/, "/");
     return {
       base: nativo ? "./" : raiz,

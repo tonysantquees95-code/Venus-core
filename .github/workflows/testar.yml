@@ -1,0 +1,25 @@
+name: Testar o app (sem publicar)
+
+# Nas propostas de mudança: roda os testes e compila a versão de teste. Não assina, não publica e não usa segredos.
+on:
+  pull_request:
+    branches: [main]
+    paths: ["app/**", "build.gradle.kts", "settings.gradle.kts", "gradle.properties", ".github/workflows/testar.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+      - run: gradle testDebugUnitTest assembleDebug --no-daemon

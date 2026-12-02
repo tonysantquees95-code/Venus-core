@@ -7,8 +7,8 @@ import java.io.File
 import java.util.UUID
 
 /**
- * Loja sem site: o catálogo fica dentro da Vênus, no celular (produtos, fotos, estoque, custo e as vendas
- * registradas na conversa). É mais uma "plataforma" para a Vênus: estoque, avisos, relatórios, margem,
+ * Loja sem site: o catálogo fica dentro da Valen AI, no celular (produtos, fotos, estoque, custo e as vendas
+ * registradas na conversa). É mais uma "plataforma" para a Valen AI: estoque, avisos, relatórios, margem,
  * robô do WhatsApp, stories e ideias de post funcionam igual. As fotos ficam em arquivos do app.
  *
  * Formato (catalogo.json): {"proximoId", "proximaVenda", "produtos":[{id, name, category, description, priceCents,
@@ -150,7 +150,7 @@ class CatalogoInterno(private val ctx: Context) : Plataformas.Adaptador {
         return vendaDe(venda!!)
     }
 
-    /** Guarda o link de cobrança criado para a venda (a Vênus confere o pagamento por ele). */
+    /** Guarda o link de cobrança criado para a venda (a Valen AI confere o pagamento por ele). */
     fun anexarCobranca(id: Int, ref: String, url: String, provedor: String) = editar { raiz ->
         vendaJson(raiz, id)?.put("cobranca", JSONObject().put("ref", ref).put("url", url).put("provedor", provedor).put("criado", System.currentTimeMillis()))
     }
@@ -263,7 +263,7 @@ class CatalogoInterno(private val ctx: Context) : Plataformas.Adaptador {
 
         private fun int(o: JSONObject, campo: String): Int? = if (o.has(campo) && !o.isNull(campo)) o.optInt(campo) else null
 
-        /** Um produto do arquivo no formato que o resto da Vênus usa (o bruto tem imageUrl e costCents). */
+        /** Um produto do arquivo no formato que o resto da Valen AI usa (o bruto tem imageUrl e costCents). */
         fun produtoDe(o: JSONObject): Loja.Produto {
             val preco = int(o, "priceCents")
             val antigo = int(o, "compareAtCents")?.takeIf { preco != null && it > preco }

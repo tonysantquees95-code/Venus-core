@@ -47,7 +47,7 @@ export function Tour({ aoTerminar, rotuloFinal = "Continuar", aoFechar }: { aoTe
 function Permissoes({ aoVoltar, aoContinuar }: { aoVoltar: () => void; aoContinuar: () => void }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
-      <div><h1 className="text-2xl font-black">Permissões</h1><p className="mt-1 text-sm text-suave">A Vênus pede o mínimo. Veja o que é usado e por quê:</p></div>
+      <div><h1 className="text-2xl font-black">Permissões</h1><p className="mt-1 text-sm text-suave">A Valen AI pede o mínimo. Veja o que é usado e por quê:</p></div>
       <ul className="min-h-0 flex-1 space-y-3 overflow-y-auto">{PERMISSOES.map((p) => <li key={p.titulo} className="rounded-2xl border border-borda bg-painel p-4"><b className="flex items-center gap-2"><IconeNomeado nome={p.icone} className="size-5 shrink-0 text-venus" />{p.titulo}</b><p className="mt-1 text-sm text-suave">{p.texto}</p></li>)}</ul>
       <div className="flex gap-3"><button onClick={aoVoltar} className={botaoSuave}>‹ Voltar</button><button onClick={aoContinuar} className={`${botaoPrimario} flex-1`}>Continuar</button></div>
     </div>
@@ -63,7 +63,7 @@ export function Termos({ aoAceitar, aoVoltar, aoFechar }: { aoAceitar?: () => vo
       <div className="rounded-2xl border border-borda bg-painel min-h-0 flex-1 space-y-4 overflow-y-auto p-4 text-sm text-suave" tabIndex={0}>{TERMOS.map((t) => <section key={t.titulo}><h2 className="mb-1 font-bold text-texto">{t.titulo}</h2><p>{t.texto}</p></section>)}</div>
       {aoAceitar ? (
         <>
-          <label className="flex cursor-pointer items-center gap-3 text-sm"><input type="checkbox" className="size-5" checked={ok} onChange={(e) => setOk(e.target.checked)} />Li e aceito os termos de uso do Vênus.</label>
+          <label className="flex cursor-pointer items-center gap-3 text-sm"><input type="checkbox" className="size-5" checked={ok} onChange={(e) => setOk(e.target.checked)} />Li e aceito os termos de uso da Valen AI.</label>
           <div className="flex gap-3">{aoVoltar && <button onClick={aoVoltar} className={botaoSuave}>‹ Voltar</button>}<button disabled={!ok} onClick={aoAceitar} className={`${botaoPrimario} flex-1`}>Aceitar e continuar</button></div>
         </>
       ) : <button onClick={aoFechar} className={botaoPrimario}>Fechar</button>}
@@ -77,7 +77,7 @@ export function Novidades({ itens, aoFechar, versao }: { itens: Novidade[]; aoFe
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-4">
       <div className="rounded-2xl border border-borda bg-painel flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col gap-3 p-5" style={{ background: "var(--color-painel)" }}>
-        <div><h2 className="text-xl font-black">O que há de novo</h2><p className="text-xs text-suave">{versao ? `Vênus ${versao} · ` : ""}o que mudou desde a última vez que você abriu</p></div>
+        <div><h2 className="text-xl font-black">O que há de novo</h2><p className="text-xs text-suave">{versao ? `Valen AI ${versao} · ` : ""}o que mudou desde a última vez que você abriu</p></div>
         <ul className="min-h-0 flex-1 space-y-3 overflow-y-auto">{itens.map((n) => <li key={n.id} className="rounded-xl border border-borda p-3"><div className="flex items-center gap-2"><span className="rounded-full bg-venus/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-venus">{ROTULO[n.tipo]}</span><b>{n.titulo}</b></div><p className="mt-1 text-sm text-suave">{n.texto}</p></li>)}</ul>
         <button onClick={fechar} className={botaoPrimario}>Entendi</button>
       </div>

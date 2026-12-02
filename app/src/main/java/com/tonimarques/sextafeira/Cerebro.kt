@@ -159,7 +159,7 @@ class Cerebro(
 
     /**
      * Aprende uma frase que o Gemini resolveu com uma ferramenta sem detalhes variáveis
-     * (ex.: "acende o flash aí" → lanterna ligada). Da próxima vez, a Vênus resolve sozinha.
+     * (ex.: "acende o flash aí" → lanterna ligada). Da próxima vez, a Valen AI resolve sozinha.
      * Devolve true se aprendeu.
      */
     fun aprenderComIA(frase: String, ferramenta: String, args: Map<String, Any?>): Boolean {
@@ -306,7 +306,7 @@ class Cerebro(
     }
 
     companion object {
-        private val BOM_DIA = Regex("^(?:(?:ola|oi|ei) )?bom dia(?: (?:venus|sexta feira|sexta|chefe|meu amor|querida))?$")
+        private val BOM_DIA = Regex("^(?:(?:ola|oi|ei) )?bom dia(?: (?:valen|venus|sexta feira|sexta|chefe|meu amor|querida))?$")
 
         const val CONFIANTE = 0.8
         /** Pedido de voz curto; acima disso a frase é conversa e não passa pela correção de palavras. */
@@ -330,11 +330,11 @@ class Cerebro(
         fun ehPergunta(chave: String) = PERGUNTA.containsMatchIn(chave)
 
         private val ATIVACAO = Regex(
-            "(sexta[\\s-]*feira|sextafeira|sexta|6a feira|venus|vinus)[\\s,.!]*(ativar|ativa|ative|ativada|ativacao|ativo|online|acordar|acorda)\\b" +
-                "|\\b(ativar|ativa)[\\s,]+(a\\s+)?(sexta[\\s-]*feira|sexta|venus)\\b"
+            "(sexta[\\s-]*feira|sextafeira|sexta|6a feira|valen|valem|venus|vinus)[\\s,.!]*(ativar|ativa|ative|ativada|ativacao|ativo|online|acordar|acorda)\\b" +
+                "|\\b(ativar|ativa)[\\s,]+(a\\s+)?(sexta[\\s-]*feira|sexta|valen|venus)\\b"
         )
 
-        /** Se a frase contém "Ei Vênus", devolve o que vem depois (pode ser vazio). Senão, null. */
+        /** Se a frase contém "Ei Valen", devolve o que vem depois (pode ser vazio). Senão, null. */
         fun restoDepoisDaAtivacao(texto: String): String? {
             val normal = ComandosLocais.normalizar(texto)
             val m = ATIVACAO.find(normal) ?: return null
@@ -348,7 +348,7 @@ class Cerebro(
         fun pareceAtivacao(texto: String, soNome: Boolean = false): Boolean {
             if (texto.isBlank()) return false
             if (restoDepoisDaAtivacao(texto) != null) return true
-            // "Ei Vênus" (com a chamada) sempre ativa; só "Vênus, ..." depende do interruptor do nome.
+            // "Ei Valen" (com a chamada) sempre ativa; só "Valen, ..." depende do interruptor do nome.
             if (pedidoPorNome(texto, exigirChamada = true) != null) return true
             // o reconhecimento offline às vezes escreve o "ei" como "e", "a", "hei"...: duas palavras só ("a vênus") contam como chamada
             if (pareceChamadaCurta(texto)) return true
@@ -370,9 +370,9 @@ class Cerebro(
         }
 
         /**
-         * "Ei Vênus, coloca a música tal" → "coloca a música tal"; "Ei Vênus" → "" (só a chamada);
-         * "Vênus, aumentar o volume" → "aumentar o volume" (sem a chamada só vale com exigirChamada = false).
-         * Se a frase não começa chamando a Vênus, devolve null. O resto sai com as palavras como foram ditas.
+         * "Ei Valen, coloca a música tal" → "coloca a música tal"; "Ei Valen" → "" (só a chamada);
+         * "Valen, aumentar o volume" → "aumentar o volume" (sem a chamada só vale com exigirChamada = false).
+         * Se a frase não começa chamando a Valen AI, devolve null. O resto sai com as palavras como foram ditas.
          */
         fun pedidoPorNome(texto: String, exigirChamada: Boolean = false): String? {
             val tokens = texto.replace("[unk]", " ").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
@@ -381,7 +381,7 @@ class Cerebro(
             while (i < chaves.size && i < 2 && chaves[i] in CHAMADAS_FORTES) i++
             val chamou = i > 0
             val usadas = when {
-                i < chaves.size && pareceVenus(chaves[i]) -> 1
+                i < chaves.size && (pareceVenus(chaves[i]) || (chamou && chaves[i] == "valem")) -> 1
                 i < chaves.size && chaves[i] == "sextafeira" -> 1
                 i + 1 < chaves.size && chaves[i] == "sexta" && chaves[i + 1] == "feira" -> 2
                 else -> return null
@@ -393,20 +393,21 @@ class Cerebro(
         /** Como o "ei" costuma sair escrito quando o reconhecimento não entende direito. */
         private val EI_MAL_OUVIDO = setOf("e", "a", "eh", "ehi", "hei", "ey", "eis", "he", "ae")
 
-        /** Exatamente "<ei mal ouvido> Vênus" (duas palavras): vale como "Ei Vênus" mesmo com o nome sozinho desligado. */
+        /** Exatamente "<ei mal ouvido> Valen AI" (duas palavras): vale como "Ei Valen" mesmo com o nome sozinho desligado. */
         fun pareceChamadaCurta(texto: String): Boolean {
             val chaves = texto.replace("[unk]", " ").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
                 .map { ComandosLocais.normalizar(it).replace(Regex("[^a-z0-9]"), "") }
-            return chaves.size == 2 && chaves[0] in EI_MAL_OUVIDO && (pareceVenus(chaves[1]) || chaves[1] == "sextafeira")
+            return chaves.size == 2 && chaves[0] in EI_MAL_OUVIDO && (pareceVenus(chaves[1]) || chaves[1] == "valem" || chaves[1] == "sextafeira")
         }
 
-        private fun pareceVenus(p: String) = p.length in 4..6 && (p == "venus" || Corretor.distancia(p, "venus") <= 1)
+        /** O nome dito: "Valen" (o reconhecimento também escreve "vallen"); "Vênus" continua valendo na transição. */
+        private fun pareceVenus(p: String) = p == "valen" || p == "vallen" || (p.length in 4..6 && (p == "venus" || Corretor.distancia(p, "venus") <= 1))
 
         private val CHAMADAS_FORTES = setOf("ei", "oi", "ola", "hey", "opa", "ai")
         private val CHAMADAS = setOf("ei", "oi", "ola", "hey", "opa", "ai", "fala", "e", "ok")
 
         /**
-         * Só o nome, sem "ativar": "Vênus", "ei Vênus", "oi, Vênus". Frases com mais palavras
+         * Só o nome, sem "ativar": "Valen AI", "ei Valen", "oi Valen". Frases com mais palavras
          * ("o planeta Vênus é quente") não contam, para não acordar com qualquer conversa.
          */
         fun pareceSoONome(texto: String): Boolean {
@@ -441,7 +442,7 @@ class Cerebro(
             ComandosLocais.normalizar(texto.replace("%", " por cento ")).replace("[unk]", " ")
                 .replace(Regex("[^a-z0-9 ]"), " ").split(" ").filter { it.isNotBlank() }
 
-        /** "Vênus, toca…" ou "Vênus, coloca…" (menos "coloca o volume"): é hora de ouvir livre o que tocar. */
+        /** "Valen, toca…" ou "Valen, coloca…" (menos "coloca o volume"): é hora de ouvir livre o que tocar. */
         fun pedeTocarAlgo(texto: String): Boolean {
             val p = palavrasDe(texto)
             val i = p.indexOfFirst { pareceVenus(it) }
@@ -449,8 +450,8 @@ class Cerebro(
         }
 
         /**
-         * O pedido já com a fala livre inteira: "Vênus, toca pagode" → "tocar_busca:pagode"; "Vênus, toca" → "tocar" (continuar);
-         * e, senão, qualquer outro comando de música com o nome ("Vênus, coloca o volume em 50%").
+         * O pedido já com a fala livre inteira: "Valen, toca pagode" → "tocar_busca:pagode"; "Valen, toca" → "tocar" (continuar);
+         * e, senão, qualquer outro comando de música com o nome ("Valen, coloca o volume em 50%").
          */
         fun pedidoDeMusica(texto: String): String? {
             val p = palavrasDe(texto)
@@ -470,7 +471,7 @@ class Cerebro(
 
         /**
          * Comando de música em fala livre ("pula essa", "diminui o volume para dez por cento", "aumenta o volume em 50%"),
-         * ou null. Só entende música: qualquer outra coisa é ignorada até chamarem a Vênus pelo nome.
+         * ou null. Só entende música: qualquer outra coisa é ignorada até chamarem a Valen AI pelo nome.
          */
         fun comandoDeMusica(texto: String, maxPalavras: Int = 10, exigirNome: Boolean = false): String? {
             if (Regex("\\[unk]").findAll(texto).count() >= 2) return null // muito barulho/letra de música: não é comando
@@ -480,12 +481,12 @@ class Cerebro(
             if (p.isEmpty() || p.size > maxPalavras) return null
             // só vale se TODAS as palavras são do vocabulário de música (ou números): conversa e letra de música ficam de fora
             if (p.any { it !in VOCABULARIO_MUSICA && it.toIntOrNull() == null }) return null
-            // "Vênus, passa essa": com a música tocando o comando só vale se vier depois do nome (como na Alexa)
+            // "Valen, passa essa": com a música tocando o comando só vale se vier depois do nome (como na Alexa)
             if (exigirNome) {
                 val i = p.indexOfFirst { pareceVenus(it) }
                 if (i !in 0..1) return null
                 p = p.filterIndexed { idx, _ -> idx != i }
-                if (p.isEmpty() || p.any { it.startsWith("ativ") }) return null // "Ei Vênus" abre o orbe, não é música
+                if (p.isEmpty() || p.any { it.startsWith("ativ") }) return null // "Ei Valen" abre o orbe, não é música
             }
             fun tem(vararg w: String) = p.any { it in w }
 
@@ -550,19 +551,19 @@ class Cerebro(
         private val INTERJEICAO = Regex(
             "^(?:(?:muito|que|bem|super|ah|oh) )?(?:interessante|legal|bacana|massa|top|entendi|certo|ok|okay|beleza|" +
                 "obrigad[oa]|valeu|uau|perfeito|otimo|incrivel|show de bola|que bom|hum+|hm+|ah|entao|tudo bem|ta bom|sei)" +
-                "(?:[,.!;]+\\s*|\\s+)(?:(?:venus|sexta[ -]feira)[,.!]?\\s+)?(?:(?:e|agora|entao|mas|tambem)\\s+)?"
+                "(?:[,.!;]+\\s*|\\s+)(?:(?:valen|venus|sexta[ -]feira)[,.!]?\\s+)?(?:(?:e|agora|entao|mas|tambem)\\s+)?"
         )
         private val CORRECAO = Regex(
-            "^(?:nao|na verdade|errado|negativo)[,.!]?\\s+(?:(?:venus|sexta[ -]feira)[,.!]?\\s+)?(?:eu )?(?:quis|queria|quero|to querendo|estou querendo) " +
+            "^(?:nao|na verdade|errado|negativo)[,.!]?\\s+(?:(?:valen|venus|sexta[ -]feira)[,.!]?\\s+)?(?:eu )?(?:quis|queria|quero|to querendo|estou querendo) " +
                 "(?:perguntar|dizer|saber|falar)(?: que| se| sobre)?[,: ]+"
         )
-        private val VOCATIVO_COM_VIRGULA = Regex(",\\s*(?:venus|sexta[ -]feira)\\s*(?:,|(?=[?!.]|$))")
+        private val VOCATIVO_COM_VIRGULA = Regex(",\\s*(?:valen|venus|sexta[ -]feira)\\s*(?:,|(?=[?!.]|$))")
         private val E_INICIAL = Regex("^e (?=(?:qual|quais|quanto|quantos|quantas|como|onde|quando|quem|o que|por que|me |a |o ))")
 
         /**
          * Tira da frase o que é só conversa, para entender o pedido:
-         * "muito interessante Vênus e qual é a menor cidade da Itália" → "qual é a menor cidade da Itália";
-         * "não, eu quis perguntar qual é..." → "qual é..."; "abre o WhatsApp, Vênus" → "abre o WhatsApp".
+         * "muito interessante Valen AI e qual é a menor cidade da Itália" → "qual é a menor cidade da Itália";
+         * "não, eu quis perguntar qual é..." → "qual é..."; "abre o WhatsApp, Valen AI" → "abre o WhatsApp".
          * A normalização mantém o tamanho do texto, então os cortes valem para o original (com acentos).
          */
         fun limparFala(texto: String): String {
@@ -572,7 +573,7 @@ class Cerebro(
                 val m = INTERJEICAO.find(n)?.takeIf { it.range.first == 0 }
                     ?: CORRECAO.find(n)?.takeIf { it.range.first == 0 }
                 if (m != null) {
-                    val sinal = m.value.any { it in ",.!;" } || Regex("venus|sexta|\\b(?:e|agora|entao|mas|tambem)\\s*$").containsMatchIn(m.value) ||
+                    val sinal = m.value.any { it in ",.!;" } || Regex("valen|venus|sexta|\\b(?:e|agora|entao|mas|tambem)\\s*$").containsMatchIn(m.value) ||
                         CORRECAO.matches(m.value)
                     val resto = t.substring(m.value.length).trim()
                     if (sinal && resto.split(" ").count { it.isNotBlank() } >= 2) {

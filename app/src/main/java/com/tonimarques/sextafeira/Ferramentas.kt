@@ -58,7 +58,7 @@ class Ferramentas(private val activity: Activity, private val memoria: Memoria? 
         .put(
             funcao(
                 "sobre_mim",
-                "Mostra quem você (a Vênus) é: versão, IAs que usa e em que ordem, todas as suas ferramentas, o que está ligado, " +
+                "Mostra quem você (a Valen AI) é: versão, IAs que usa e em que ordem, todas as suas ferramentas, o que está ligado, " +
                     "memória e estudo, limites, lições dos seus erros, erros recentes e últimos ajustes. Use para responder sobre você mesma " +
                     "ou para explicar por que algo não funcionou.",
                 emptyList(),
@@ -67,20 +67,20 @@ class Ferramentas(private val activity: Activity, private val memoria: Memoria? 
         .put(
             funcao(
                 "vortex",
-                "Pede ao Vortex (central de jogos retrô do computador ou do celular, que precisa estar aberto) para abrir um jogo pelo nome " +
-                    "ou para otimizar o próprio Vortex.",
+                "Pede ao Hyperion Game Hub (central de jogos retrô do computador ou do celular, que precisa estar aberto) para abrir um jogo pelo nome " +
+                    "ou para otimizar o próprio Hyperion Game Hub.",
                 listOf("acao"),
-                "acao" to opcoes("O que o Vortex deve fazer.", "abrir_jogo", "otimizar"),
+                "acao" to opcoes("O que o Hyperion Game Hub deve fazer.", "abrir_jogo", "otimizar"),
                 "jogo" to texto("Nome do jogo a abrir (só para abrir_jogo), como a pessoa falou.")
             )
         )
         .put(
             funcao(
                 "vindex",
-                "Pede ao Vindex (otimizador do computador ou do celular, que precisa estar aberto) para otimizar o sistema com 1 clique " +
+                "Pede ao Veltrix (otimizador do computador ou do celular, que precisa estar aberto) para otimizar o sistema com 1 clique " +
                     "(limpeza segura de temporários e memória) ou para dizer como está o aparelho (CPU, memória, disco).",
                 listOf("acao"),
-                "acao" to opcoes("O que o Vindex deve fazer.", "otimizar", "diagnostico")
+                "acao" to opcoes("O que o Veltrix deve fazer.", "otimizar", "diagnostico")
             )
         )
         .put(
@@ -787,7 +787,7 @@ class Ferramentas(private val activity: Activity, private val memoria: Memoria? 
     @Volatile
     var respostaPendente: RespostaPendente? = null
 
-    /** Ligação esperando o "sim" (a Vênus entendeu o nome e pergunta antes de discar). */
+    /** Ligação esperando o "sim" (a Valen AI entendeu o nome e pergunta antes de discar). */
     data class LigacaoPendente(val nome: String, val numero: String)
 
     @Volatile
@@ -886,55 +886,55 @@ class Ferramentas(private val activity: Activity, private val memoria: Memoria? 
     /** Conta do Vetorial ID pela conversa (status da assinatura, conectar, dispositivos, sair). Roda fora da tela principal. */
     /** Pede ao Vortex pela nuvem (Vetorial ID) e espera a resposta dele por até 50 segundos. */
     private fun vortexPedir(acao: String, jogo: String): String {
-        if (!VetorialId.logado(activity)) return "Entre com o seu Vetorial ID para eu falar com o Vortex."
+        if (!VetorialId.logado(activity)) return "Entre com o seu Vetorial ID para eu falar com o Hyperion Game Hub."
         val ac = if (acao == "otimizar") "otimizar" else "abrir_jogo"
-        if (ac == "abrir_jogo" && jogo.isBlank()) return "Qual jogo você quer abrir no Vortex?"
+        if (ac == "abrir_jogo" && jogo.isBlank()) return "Qual jogo você quer abrir no Hyperion Game Hub?"
         val token = VetorialId.token(activity)
         val r = Nuvem.bruto(activity, "POST", "/vortex/pedidos", JSONObject().put("comando", ac).put("argumento", jogo), token)
         if (!r.ok) return when (r.json.optString("codigo")) {
-            "vortex_fechado" -> "O Vortex não está aberto no seu aparelho agora. Abra o Vortex e me peça de novo."
-            "vortex_nao_liberado" -> "O Vortex não está liberado na sua conta. Veja os pacotes em Conta."
-            else -> "Não consegui falar com o Vortex: ${r.erro()}"
+            "vortex_fechado" -> "O Hyperion Game Hub não está aberto no seu aparelho agora. Abra o Hyperion Game Hub e me peça de novo."
+            "vortex_nao_liberado" -> "O Hyperion Game Hub não está liberado na sua conta. Veja os pacotes em Conta."
+            else -> "Não consegui falar com o Hyperion Game Hub: ${r.erro()}"
         }
         val id = r.json.optString("id")
         val fim = System.currentTimeMillis() + 50_000
         while (System.currentTimeMillis() < fim) {
             Thread.sleep(2_000)
             val s = Nuvem.bruto(activity, "GET", "/vortex/pedidos/$id", null, token)
-            if (!s.ok) return "Não consegui acompanhar o pedido ao Vortex: ${s.erro()}"
+            if (!s.ok) return "Não consegui acompanhar o pedido ao Hyperion Game Hub: ${s.erro()}"
             when (s.json.optString("status")) {
-                "concluido" -> return "Vortex: " + s.json.optString("resumo").ifBlank { "pronto." }
-                "falhou" -> return "O Vortex não conseguiu: " + s.json.optString("resumo").ifBlank { "erro desconhecido." }
-                "expirado" -> return "O Vortex não respondeu a tempo."
+                "concluido" -> return "Hyperion Game Hub: " + s.json.optString("resumo").ifBlank { "pronto." }
+                "falhou" -> return "O Hyperion Game Hub não conseguiu: " + s.json.optString("resumo").ifBlank { "erro desconhecido." }
+                "expirado" -> return "O Hyperion Game Hub não respondeu a tempo."
             }
         }
-        return "Pedi ao Vortex, mas ele ainda não respondeu. Veja a tela dele."
+        return "Pedi ao Hyperion Game Hub, mas ele ainda não respondeu. Veja a tela dele."
     }
 
     /** Pede a ação ao Vindex pela nuvem (Vetorial ID) e espera a resposta dele por até 50 segundos. */
     private fun vindexPedir(acao: String): String {
-        if (!VetorialId.logado(activity)) return "Entre com o seu Vetorial ID para eu falar com o Vindex."
+        if (!VetorialId.logado(activity)) return "Entre com o seu Vetorial ID para eu falar com o Veltrix."
         val ac = if (acao == "diagnostico") "diagnostico" else "otimizar"
         val token = VetorialId.token(activity)
         val r = Nuvem.bruto(activity, "POST", "/vindex/pedidos", JSONObject().put("comando", ac), token)
-        if (!r.ok) return if (r.json.optString("codigo") == "vindex_fechado") "O Vindex não está aberto no seu aparelho agora. Abra o Vindex e me peça de novo." else "Não consegui falar com o Vindex: ${r.erro()}"
+        if (!r.ok) return if (r.json.optString("codigo") == "vindex_fechado") "O Veltrix não está aberto no seu aparelho agora. Abra o Veltrix e me peça de novo." else "Não consegui falar com o Veltrix: ${r.erro()}"
         val id = r.json.optString("id")
         val fim = System.currentTimeMillis() + 50_000
         while (System.currentTimeMillis() < fim) {
             Thread.sleep(2_000)
             val s = Nuvem.bruto(activity, "GET", "/vindex/pedidos/$id", null, token)
-            if (!s.ok) return "Não consegui acompanhar o pedido ao Vindex: ${s.erro()}"
+            if (!s.ok) return "Não consegui acompanhar o pedido ao Veltrix: ${s.erro()}"
             when (s.json.optString("status")) {
-                "concluido" -> return "Vindex: " + s.json.optString("resumo").ifBlank { "pronto." }
-                "falhou" -> return "O Vindex não conseguiu: " + s.json.optString("resumo").ifBlank { "erro desconhecido." }
-                "expirado" -> return "O Vindex não respondeu a tempo."
+                "concluido" -> return "Veltrix: " + s.json.optString("resumo").ifBlank { "pronto." }
+                "falhou" -> return "O Veltrix não conseguiu: " + s.json.optString("resumo").ifBlank { "erro desconhecido." }
+                "expirado" -> return "O Veltrix não respondeu a tempo."
             }
         }
-        return "Pedi ao Vindex, mas ele ainda não respondeu. Veja a tela dele."
+        return "Pedi ao Veltrix, mas ele ainda não respondeu. Veja a tela dele."
     }
 
     private fun contaVetorial(acao: String): String {
-        val a = activity as? MainActivity ?: return "Abra o app da Vênus para mexer na conta."
+        val a = activity as? MainActivity ?: return "Abra o app da Valen AI para mexer na conta."
         fun naTela(f: MainActivity.() -> Unit) = a.runOnUiThread { if (!a.isFinishing) a.f() }
         if (!VetorialId.logado(a)) {
             if (acao == "sair") return "Você não está conectada em nenhuma conta neste aparelho."
@@ -947,7 +947,7 @@ class Ferramentas(private val activity: Activity, private val memoria: Memoria? 
                 if (!r.ok) r.erro() else "Conta ${VetorialId.email(a)}.\n" + textoDaAssinatura(r.json) +
                     if (r.json.optBoolean("acesso") && (if (r.json.optBoolean("emTeste")) r.json.optInt("diasDeTesteRestantes") else r.json.optInt("diasPagosRestantes")) <= 3) "\nEstá acabando: diga \"renovar\" ou abra Menu › Vetorial ID › Licença." else ""
             }
-            "conectar" -> "Para conectar o novo aparelho, abra a Vênus nele (ou o endereço ${Servidor.ENDERECO}/id no navegador) e entre com ${VetorialId.email(a)} e a sua senha. São até 3 aparelhos vinculados e 2 usando ao mesmo tempo."
+            "conectar" -> "Para conectar o novo aparelho, abra a Valen AI nele (ou o endereço ${Servidor.ENDERECO}/id no navegador) e entre com ${VetorialId.email(a)} e a sua senha. São até 3 aparelhos vinculados e 2 usando ao mesmo tempo."
             "dispositivos" -> { naTela { abrirDispositivos() }; "Abrindo os dispositivos da sua conta." }
             else -> {
                 naTela {
@@ -1375,7 +1375,7 @@ class Ferramentas(private val activity: Activity, private val memoria: Memoria? 
     }
 
     private fun iniciar(intent: Intent): Boolean {
-        // Celular bloqueado (Vênus aberta por cima da tela de bloqueio): pede a senha/digital e só então abre.
+        // Celular bloqueado (Valen AI aberta por cima da tela de bloqueio): pede a senha/digital e só então abre.
         val bloqueio = activity.getSystemService(android.app.KeyguardManager::class.java)
         if (bloqueio?.isKeyguardLocked == true && intent.resolveActivity(activity.packageManager) != null) {
             bloqueio.requestDismissKeyguard(activity, object : android.app.KeyguardManager.KeyguardDismissCallback() {

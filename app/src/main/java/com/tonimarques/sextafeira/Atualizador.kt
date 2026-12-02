@@ -25,8 +25,8 @@ import javax.crypto.spec.GCMParameterSpec
  * os outros lojistas, sem token, usam o canal público do site ([CANAL]), que devolve a versão nova com um link
  * temporário do APK. Nos dois casos o arquivo é conferido pelo SHA-256 publicado antes de instalar.
  *
- * Também cuida do Vênus Robô (app separado, publicado como "robo-1.N"): se ele estiver instalado e houver
- * versão nova, a Vênus baixa e abre a instalação dele do mesmo jeito. O token fica só na Vênus.
+ * Também cuida do Valen Robô (app separado, publicado como "robo-1.N"): se ele estiver instalado e houver
+ * versão nova, a Valen AI baixa e abre a instalação dele do mesmo jeito. O token fica só na Valen AI.
  */
 class Atualizador(private val contexto: Context) {
 
@@ -36,7 +36,7 @@ class Atualizador(private val contexto: Context) {
 
     data class Versao(
         val numero: Int, val tag: String, val urlApi: String, val urlPublica: String, val tamanho: Long, val notas: String,
-        /** Qual app esta versão atualiza (vazio = a própria Vênus). */
+        /** Qual app esta versão atualiza (vazio = a própria Valen AI). */
         val pacote: String = "",
         /** Impressão digital SHA-256 que o GitHub publica para o arquivo (vazio = o GitHub não informou). */
         val sha256: String = "",
@@ -64,19 +64,19 @@ class Atualizador(private val contexto: Context) {
         0
     }
 
-    /** Versão do Vênus Robô instalado, ou null se ele não está no celular. */
+    /** Versão do Valen Robô instalado, ou null se ele não está no celular. */
     fun versaoDoRobo(): Int? = try {
         numeroDaVersao(contexto.packageManager.getPackageInfo(PACOTE_ROBO, 0).versionName.orEmpty()) ?: 0
     } catch (e: Exception) {
         null
     }
 
-    /** Faz a próxima abertura procurar de novo (depois de atualizar a Vênus, para oferecer o robô em seguida). */
+    /** Faz a próxima abertura procurar de novo (depois de atualizar a Valen AI, para oferecer o robô em seguida). */
     fun esquecerBusca() = prefs.edit().remove(P_ULTIMA).apply()
 
     /**
-     * A versão nova do Vênus Robô, ou null (não instalado, já está na última, ou não deu para consultar).
-     * Nunca lança erro: o robô é extra, não deve atrapalhar a atualização da Vênus.
+     * A versão nova do Valen Robô, ou null (não instalado, já está na última, ou não deu para consultar).
+     * Nunca lança erro: o robô é extra, não deve atrapalhar a atualização da Valen AI.
      */
     fun procurarRobo(): Versao? {
         val instalada = versaoDoRobo() ?: return null
@@ -113,7 +113,7 @@ class Atualizador(private val contexto: Context) {
             return if (v.numero > versaoInstalada()) v else null
         }
         // Com token: consulta o GitHub direto. Se der qualquer problema (repositório renomeado, token sem acesso,
-        // GitHub fora do ar), o canal do servidor da Vênus assume, para a atualização pelo app nunca parar.
+        // GitHub fora do ar), o canal do servidor da Valen AI assume, para a atualização pelo app nunca parar.
         val erro: ErroDeAtualizacao = try {
             return procurarComToken()
         } catch (e: ErroDeAtualizacao) {
@@ -132,7 +132,7 @@ class Atualizador(private val contexto: Context) {
         when (codigo) {
             in 200..299 -> {}
             401 -> throw ErroDeAtualizacao("O token do GitHub não vale mais. Cadastre um novo.", precisaToken = true)
-            403, 404 -> throw ErroDeAtualizacao("O token não tem acesso às versões da Vênus.", precisaToken = true)
+            403, 404 -> throw ErroDeAtualizacao("O token não tem acesso às versões da Valen AI.", precisaToken = true)
             else -> throw ErroDeAtualizacao("O GitHub respondeu com erro $codigo.")
         }
         val v = lerVersao(JSONObject(texto)) ?: throw ErroDeAtualizacao("A última publicação não tem o Venus.apk.")
@@ -214,7 +214,7 @@ class Atualizador(private val contexto: Context) {
         throw ErroDeAtualizacao("O download não abriu.")
     }
 
-    /** A versão mais nova pelo canal público (sem token): primeiro o servidor da Vênus, depois o site da loja. */
+    /** A versão mais nova pelo canal público (sem token): primeiro o servidor da Valen AI, depois o site da loja. */
     private fun doCanal(robo: Boolean): Versao? {
         val app = if (robo) "robo" else "venus"
         val canais = listOfNotNull(if (Servidor.configurado()) "${Servidor.ENDERECO}/atualizacao" else null, CANAL)
@@ -347,7 +347,7 @@ class Atualizador(private val contexto: Context) {
             val tag = json.optString("tag_name")
             val numero = numeroDaVersao(tag) ?: return null
             val assets = json.optJSONArray("assets") ?: return null
-            // a Vênus é o Venus.apk (o Vênus Robô sai em outra publicação, mas nunca pega o arquivo errado)
+            // a Valen AI é o Venus.apk (o Valen Robô sai em outra publicação, mas nunca pega o arquivo errado)
             val ordem = (0 until assets.length()).mapNotNull { assets.optJSONObject(it) }
                 .sortedByDescending { it.optString("name").equals("Venus.apk", ignoreCase = true) }
             for (a in ordem) {

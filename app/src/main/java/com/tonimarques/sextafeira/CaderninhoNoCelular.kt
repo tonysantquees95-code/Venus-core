@@ -95,7 +95,7 @@ internal object CaderninhoNoCelular {
         if (esperandoLink(ler(c)).isNotEmpty()) agendarConferencia(c, 30_000L)
     }
 
-    // ------------------------------------------------------------------ link de pagamento: a Vênus descobre sozinha que o cliente pagou
+    // ------------------------------------------------------------------ link de pagamento: a Valen AI descobre sozinha que o cliente pagou
     const val ACAO_CONFERIR = "com.tonimarques.sextafeira.CADERNINHO_CONFERIR"
     private const val INTERVALO_MS = 2 * 60_000L
 

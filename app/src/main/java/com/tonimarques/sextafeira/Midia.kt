@@ -49,7 +49,7 @@ object Midia {
 
     private val PLAYERS = listOf("deezer.android.app", "com.spotify.music", "com.google.android.apps.youtube.music")
 
-    /** "Vênus, toca pagode": pede ao player (o último usado primeiro) para tocar a busca. */
+    /** "Valen, toca pagode": pede ao player (o último usado primeiro) para tocar a busca. */
     fun tocarBusca(contexto: Context, busca: String): String {
         val consulta = busca.trim()
         if (consulta.isEmpty()) return "O que devo tocar?"

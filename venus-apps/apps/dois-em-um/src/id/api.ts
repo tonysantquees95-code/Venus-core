@@ -1,6 +1,6 @@
 import { URL_API } from "@venus/nucleo";
 
-/** Cliente do Vetorial ID (servidor da Vênus). Sem segredos: só o token da sessão do próprio usuário. */
+/** Cliente do Vetorial ID (servidor da Valen AI). Sem segredos: só o token da sessão do próprio usuário. */
 /** Senha de 6 números e pergunta secreta do cadastro (cada uma digitada duas vezes). */
 export type DadosDeRecuperacao = { pin: string; pinConfirma: string; pergunta: string; resposta: string; respostaConfirma: string };
 

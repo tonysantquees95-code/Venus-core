@@ -4,7 +4,7 @@ import { useConfigVoz, useUsoDoMes } from "../voz/armazem";
 import { calar, falar, sintetizarNeural, vozesDoSistema } from "../voz/useVoz";
 import { botaoSuave, campo } from "./Controles";
 
-const AMOSTRA = "Olá! Eu sou a Vênus. Gostou desta voz?";
+const AMOSTRA = "Olá! Eu sou a Valen AI. Gostou desta voz?";
 
 function Rotulo({ children }: { children: string }) {
   return <p className="mb-1.5 mt-4 text-sm font-semibold text-suave">{children}</p>;
@@ -19,7 +19,7 @@ function Opcao({ marcada, titulo, descricao, aoEscolher }: { marcada: boolean; t
   );
 }
 
-/** Voz da Vênus: voz do Windows (velocidade e tom) e voz neural da Microsoft, iguais às do Android e sincronizadas pela conta. */
+/** Voz da Valen AI: voz do Windows (velocidade e tom) e voz neural da Microsoft, iguais às do Android e sincronizadas pela conta. */
 export function CartaoVoz() {
   const [c, definir] = useConfigVoz();
   const usados = useUsoDoMes();
@@ -81,7 +81,7 @@ export function CartaoVoz() {
       </div>
       <Rotulo>Região do recurso</Rotulo>
       <input className={campo} value={c.neural.regiao} placeholder="brazilsouth" onChange={(e) => mudarNeural({ regiao: e.target.value })} />
-      <p className="mt-2 text-xs text-suave">Plano grátis: {LIMITE_GRATIS.toLocaleString("pt-BR")} caracteres por mês. Perto do limite, a Vênus volta sozinha para a voz do Windows. A chave e as escolhas acompanham a sua conta, então o que você já ajustou no celular aparece aqui.</p>
+      <p className="mt-2 text-xs text-suave">Plano grátis: {LIMITE_GRATIS.toLocaleString("pt-BR")} caracteres por mês. Perto do limite, a Valen AI volta sozinha para a voz do Windows. A chave e as escolhas acompanham a sua conta, então o que você já ajustou no celular aparece aqui.</p>
 
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" className={botaoSuave} onClick={ouvir}>Ouvir amostra</button>

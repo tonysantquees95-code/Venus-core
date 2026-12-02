@@ -49,6 +49,6 @@ test("confere tamanho e hash do arquivo baixado", () => {
   assert.equal(arquivoConfere({ tamanho: 0, sha256: "" }, 100, "x"), false);
 });
 
-test("instalador silencioso reabre a Vênus", () => {
+test("instalador silencioso reabre a Valen AI", () => {
   assert.deepEqual(argsDoInstalador(), ["/S", "--updated", "--force-run"]);
 });
