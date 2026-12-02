@@ -388,7 +388,7 @@ class Cerebro(
             }
             if (exigirChamada && !chamou) return null
             // "Valenial AI": o "AI" faz parte do nome, não do pedido
-            val doNome = if (chaves.getOrNull(i) == "valen" && chaves.getOrNull(i + 1) == "ai") 2 else usadas
+            val doNome = if (chaves.getOrNull(i) in setOf("valen", "valenial") && chaves.getOrNull(i + 1) == "ai") 2 else usadas
             return tokens.drop(i + doNome).joinToString(" ").trim().trimStart(',', '.', '!', ' ').trim()
         }
 
