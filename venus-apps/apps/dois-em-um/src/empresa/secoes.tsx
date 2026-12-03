@@ -231,7 +231,7 @@ export function IdeiasDePost() {
         })}
       </div>
       <PostsProgramados />
-      <p className="mt-4 text-xs text-suave">Para programar o post com foto e hora marcada, use o celular (Publicações → Posts no Instagram): o Instagram só aceita publicar pelo aplicativo conectado.</p>
+      <p className="mt-4 text-xs text-suave">Para publicar ou programar por aqui, use Posts no Instagram. Post com foto da galeria e story continuam no celular.</p>
     </>
   );
 }
@@ -400,21 +400,6 @@ export function RespostasDoInstagram() {
           );
         })}
       </div>
-    </>
-  );
-}
-
-export function InstagramDaLoja() {
-  return (
-    <>
-      <Titulo titulo="Instagram da loja" />
-      <Cartao id="insta-conta" titulo="Conexão e publicação automática" descricao="A conexão com a conta do Instagram (token da Meta) e a publicação de posts e stories ficam no app do celular, em Publicações → Contas e respostas.">
-        <p className="text-sm text-suave">Aqui no Windows você cria as ideias, as legendas, os roteiros e as respostas e copia para postar. Nada se perde: o cadastro da loja é o mesmo nos dois.</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <a className={botaoSuave} href="https://www.instagram.com/" target="_blank" rel="noreferrer noopener">Abrir o Instagram ↗</a>
-          <a className={botaoSuave} href="https://business.facebook.com/latest/home" target="_blank" rel="noreferrer noopener">Meta Business Suite ↗</a>
-        </div>
-      </Cartao>
     </>
   );
 }
