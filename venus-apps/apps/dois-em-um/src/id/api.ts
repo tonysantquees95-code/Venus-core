@@ -134,6 +134,8 @@ export function criarApi(base: string = URL_API, f: typeof fetch = (...a) => fet
     itensDaVitrine: (t: string) => chamar<{ url: string; produtos: ItemVitrine[] }>("GET", "/loja/vitrine/itens", undefined, t),
     salvarItens: (t: string, produtos: Partial<ItemVitrine>[]) => chamar<{ ok: boolean; itens: number; url: string }>("PUT", "/loja/vitrine/itens", { produtos }, t),
     fotoDaVitrine: (t: string, sku: string, dados: string) => chamar<{ ok: boolean; url: string }>("PUT", "/loja/vitrine/foto", { sku, dados }, t),
+    /** Rotas da loja aberta (canais, auditoria, links curtos e posts): vão com o x-loja, como no celular. */
+    daLoja: <T>(t: string, metodo: "GET" | "POST" | "PUT" | "DELETE", caminho: string, corpo?: unknown) => chamar<T>(metodo, caminho, corpo, t),
     lerSync: (t: string, desde: number) => chamar<{ agora: number; docs: DocSync[] }>("GET", `/id/sync?desde=${desde}`, undefined, t),
     gravarSync: (t: string, chave: string, valor: unknown, versao: number) =>
       chamar<{ versao: number; atualizado: number }>("PUT", `/id/sync/${chave}`, { valor, versao }, t)

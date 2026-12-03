@@ -8,7 +8,9 @@ import { PainelAoVivo } from "./PainelAoVivo";
 import { PaginaDoServidor } from "./PaginaDoServidor";
 import { RecibosEEtiquetas } from "./RecibosEEtiquetas";
 import { MinhasLojas, SeletorDeLoja } from "./MinhasLojas";
-import { DadosDaLoja, Historico, IdeiasDePost, IdeiasDeVideo, InstagramDaLoja, PrimeirosPassos, RegrasDeVenda, RespostasDoInstagram, StoriesDoDia } from "./secoes";
+import { AuditoriaDoCatalogo, CanaisDeVenda, LinksCurtos } from "./LojaOnline";
+import { InstagramDaLoja, PostsNoInstagram } from "./InstagramWeb";
+import { DadosDaLoja, Historico, IdeiasDePost, IdeiasDeVideo, PrimeirosPassos, RegrasDeVenda, RespostasDoInstagram, StoriesDoDia } from "./secoes";
 
 const SECOES: ItemLateral[] = [
   { id: "lojas", rotulo: "Minhas lojas", icone: <IconeNomeado nome="loja" className="size-5" />, grupo: "Minha loja" },
@@ -19,8 +21,13 @@ const SECOES: ItemLateral[] = [
   { id: "recibos", rotulo: "Recibos e etiquetas", icone: <IconeNomeado nome="recibo" className="size-5" />, grupo: "Minha loja" },
   { id: "regras", rotulo: "Regras de venda", icone: <IconeNomeado nome="regras" className="size-5" />, grupo: "Minha loja" },
   { id: "passos", rotulo: "Primeiros passos", icone: <IconeNomeado nome="passos" className="size-5" />, grupo: "Minha loja" },
-  { id: "painel", rotulo: "Painel ao vivo", icone: <IconeNomeado nome="painel" className="size-5" />, grupo: "Financeiro" },
+  { id: "canais", rotulo: "Canais de venda", icone: <IconeNomeado nome="canais" className="size-5" />, grupo: "Loja online" },
+  { id: "painel", rotulo: "Painel ao vivo", icone: <IconeNomeado nome="painel" className="size-5" />, grupo: "Loja online" },
+  { id: "auditoria", rotulo: "Auditoria do catálogo", icone: <IconeNomeado nome="auditoria" className="size-5" />, grupo: "Loja online" },
+  { id: "vitrine", rotulo: "Vitrine e catálogo", icone: <IconeNomeado nome="vitrine" className="size-5" />, grupo: "Loja online" },
+  { id: "links", rotulo: "Links curtos", icone: <IconeNomeado nome="conta" className="size-5" />, grupo: "Loja online" },
   { id: "historico", rotulo: "Histórico de conversas", icone: <IconeNomeado nome="conversas" className="size-5" />, grupo: "Conversas" },
+  { id: "posts", rotulo: "Posts no Instagram", icone: <IconeNomeado nome="programar" className="size-5" />, grupo: "Instagram" },
   { id: "ideias", rotulo: "Ideias de post", icone: <IconeNomeado nome="ideia" className="size-5" />, grupo: "Instagram" },
   { id: "videos", rotulo: "Ideias de vídeo (Reels)", icone: <IconeNomeado nome="video" className="size-5" />, grupo: "Instagram" },
   { id: "stories", rotulo: "Stories do dia", icone: <IconeNomeado nome="story" className="size-5" />, grupo: "Instagram" },
@@ -28,8 +35,7 @@ const SECOES: ItemLateral[] = [
   { id: "conta", rotulo: "Instagram da loja", icone: <IconeNomeado nome="conta" className="size-5" />, grupo: "Instagram" },
   { id: "qr", rotulo: "QR Code", icone: <IconeNomeado nome="qr" className="size-5" />, grupo: "Divulgação" },
   { id: "cartao", rotulo: "Cartão de visitas", icone: <IconeNomeado nome="cartao" className="size-5" />, grupo: "Divulgação" },
-  { id: "panfleto", rotulo: "Panfleto", icone: <IconeNomeado nome="panfleto" className="size-5" />, grupo: "Divulgação" },
-  { id: "vitrine", rotulo: "Vitrine e catálogo", icone: <IconeNomeado nome="vitrine" className="size-5" />, grupo: "Divulgação" }
+  { id: "panfleto", rotulo: "Panfleto", icone: <IconeNomeado nome="panfleto" className="size-5" />, grupo: "Divulgação" }
 ];
 
 /** "Minha empresa": as mesmas opções do celular que fazem sentido no computador, numa barra lateral própria. */
@@ -57,6 +63,10 @@ export function TelaEmpresa({ alvo }: { alvo?: string }) {
         {secao === "panfleto" && <Panfleto />}
         {secao === "vitrine" && <VitrineECatalogo />}
         {secao === "painel" && <PainelAoVivo />}
+        {secao === "canais" && <CanaisDeVenda />}
+        {secao === "auditoria" && <AuditoriaDoCatalogo />}
+        {secao === "links" && <LinksCurtos />}
+        {secao === "posts" && <PostsNoInstagram />}
         {secao === "agenda" && <PaginaDoServidor titulo="Agenda de serviços" descricao="Para salão, barbearia e quem atende com hora marcada: o cliente escolhe o serviço e o horário, e a equipe vê a agenda por um link." caminho="/agenda/painel" />}
         {secao === "meusite" && <PaginaDoServidor titulo="Criar meu site" descricao="Escolha um dos 5 modelos, deixe com a sua cara e publique. Já tem site ou loja? Continue com o seu, ligado à Valenial AI." caminho="/criar/" />}
       </div>
