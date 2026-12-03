@@ -2,7 +2,7 @@ import { useState } from "react";
 import { botaoPrimario, botaoSuave, campo, Cartao } from "../ajustes/Controles";
 import { BotaoDeApagar, SemConta, Situacao, useDaLoja, useLeitura } from "./daLoja";
 import { Titulo } from "./Divulgacao";
-import { dataDoCampo, erroDaConexao, imagemServe, nomeDoStatus, quando, type Post } from "./lojaOnline";
+import { dataDoCampo, erroDaConexao, imagemServe, nomeDoStatus, quando, type Post } from "./regrasDaLoja";
 
 type Destinos = { destinos: { tipo: string; conectado: boolean }[] };
 const conectadoAoInstagram = (d: Destinos | null) => !!d?.destinos.find((x) => x.tipo === "instagram")?.conectado;

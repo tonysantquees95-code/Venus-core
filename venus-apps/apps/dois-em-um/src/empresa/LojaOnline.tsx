@@ -2,7 +2,7 @@ import { useState } from "react";
 import { botaoPrimario, botaoSuave, campo, Cartao } from "../ajustes/Controles";
 import { BotaoDeApagar, SemConta, Situacao, useDaLoja, useLeitura } from "./daLoja";
 import { Qr, Titulo } from "./Divulgacao";
-import { linhasDaAuditoria, MAXIMO_DE_CANAIS, nomeDoMovimento, quando, type Auditoria, type Canal, type LinkCurto, type Movimento } from "./lojaOnline";
+import { linhasDaAuditoria, MAXIMO_DE_CANAIS, nomeDoMovimento, quando, type Auditoria, type Canal, type LinkCurto, type Movimento } from "./regrasDaLoja";
 import { useVitrine } from "./vitrineWeb";
 
 const abrirFora = (url: string) => window.open(url, "_blank", "noopener");

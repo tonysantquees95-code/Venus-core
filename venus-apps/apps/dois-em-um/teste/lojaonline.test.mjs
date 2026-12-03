@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { dataDoCampo, erroDaConexao, imagemServe, linhasDaAuditoria, nomeDoMovimento, nomeDoStatus, quando } from "../src/empresa/lojaOnline.ts";
+import { dataDoCampo, erroDaConexao, imagemServe, linhasDaAuditoria, nomeDoMovimento, nomeDoStatus, quando } from "../src/empresa/regrasDaLoja.ts";
 
 test("data do post: só vale no futuro", () => {
   const agora = new Date("2026-12-03T10:00").getTime();
