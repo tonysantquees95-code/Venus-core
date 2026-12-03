@@ -113,7 +113,7 @@ export function criarApi(base: string = URL_API, f: typeof fetch = (...a) => fet
     recuperarPedir: (email: string, canal: "email" | "sms") => chamar<{ ok: boolean; mensagem: string }>("POST", "/id/recuperar/pedir", { email, canal }),
     recuperarConfirmar: (email: string, codigo: string, novaSenha: string) => chamar<{ ok: boolean }>("POST", "/id/recuperar/confirmar", { email, codigo, novaSenha }),
     salvarTelefone: (t: string, telefone: string) => chamar<{ ok: boolean }>("PUT", "/id/telefone", { telefone }, t),
-    ping: (t: string) => chamar<{ ok: boolean; perfil: number; selo?: string; licenca: { acesso: boolean; renovar: boolean } }>("POST", "/id/ping", {}, t),
+    ping: (t: string) => chamar<{ ok: boolean; perfil: number; admin?: boolean; selo?: string; licenca: { acesso: boolean; renovar: boolean } }>("POST", "/id/ping", {}, t),
     conta: (t: string) => chamar<{ usuario: Perfil; licenca: Licenca; sessao: string; dispositivo: string }>("GET", "/id/conta", undefined, t),
     salvarPerfil: (t: string, p: { nome?: string; foto?: string }) => chamar<{ usuario: Perfil }>("PUT", "/id/perfil", p, t),
     tokenDeApp: (t: string, app: string) => chamar<{ app: string; token: string }>("POST", "/id/app-token", { app }, t),

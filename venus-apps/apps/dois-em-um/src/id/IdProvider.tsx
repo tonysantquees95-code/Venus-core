@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { guardarAdmin } from "./admin";
 import { criarApi, ErroId, type Aparelho, type DadosDeRecuperacao, type ApiId, type Licenca, type Perfil, type Sessao } from "./api";
 import { detectarPlataforma, NOMES_DE_PLATAFORMA } from "../ajustes/logica";
 import { noDesktop, ponteDesktop } from "../desktop/ponte";
@@ -94,6 +95,7 @@ export function IdProvider({ children, api: apiFora }: { children: ReactNode; ap
     try {
       if (s) localStorage.setItem(CHAVE_SESSAO, JSON.stringify(s));
       else localStorage.removeItem(CHAVE_SESSAO);
+      if (!s || s.usuario.id !== ref.current?.usuario.id) guardarAdmin(false); // outra conta: o próximo batimento confirma
     } catch {
       /* sem armazenamento: vale só nesta sessão */
     }
@@ -158,6 +160,7 @@ export function IdProvider({ children, api: apiFora }: { children: ReactNode; ap
       try {
         const p = await api.ping(atual.token);
         aceitarSelo(p.selo);
+        guardarAdmin(p.admin);
         setConflito(null);
         if (p.perfil !== versaoDoPerfil.current) void recarregarConta();
       } catch (e) {
@@ -253,12 +256,15 @@ export function useId(): Ctx {
  * SÓ para a demonstração do site (build com VITE_DEMO=1, que o build normal nunca usa): uma conta de mentira, sem servidor,
  * para a Valenial AI de verdade abrir dentro do celular da página inicial. O app publicado continua exigindo o selo de licença assinado.
  */
+/** Na demonstração não há servidor: toda chamada de conta responde "indisponível" em vez de quebrar a tela. */
+const apiDaDemo = new Proxy({}, { get: () => () => Promise.reject(new Error("Indisponível na demonstração.")) }) as ApiId;
+
 export function IdDemoProvider({ children }: { children: ReactNode }) {
   const valor = useMemo<Ctx>(() => {
     const usuario = { id: "demo", email: "demo@exemplo.com", nome: "Visitante" };
     const nada = async () => undefined;
     return {
-      api: {} as ApiId, sessao: { token: "demo", sessao: "demo", usuario }, conflito: null, aviso: "",
+      api: apiDaDemo, sessao: { token: "demo", sessao: "demo", usuario }, conflito: null, aviso: "",
       entrar: nada, cadastrar: nada, validarAgora: nada, sair: nada, recarregarConta: nada, salvarPerfil: nada, resolverConflito: nada, limparAviso: () => undefined,
       estado: { tipo: "livre", teste: false, fim: Date.now() + 365 * 86_400_000, diasRestantes: 365 },
       conta: { usuario: { ...usuario, foto: "", atualizado: 1 }, licenca: { acesso: true, plano: "completo", pacote: "completo" } }
