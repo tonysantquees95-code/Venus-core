@@ -166,6 +166,7 @@ const CAMINHOS: Record<string, string> = {
   qr: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z",
   cartao: "M3 6h18v12H3zM6.5 10h5M6.5 13.5h3M15 10h2.5v3.5H15z",
   panfleto: "M6 3h12v18H6zM9 7h6M9 11h6M9 15h3",
+  caixa: "M5 11h14l1 9H4l1-9zM7 11V8h6v3M9 8V4h8v4h-4M8 15h.01M12 15h.01M16 15h.01",
   recibo: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3",
   painel: "M4 20v-8M10 20V4M16 20v-5M22 20H2",
   canais: "M12 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM19 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 8v4M5 16v-4h14v4",

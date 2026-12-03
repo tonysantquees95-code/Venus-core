@@ -80,7 +80,8 @@ export const NOVIDADES: Novidade[] = [
   { id: 58, data: "2026-11-29", tipo: "melhoria", titulo: "Visual novo", texto: "O logo da Valenial AI fica no canto de cima, com o botão do menu logo abaixo, e o menu ganhou o visual novo. A conversa continua abrindo primeiro, com o orbe em movimento." },
   { id: 59, data: "2026-12-02", tipo: "novo", titulo: "A Vênus agora é Valenial AI", texto: "Mesma conta, plano e dados, com nome novo. Para chamar, diga \"Ei Valen\". Se o acesso estiver bloqueado, a tela explica o motivo e leva à página de assinar." },
   { id: 60, data: "2026-12-02", tipo: "melhoria", titulo: "Menu e Ajustes como no celular", texto: "O menu ganhou Criar meu site, busca no histórico e a sua conta no rodapé. Os Ajustes agora têm as mesmas seções do app Android, com abas e busca." },
-  { id: 61, data: "2026-12-03", tipo: "novo", titulo: "Loja online e Instagram na web", texto: "Em Minha loja agora há Canais de venda, Auditoria do catálogo e Links curtos. Em Instagram você liga a conta e publica ou programa posts do feed." }
+  { id: 61, data: "2026-12-03", tipo: "novo", titulo: "Loja online e Instagram na web", texto: "Em Minha loja agora há Canais de venda, Auditoria do catálogo e Links curtos. Em Instagram você liga a conta e publica ou programa posts do feed." },
+  { id: 62, data: "2026-12-03", tipo: "novo", titulo: "Caixa na web e no computador", texto: "Venda no balcão pelo menu: escolha os produtos, receba em Pix, dinheiro ou cartão na maquininha e mande o recibo. O estoque baixa e a venda vai para o Vyntenial." }
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

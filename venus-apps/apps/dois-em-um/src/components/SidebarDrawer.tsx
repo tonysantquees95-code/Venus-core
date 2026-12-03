@@ -90,13 +90,15 @@ export function SidebarDrawer({ aberto, aoFechar, aoNavegar, aoIr, roboLigado }:
             { id: "chat", rotulo: "Conversa", icone: <IconeChat width={19} height={19} /> },
             { id: "robo", rotulo: "Valen Robô", icone: <IconeRobo className="size-5" /> },
             { id: "empresa", rotulo: "Minha loja", icone: <IconeEmpresa className="size-5" /> },
+            { id: "caixa", rotulo: "Caixa", icone: <IconeNomeado nome="caixa" className="size-5" /> },
             { id: "meusite", rotulo: "Criar meu site", icone: <IconeNomeado nome="site" className="size-5" /> },
             { id: "tema", rotulo: "Aparência", icone: <IconeTema className="size-5" /> },
             { id: "ajustes", rotulo: "Ajustes", icone: <IconeAjustes className="size-5" /> }
           ]}
-          grupos={[["Assistente", ["chat", "robo"]], ["Negócio", ["empresa", "meusite"]], ["Sistema", ["tema", "ajustes"]]]}
+          grupos={[["Assistente", ["chat", "robo"]], ["Negócio", ["empresa", "caixa", "meusite"]], ["Sistema", ["tema", "ajustes"]]]}
           atalhos={[
             { rotulo: "Nova conversa", icone: <IconeMais width={22} height={22} />, fazer: iniciar },
+            { rotulo: "Caixa", icone: <IconeNomeado nome="caixa" className="size-5" />, fazer: () => aoIr("caixa") },
             { rotulo: "Robô", icone: <IconeRobo className="size-5" />, fazer: () => aoIr("robo") },
             { rotulo: "Buscar no histórico", icone: <IconeNomeado nome="conversas" className="size-5" />, fazer: () => irPara("empresa", "historico") }
           ]}
