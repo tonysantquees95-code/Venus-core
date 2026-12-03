@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
 import { useConversas } from "../sessao/ConversasProvider";
 import { agrupar } from "../sessao/logica";
-import { IconeAjustes, IconeChat, IconeEmpresa, IconeLixeira, IconeMais, IconeRobo, IconeTema } from "./Icones";
+import { IconeAjustes, IconeChat, IconeEmpresa, IconeLixeira, IconeMais, IconeNomeado, IconeRobo, IconeTema } from "./Icones";
+import { useId } from "../id/IdProvider";
+import { Foto } from "../id/Avatar";
+import { textoDaAssinatura } from "../id/perfil";
 import { HolographicOrb } from "../theming";
 import { BarraSuite } from "./BarraSuite";
 import type { Tela } from "../tipos";
@@ -18,6 +21,8 @@ interface Props {
 
 /** Menu lateral em gaveta: botão "Nova conversa" em destaque + histórico salvo. */
 export function SidebarDrawer({ aberto, aoFechar, aoNavegar, aoIr, roboLigado }: Props) {
+  const { sessao, conta } = useId();
+  const irPara = (tela: "empresa" | "ajustes", alvo: string) => { window.dispatchEvent(new CustomEvent("venus:abrir", { detail: { tela, alvo } })); aoFechar(); };
   const { ativa, historico, novaConversa, abrir, excluir, apagarHistorico } = useConversas();
   const [confirmar, setConfirmar] = useState<string | null>(null); // id, ou "tudo"
   const gaveta = useRef<HTMLElement>(null);
@@ -80,21 +85,31 @@ export function SidebarDrawer({ aberto, aoFechar, aoNavegar, aoIr, roboLigado }:
         {/* menu padrão da suíte (modelo: Painel Dev); o histórico de conversas fica dentro dele */}
         <BarraSuite
           nome="Valenial AI" sub="Vetorial Tech" logo={aberto ? <HolographicOrb tamanho={44} /> : null}
-          aba="chat" ir={(id) => (id === "chat" ? aoNavegar() : aoIr(id as Tela))} aoFechar={aoFechar} className="barra-gaveta"
+          aba="chat" ir={(id) => (id === "chat" ? aoNavegar() : id === "meusite" ? irPara("empresa", "meusite") : aoIr(id as Tela))} aoFechar={aoFechar} className="barra-gaveta"
           itens={[
             { id: "chat", rotulo: "Conversa", icone: <IconeChat width={19} height={19} /> },
             { id: "robo", rotulo: "Valen Robô", icone: <IconeRobo className="size-5" /> },
             { id: "empresa", rotulo: "Minha loja", icone: <IconeEmpresa className="size-5" /> },
+            { id: "meusite", rotulo: "Criar meu site", icone: <IconeNomeado nome="site" className="size-5" /> },
             { id: "tema", rotulo: "Aparência", icone: <IconeTema className="size-5" /> },
             { id: "ajustes", rotulo: "Ajustes", icone: <IconeAjustes className="size-5" /> }
           ]}
-          grupos={[["Assistente", ["chat", "robo"]], ["Negócio", ["empresa"]], ["Sistema", ["tema", "ajustes"]]]}
+          grupos={[["Assistente", ["chat", "robo"]], ["Negócio", ["empresa", "meusite"]], ["Sistema", ["tema", "ajustes"]]]}
           atalhos={[
             { rotulo: "Nova conversa", icone: <IconeMais width={22} height={22} />, fazer: iniciar },
             { rotulo: "Robô", icone: <IconeRobo className="size-5" />, fazer: () => aoIr("robo") },
-            { rotulo: "Minha loja", icone: <IconeEmpresa className="size-5" />, fazer: () => aoIr("empresa") }
+            { rotulo: "Buscar no histórico", icone: <IconeNomeado nome="conversas" className="size-5" />, fazer: () => irPara("empresa", "historico") }
           ]}
           rodape={<>
+            {sessao && (
+              <button type="button" onClick={() => irPara("ajustes", "conta")} className="mb-2 flex w-full items-center gap-3 text-left">
+                <Foto nome={conta?.usuario.nome ?? sessao.usuario.nome} email={sessao.usuario.email} foto={conta?.usuario.foto} tamanho={40} />
+                <span className="min-w-0">
+                  <span className="block truncate text-sm text-texto">{conta?.usuario.nome || sessao.usuario.nome || sessao.usuario.email}</span>
+                  <span className="block truncate">{textoDaAssinatura(conta?.licenca)}</span>
+                </span>
+              </button>
+            )}
             <div className="truncate">{roboLigado ? "Robô ligado: respondendo clientes" : "Robô desligado"}</div>
             {historico.length > 0 && (
               <div className="mt-1">

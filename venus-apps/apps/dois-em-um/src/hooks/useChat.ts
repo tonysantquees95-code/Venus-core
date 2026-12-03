@@ -1,3 +1,4 @@
+import { ehAdmin } from "../id/admin";
 import { useCallback } from "react";
 import { perguntarIAcomDetalhe } from "../ia/cliente";
 import { responderAoVivo } from "../ia/aoVivo";
@@ -61,8 +62,8 @@ export function useChat() {
           forms.abrir(intencao, (t) => { anexar(id, resposta(t)); if (deveFalar(porVoz, prefs.falarRespostas)) falar(t); });
           return;
         }
-        // no Windows, "abrir calculadora", "aumentar volume", "bloquear a tela"… a Valenial AI faz no próprio computador
-        const pc = await ponteDesktop()?.comando(limpo).catch(() => undefined);
+        // no Windows, "abrir calculadora", "aumentar volume", "bloquear a tela"… só no login do administrador
+        const pc = ehAdmin() ? await ponteDesktop()?.comando(limpo).catch(() => undefined) : undefined;
         if (pc?.tratado) {
           const t = pc.texto ?? "Feito.";
           anexar(id, resposta(t));

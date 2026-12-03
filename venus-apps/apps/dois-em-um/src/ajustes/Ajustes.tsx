@@ -2,19 +2,17 @@ import { useEffect, useMemo, useState } from "react";
 import { saudeDoServidor } from "@venus/nucleo";
 import { noDesktop, ponteDesktop } from "../desktop/ponte";
 import { useId } from "../id/IdProvider";
-import { AvatarDeConta } from "../id/Avatar";
 import { HolographicOrb, useTema } from "../theming";
 import { Cartao, Chave, botaoSuave } from "./Controles";
 import { Novidades, Termos, Tour } from "../apresentacao/Apresentacao";
 import { NOVIDADES, novasDesde } from "../apresentacao/dados";
 import { ContaLogada, Entrar, MeusDispositivos } from "./Conta";
-import { buscar, CATALOGO, CATEGORIAS, MODOS, type Categoria } from "./logica";
+import { buscar, CATALOGO, CATEGORIAS, type Categoria } from "./logica";
 import { usePreferencias } from "./Preferencias";
 import { CartaoVoz } from "./CartaoVoz";
 import { FeedbackDoApp } from "./FeedbackDoApp";
 import { AprenderDoApp } from "./AprenderDoApp";
-import { PaginaComLateral } from "../components/PaginaComLateral";
-import { IconeNomeado } from "../components/Icones";
+import { useConversas } from "../sessao/ConversasProvider";
 
 function Servidor() {
   const [estado, setEstado] = useState<{ online: boolean; ms: number | null }>({ online: false, ms: null });
@@ -80,14 +78,15 @@ function Atualizacoes() {
   );
 }
 
-/** Ajustes: categorias, cartões de vidro, alternâncias grandes e busca rápida. */
+/** Ajustes no formato do celular (TelaDeAjustes.kt): orbe no topo, busca, uma aba por seção e cartões de vidro. */
 export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?: string }) {
   const [sobre, setSobre] = useState<"" | "tour" | "termos" | "novidades" | "feedback" | "aprender">("");
   const { prefs, definir } = usePreferencias();
   const { sessao } = useId();
   const { tema } = useTema();
+  const { novaConversa } = useConversas();
   const [termo, setTermo] = useState("");
-  const [categoria, setCategoria] = useState<Categoria>(() => CATALOGO.find((i) => i.id === alvo)?.categoria ?? "aparencia");
+  const [categoria, setCategoria] = useState<Categoria>(() => CATALOGO.find((i) => i.id === alvo)?.categoria ?? "conta");
   const achados = useMemo(() => new Set(buscar(termo).map((i) => i.id)), [termo]);
   const buscando = termo.trim() !== "";
   const mostra = (id: string, cat: Categoria) => achados.has(id) && (buscando || categoria === cat);
@@ -105,39 +104,84 @@ export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?:
     if (primeiro) document.getElementById(`aj-${primeiro.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [termo]);
 
-  const Titulo = ({ cat }: { cat: Categoria }) => {
-    const c = CATEGORIAS.find((x) => x.id === cat)!;
-    return algumNaCategoria(cat) && buscando
-      ? <h2 className="mt-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-suave"><IconeNomeado nome={c.icone} className="size-4" />{c.nome}</h2> : null;
-  };
+  const Titulo = ({ cat }: { cat: Categoria }) =>
+    algumNaCategoria(cat) && buscando ? <h2 className="mt-2 text-xs font-semibold uppercase tracking-widest text-suave">{CATEGORIAS.find((c) => c.id === cat)!.nome}</h2> : null;
   const nenhum = achados.size === 0;
 
   return (
-    <PaginaComLateral
-      titulo="Ajustes"
-      itens={CATEGORIAS.map((c) => ({ id: c.id, rotulo: c.nome, icone: <IconeNomeado nome={c.icone} className="size-5" /> }))}
-      abrirDireto={!!alvo}
-      atual={buscando ? "" : categoria}
-      aoEscolher={(id) => { setCategoria(id as Categoria); setTermo(""); }}
-      topo={
+    <section aria-label="Ajustes" className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[linear-gradient(180deg,#0A0F24,#04050C_55%,#000)]">
+      <div className="mx-auto w-full max-w-3xl px-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-4 md:px-8">
+        <header className="flex flex-col items-center gap-1">
+          <HolographicOrb tamanho={72} />
+          <h1 className="text-sm font-semibold uppercase tracking-[0.3em]">Ajustes</h1>
+        </header>
         <input
           type="search"
           value={termo}
           onChange={(e) => setTermo(e.target.value)}
-          placeholder="Buscar ajustes…"
+          placeholder="Buscar nos ajustes…"
           aria-label="Buscar nos ajustes"
-          className="w-full rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-sm outline-none placeholder:text-suave focus:border-venus"
+          className="mt-3 w-full rounded-full border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm outline-none placeholder:text-suave focus:border-venus"
         />
-      }
-      rodape={<AvatarDeConta />}
-    >
-    <div className="min-h-full bg-[radial-gradient(900px_500px_at_15%_-10%,rgb(var(--venus-rgb)/.14),transparent),radial-gradient(700px_500px_at_100%_110%,rgb(var(--robo-rgb)/.12),transparent)]">
-      <div className="mx-auto w-full max-w-4xl px-4 pb-10 pt-6 md:px-8">
-        <h2 className="mb-4 text-2xl font-semibold">{buscando ? `Resultados para “${termo}”` : CATEGORIAS.find((c) => c.id === categoria)?.nome}</h2>
+        <div role="tablist" aria-label="Seções dos ajustes" className="my-3 flex flex-wrap justify-center gap-2">
+          {CATEGORIAS.map((c) => {
+            const ativa = !buscando && categoria === c.id;
+            return (
+              <button key={c.id} type="button" role="tab" aria-selected={ativa} onClick={() => { setCategoria(c.id); setTermo(""); }}
+                className={`min-h-10 rounded-full border px-4 text-sm transition-colors ${ativa ? "border-venus bg-venus/20 font-semibold text-venus ring-1 ring-venus" : "border-white/15 bg-white/[0.06] text-suave hover:text-texto"}`}>
+                {c.nome}
+              </button>
+            );
+          })}
+        </div>
 
         {nenhum && <p className="mt-10 text-center text-suave">Nada encontrado para “{termo}”. Tente outra palavra.</p>}
 
         <div className="space-y-3">
+          <Titulo cat="conta" />
+          {mostra("conta", "conta") && <Cartao id="conta" titulo="Vetorial ID" descricao="Um login só para Valenial AI, Vindexial e Vortexial em todos os aparelhos.">{sessao ? <ContaLogada /> : <Entrar />}</Cartao>}
+          {mostra("licenca", "conta") && <Cartao id="licenca" titulo="Planos e pagamento" descricao="A partir de R$ 49,90 por mês, com 7 dias de teste grátis. Escolha o plano e pague no cartão (todo mês) ou no Pix/débito (30 dias) na seção Conta acima." />}
+
+          {mostra("dispositivos", "conta") && <Cartao id="dispositivos" titulo="Meus dispositivos" descricao="Onde a sua conta está conectada agora."><MeusDispositivos /></Cartao>}
+          {mostra("sobre", "conta") && (
+            <Cartao id="sobre" titulo="Sobre a Valenial AI" descricao="Rever a apresentação, ler os termos, ver o que mudou e contar o que achou. A Valenial AI está em fase de testes (beta): o seu feedback nos ajuda a melhorar.">
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className={botaoSuave} onClick={() => setSobre("aprender")}>Aprender a usar a Valenial AI</button>
+              <button type="button" className={botaoSuave} onClick={() => setSobre("tour")}>Rever a apresentação</button>
+              <button type="button" className={botaoSuave} onClick={() => setSobre("termos")}>Termos de uso</button>
+              <button type="button" className={botaoSuave} onClick={() => setSobre("novidades")}>O que há de novo</button>
+              <button type="button" className={botaoSuave} onClick={() => setSobre("feedback")}>Enviar feedback</button>
+              <button type="button" className={botaoSuave} onClick={() => setSobre("feedback")}>Reportar um erro</button>
+            </div>
+          </Cartao>
+          )}
+
+          <Titulo cat="voz" />
+          {mostra("voz", "voz") && <Cartao id="voz" titulo="Voz da Valenial AI" descricao="Escolha a voz, a velocidade e o tom, como no celular."><CartaoVoz /></Cartao>}
+          {mostra("falarRespostas", "voz") && <Chave id="falarRespostas" titulo="Responder em voz alta" descricao="Lê em voz alta o que a Valenial AI responde." ligado={prefs.falarRespostas} aoMudar={(v) => definir("falarRespostas", v)} />}
+
+          <Titulo cat="loja" />
+          {mostra("cadastroLoja", "loja") && (
+            <Cartao id="cadastroLoja" titulo="Cadastro guiado da loja" descricao="Não tem loja ainda, ou quer refazer? Escolha o nicho, o nome, o logo e as cores. Dá para pular o que quiser.">
+              <button type="button" className={botaoSuave} onClick={() => window.dispatchEvent(new Event("venus:criar-loja"))}>Abrir o passo a passo</button>
+            </Cartao>
+          )}
+          {mostra("canais", "loja") && <Cartao id="canais" titulo="Canais de venda" descricao="Nuvemshop, Mercado Livre e o seu site (até 3) são conectados na Central da loja do app Android, e o estoque sincroniza sozinho." />}
+
+          {mostra("pagamentos", "loja") && (
+            <Cartao id="pagamentos" titulo="Pagamentos e chaves do lojista" descricao="O que é seu e o que a Vetorial Tech já entrega.">
+              <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-300">
+                <li><b>Seu:</b> a chave de pagamento (Mercado Pago ou InfinitePay). Sem ela, link de cobrança, Pix e conferência automática de pagamento não funcionam. Cada lojista usa a sua, e o dinheiro cai direto na sua conta.</li>
+                <li><b>Seu:</b> os dados da empresa, o nicho, as formas de pagamento aceitas e as lojas conectadas (Nuvemshop, Mercado Livre, site). Cada conta tem os seus, separados dos de outros lojistas.</li>
+                <li><b>Sem site?</b> Cadastre a loja direto na Valenial AI: ela cria o catálogo e os links de cobrança para você.</li>
+                <li><b>Da Vetorial Tech:</b> a inteligência artificial, a sincronização e o login unificado. Não precisa de chave de IA.</li>
+                <li>Entre com qualquer e-mail, pessoal ou da empresa: ele vira o seu login Vetorial ID em todos os apps.</li>
+              </ul>
+            </Cartao>
+          )}
+          {mostra("alertasDaLoja", "loja") && <Chave id="alertasDaLoja" titulo="Alertas da loja" descricao="Pedido novo, estoque baixo e pagamentos." ligado={prefs.alertasDaLoja} aoMudar={(v) => definir("alertasDaLoja", v)} />}
+          {mostra("painelDoDia", "loja") && <Chave id="painelDoDia" titulo="Painel do dia" descricao="Uma vez por dia, ao abrir a Valenial AI, aparece um resumo curto no chat: a loja e uma dica." ligado={prefs.painelDoDia} aoMudar={(v) => definir("painelDoDia", v)} />}
+
           <Titulo cat="aparencia" />
           {mostra("tema", "aparencia") && (
             <Cartao id="tema" titulo="Tema, cores e orbe" descricao="Mude cores, modelo do orbe e ícones. Vale para todos os seus aparelhos.">
@@ -151,71 +195,27 @@ export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?:
             </Cartao>
           )}
 
-          <Titulo cat="comportamento" />
-          {mostra("modo", "comportamento") && (
-            <Cartao id="modo" titulo="Como usar a Valenial AI" descricao="Escolha o jeito que combina com você. Dá para trocar quando quiser.">
-              <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Modo de uso">
-                {MODOS.map((m) => (
-                  <button key={m.id} role="radio" aria-checked={prefs.modo === m.id} onClick={() => definir("modo", m.id)}
-                    className={`rounded-2xl border p-3 text-left transition ${prefs.modo === m.id ? "border-venus bg-venus/15" : "border-white/10 bg-black/20 hover:border-white/30"}`}>
-                    <span className="block font-semibold">{m.nome}</span>
-                    <span className="mt-1 block text-xs text-suave">{m.descricao}</span>
-                  </button>
-                ))}
+          <Titulo cat="memoria" />
+          {mostra("conversas", "memoria") && (
+            <Cartao id="conversas" titulo="Conversas" descricao="As conversas ficam salvas no menu. Comece uma nova ou procure no histórico.">
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className={botaoSuave} onClick={novaConversa}>Nova conversa</button>
+                <button type="button" className={botaoSuave} onClick={() => window.dispatchEvent(new CustomEvent("venus:abrir", { detail: { tela: "empresa", alvo: "historico" } }))}>Buscar no histórico</button>
               </div>
-              {prefs.modo === "bolha" && <p className="mt-3 text-xs text-suave">A bolha flutuante usa a permissão “Exibir sobre outros apps” do Android (e a janela sempre visível no Windows).</p>}
             </Cartao>
           )}
-          {mostra("escutaContinua", "comportamento") && <Chave id="escutaContinua" titulo="Escuta contínua" descricao="A Valenial AI fica ouvindo o seu chamado. No Android aparece o ícone verde do microfone na barra de status; gasta um pouco mais de bateria. Vale só neste aparelho." ligado={prefs.escutaContinua} aoMudar={(v) => definir("escutaContinua", v)} />}
-          {mostra("acionarPeloNome", "comportamento") && <Chave id="acionarPeloNome" titulo="Acionar só dizendo o nome" descricao="Dizer “Valenial AI” já abre o orbe ouvindo." ligado={prefs.acionarPeloNome} aoMudar={(v) => definir("acionarPeloNome", v)} />}
-          {mostra("falarRespostas", "comportamento") && <Chave id="falarRespostas" titulo="Falar as respostas" descricao="Lê em voz alta o que a Valenial AI responde." ligado={prefs.falarRespostas} aoMudar={(v) => definir("falarRespostas", v)} />}
-          {mostra("voz", "comportamento") && <Cartao id="voz" titulo="Voz da Valenial AI" descricao="Escolha a voz, a velocidade e o tom, como no celular."><CartaoVoz /></Cartao>}
-          {mostra("notificacoes", "comportamento") && <Chave id="notificacoes" titulo="Notificações" descricao="Avisos do sistema para pedidos, estoque e lembretes." ligado={prefs.notificacoes} aoMudar={(v) => {
+
+          <Titulo cat="sistema" />
+          {mostra("notificacoes", "sistema") && <Chave id="notificacoes" titulo="Notificações" descricao="Avisos do sistema para pedidos, estoque e lembretes." ligado={prefs.notificacoes} aoMudar={(v) => {
             definir("notificacoes", v);
             if (v && !noDesktop() && typeof Notification !== "undefined" && Notification.permission === "default") void Notification.requestPermission();
           }} />}
-          {mostra("alertasDaLoja", "comportamento") && <Chave id="alertasDaLoja" titulo="Alertas da loja" descricao="Pedido novo, estoque baixo e pagamentos." ligado={prefs.alertasDaLoja} aoMudar={(v) => definir("alertasDaLoja", v)} />}
-          {mostra("painelDoDia", "comportamento") && <Chave id="painelDoDia" titulo="Painel do dia" descricao="Uma vez por dia, ao abrir a Valenial AI, aparece um resumo curto no chat: a loja e uma dica." ligado={prefs.painelDoDia} aoMudar={(v) => definir("painelDoDia", v)} />}
-          {mostra("iniciarComOSistema", "comportamento") && noDesktop() && <Chave id="iniciarComOSistema" titulo="Iniciar com o sistema" descricao="Abre junto com o computador, escondida na bandeja. Vale só neste computador." ligado={prefs.iniciarComOSistema} aoMudar={(v) => definir("iniciarComOSistema", v)} />}
+          {mostra("iniciarComOSistema", "sistema") && noDesktop() && <Chave id="iniciarComOSistema" titulo="Iniciar com o sistema" descricao="Abre junto com o computador, escondida na bandeja. Vale só neste computador." ligado={prefs.iniciarComOSistema} aoMudar={(v) => definir("iniciarComOSistema", v)} />}
 
-          {mostra("atualizacoes", "comportamento") && noDesktop() && <Cartao id="atualizacoes" titulo="Atualizações"><Atualizacoes /></Cartao>}
+          {mostra("atualizacoes", "sistema") && noDesktop() && <Cartao id="atualizacoes" titulo="Atualizações"><Atualizacoes /></Cartao>}
 
-          <Titulo cat="conexoes" />
-          {mostra("cadastroLoja", "conexoes") && (
-            <Cartao id="cadastroLoja" titulo="Cadastro guiado da loja" descricao="Não tem loja ainda, ou quer refazer? Escolha o nicho, o nome, o logo e as cores. Dá para pular o que quiser.">
-              <button type="button" className={botaoSuave} onClick={() => window.dispatchEvent(new Event("venus:criar-loja"))}>Abrir o passo a passo</button>
-            </Cartao>
-          )}
-          {mostra("servidor", "conexoes") && <Cartao id="servidor" titulo="Conexão com o servidor"><Servidor /></Cartao>}
-          {mostra("canais", "conexoes") && <Cartao id="canais" titulo="Canais de venda" descricao="Nuvemshop, Mercado Livre e o seu site (até 3) são conectados na Central da loja do app Android, e o estoque sincroniza sozinho." />}
+          {mostra("servidor", "sistema") && <Cartao id="servidor" titulo="Diagnóstico de conexão"><Servidor /></Cartao>}
 
-          <Titulo cat="seguranca" />
-          {mostra("pagamentos", "conexoes") && (
-            <Cartao id="pagamentos" titulo="Pagamentos e chaves do lojista" descricao="O que é seu e o que a Vetorial Tech já entrega.">
-              <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-300">
-                <li><b>Seu:</b> a chave de pagamento (Mercado Pago ou InfinitePay). Sem ela, link de cobrança, Pix e conferência automática de pagamento não funcionam. Cada lojista usa a sua, e o dinheiro cai direto na sua conta.</li>
-                <li><b>Seu:</b> os dados da empresa, o nicho, as formas de pagamento aceitas e as lojas conectadas (Nuvemshop, Mercado Livre, site). Cada conta tem os seus, separados dos de outros lojistas.</li>
-                <li><b>Sem site?</b> Cadastre a loja direto na Valenial AI: ela cria o catálogo e os links de cobrança para você.</li>
-                <li><b>Da Vetorial Tech:</b> a inteligência artificial, a sincronização e o login unificado. Não precisa de chave de IA.</li>
-                <li>Entre com qualquer e-mail, pessoal ou da empresa: ele vira o seu login Vetorial ID em todos os apps.</li>
-              </ul>
-            </Cartao>
-          )}
-          {mostra("conta", "seguranca") && <Cartao id="conta" titulo="Conta Vetorial ID" descricao="Um login só para Valenial AI, Vindexial e Vortexial em todos os aparelhos.">{sessao ? <ContaLogada /> : <Entrar />}</Cartao>}
-          {mostra("licenca", "seguranca") && <Cartao id="licenca" titulo="Planos e pagamento" descricao="A partir de R$ 49,90 por mês, com 7 dias de teste grátis. Escolha o plano e pague no cartão (todo mês) ou no Pix/débito (30 dias) na seção Conta acima." />}
-
-          <Titulo cat="dispositivos" />
-          {mostra("dispositivos", "dispositivos") && <Cartao id="dispositivos" titulo="Meus dispositivos" descricao="Onde a sua conta está conectada agora."><MeusDispositivos /></Cartao>}
-          <Cartao id="sobre" titulo="Sobre a Valenial AI" descricao="Rever a apresentação, ler os termos, ver o que mudou e contar o que achou. A Valenial AI está em fase de testes (beta): o seu feedback nos ajuda a melhorar.">
-            <div className="flex flex-wrap gap-2">
-              <button type="button" className={botaoSuave} onClick={() => setSobre("aprender")}>Aprender a usar a Valenial AI</button>
-              <button type="button" className={botaoSuave} onClick={() => setSobre("tour")}>Rever a apresentação</button>
-              <button type="button" className={botaoSuave} onClick={() => setSobre("termos")}>Termos de uso</button>
-              <button type="button" className={botaoSuave} onClick={() => setSobre("novidades")}>O que há de novo</button>
-              <button type="button" className={botaoSuave} onClick={() => setSobre("feedback")}>Enviar feedback</button>
-              <button type="button" className={botaoSuave} onClick={() => setSobre("feedback")}>Reportar um erro</button>
-            </div>
-          </Cartao>
           {sobre === "tour" && <div className="fixed inset-0 z-50 flex flex-col bg-fundo"><div className="mx-auto flex min-h-0 w-full max-w-lg flex-1 flex-col px-5 pb-4 pt-6"><Tour aoTerminar={() => setSobre("")} aoFechar={() => setSobre("")} rotuloFinal="Fechar" /></div></div>}
           {sobre === "termos" && <Termos aoFechar={() => setSobre("")} />}
           {sobre === "feedback" && <FeedbackDoApp aoFechar={() => setSobre("")} />}
@@ -223,7 +223,6 @@ export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?:
           {sobre === "novidades" && <Novidades itens={novasDesde(0, NOVIDADES)} aoFechar={() => setSobre("")} />}
         </div>
       </div>
-    </div>
-    </PaginaComLateral>
+    </section>
   );
 }
