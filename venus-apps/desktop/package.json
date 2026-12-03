@@ -2,7 +2,7 @@
   "name": "venus-desktop",
   "version": "1.0.0",
   "private": true,
-  "description": "Valenial AI para Windows e Mac (Vetorial Tech): dashboard completo com bandeja do sistema, atalho global e notificações nativas.",
+  "description": "Valeny AI para Windows e Mac (Vetorial Tech): dashboard completo com bandeja do sistema, atalho global e notificações nativas.",
   "author": "Vetorial Tech",
   "license": "UNLICENSED",
   "main": "main.js",
@@ -19,7 +19,7 @@
   },
   "build": {
     "appId": "tech.vetorial.venus",
-    "productName": "Valenial AI",
+    "productName": "Valeny AI",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -45,7 +45,7 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Valenial AI",
+      "shortcutName": "Valeny AI",
       "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
       "installerIcon": "build/icon.ico",
@@ -67,11 +67,11 @@
       "identity": null,
       "artifactName": "Venus-Mac-${version}.${ext}",
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "A Valenial AI usa o microfone para você falar com ela."
+        "NSMicrophoneUsageDescription": "A Valeny AI usa o microfone para você falar com ela."
       }
     },
     "dmg": {
-      "title": "Valenial AI"
+      "title": "Valeny AI"
     }
   }
 }

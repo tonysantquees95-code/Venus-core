@@ -21,11 +21,11 @@ import java.util.TimeZone
  * Período de testes para outros lojistas (fase 1.5, sem servidor): 30 dias a partir do primeiro uso.
  * Depois disso, a IA, o estudo, as publicações no Instagram e o robô param até entrar um código de liberação.
  *
- * O código é assinado (ECDSA P-256) por uma chave que fica só no chip de segurança do celular do dono da Valenial AI
+ * O código é assinado (ECDSA P-256) por uma chave que fica só no chip de segurança do celular do dono da Valeny AI
  * (o administrador). O APK traz apenas a chave pública ([CHAVE_PUBLICA]), que confere o código mas não cria códigos:
  * quem abrir o APK não consegue fabricar um. Formato: VENUS-<instalação>-<validade aaaammdd>-<assinatura>.
  *
- * Quem já usava a Valenial AI antes (a instalação do dono) e o administrador ficam isentos.
+ * Quem já usava a Valeny AI antes (a instalação do dono) e o administrador ficam isentos.
  * Limites sem servidor: apagar os dados do app recomeça o teste; e um APK modificado pode tirar a trava.
  */
 object Licenca {

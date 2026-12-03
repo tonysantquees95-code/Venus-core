@@ -3,8 +3,8 @@ package com.tonimarques.sextafeira
 import android.content.Context
 
 /**
- * Quem usa a Valenial AI: o dono, a loja e a cidade. Fica nos ajustes ("Perfil do dono e da loja") para a mesma
- * Valenial AI servir a outros lojistas; os textos das IAs e os avisos usam estes campos no lugar de nomes fixos.
+ * Quem usa a Valeny AI: o dono, a loja e a cidade. Fica nos ajustes ("Perfil do dono e da loja") para a mesma
+ * Valeny AI servir a outros lojistas; os textos das IAs e os avisos usam estes campos no lugar de nomes fixos.
  * Os valores padrão são os da primeira loja (assim nada muda para quem já usa).
  */
 object Perfil {
@@ -29,12 +29,12 @@ object Perfil {
     /** Pagamento, frete, retirada, envio, trocas, atendimento e restrições, em campos (ver RegrasDeVenda). */
     @Volatile var regras: RegrasDeVenda = RegrasDeVenda()
         private set
-    /** Desconto no Pix, em %, usado nos preços que a Valenial AI passa para as clientes. */
+    /** Desconto no Pix, em %, usado nos preços que a Valeny AI passa para as clientes. */
     val pixPorcento: Int get() = regras.descontoDoPix
-    /** false = loja nova que ainda não preencheu as regras: a Valenial AI não promete nada sobre venda. */
+    /** false = loja nova que ainda não preencheu as regras: a Valeny AI não promete nada sobre venda. */
     @Volatile var regrasConfiguradas: Boolean = true
         private set
-    /** As regras em texto, para as IAs: o que a Valenial AI pode prometer às clientes. */
+    /** As regras em texto, para as IAs: o que a Valeny AI pode prometer às clientes. */
     val regrasDeVenda: String get() = if (regrasConfiguradas) regras.texto() else NAO_CONFIGURADAS
 
     const val NAO_CONFIGURADAS = "a loja ainda não preencheu as regras de venda. Não prometa formas de pagamento, descontos, parcelas, " +
@@ -65,7 +65,7 @@ object Perfil {
 
     private val RAMO_INTIMO = Regex("sex[ -]?shop|moda intima|lingerie|erotic|bem[ -]estar intimo|produtos? (intimos?|adultos?)|artigos? adultos?")
 
-    /** A loja marcou "embalagem discreta" nas regras de venda: só então a Valenial AI fala em discrição na entrega. */
+    /** A loja marcou "embalagem discreta" nas regras de venda: só então a Valeny AI fala em discrição na entrega. */
     val entregaDiscreta: Boolean get() = regrasConfiguradas && regras.embalagemDiscreta
 
     /** "loja online de moda íntima e sex shop", "loja de roupas" (sem site) ou só "loja", conforme o que foi preenchido. */
@@ -81,7 +81,7 @@ object Perfil {
         dono = "Toni"; loja = "Desejo de Intimidade"; cidade = "Porto Alegre"; uf = "RS"
         site = "https://desejo-de-intimidade.tonysantquees95.workers.dev"; ramo = "moda íntima e sex shop"
         sobre = "mora em Porto Alegre e trabalha num hotel"; regras = RegrasDeVenda()
-        // quem já usava a Valenial AI (memória ou chave salva) fica com os dados da primeira loja; instalação nova começa neutra
+        // quem já usava a Valeny AI (memória ou chave salva) fica com os dados da primeira loja; instalação nova começa neutra
         val origem = p.getString("origem", null) ?: run {
             val antigo = !Lojas.extraAberta(ctx) && (ctx.getDatabasePath("sexta.db").exists() ||
                 ctx.getSharedPreferences("config", Context.MODE_PRIVATE).contains("chave") ||

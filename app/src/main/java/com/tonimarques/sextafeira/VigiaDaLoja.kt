@@ -15,7 +15,7 @@ import android.os.Build
 
 /**
  * Avisos automáticos da loja: a cada ~15 minutos (o mínimo que o Android permite em segundo plano)
- * a Valenial AI olha a loja e manda uma notificação quando entra um pedido pago ou um produto fica acabando.
+ * a Valeny AI olha a loja e manda uma notificação quando entra um pedido pago ou um produto fica acabando.
  * Usa o mesmo login de administrador dos ajustes. Nada sai do celular além da consulta ao site.
  */
 class VigiaDaLoja : JobService() {
@@ -167,7 +167,7 @@ class VigiaDaLoja : JobService() {
                 prefs.edit().putString(P_RESUMO_DIA, hoje).apply()
                 avisar(c, 901, "Resumo da loja de hoje", Loja.montarResumoDoDia(pedidos, produtos, agora) + (Gestao.avisoDeData(agora)?.let { " $it" } ?: ""))
             }
-            // resumo da manhã: uma vez por dia, na hora escolhida (padrão 8h), com o que a Valenial AI atendeu ontem
+            // resumo da manhã: uma vez por dia, na hora escolhida (padrão 8h), com o que a Valeny AI atendeu ontem
             if (!primeira && Resultado.deveAvisarDeManha(Resultado.manhaLigada(c), Resultado.horaDaManha(c), Resultado.ultimoAvisoDaManha(c), agora)) {
                 Resultado.marcarAvisoDaManha(c, agora)
                 val ontem = Resultado.somar(Resultado.dias(c), listOf(Resultado.ontem(agora)))

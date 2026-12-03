@@ -38,7 +38,7 @@ class LeitorDeMensagens : NotificationListenerService() {
         private var instancia: LeitorDeMensagens? = null
         private val WHATSAPPS = setOf("com.whatsapp", "com.whatsapp.w4b")
 
-        /** O usuário liberou o "acesso às notificações" para a Valenial AI? */
+        /** O usuário liberou o "acesso às notificações" para a Valeny AI? */
         fun liberado(ctx: Context): Boolean {
             val lista = Settings.Secure.getString(ctx.contentResolver, "enabled_notification_listeners").orEmpty()
             val eu = ComponentName(ctx, LeitorDeMensagens::class.java)

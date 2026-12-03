@@ -8,8 +8,8 @@ import java.net.URL
 import java.security.MessageDigest
 
 /**
- * A conta da loja no servidor da Valenial AI: canais de venda, catálogo central, marketing, painel e assinatura.
- * O token da loja fica só neste celular (SharedPreferences) e é enviado apenas ao servidor da Valenial AI.
+ * A conta da loja no servidor da Valeny AI: canais de venda, catálogo central, marketing, painel e assinatura.
+ * O token da loja fica só neste celular (SharedPreferences) e é enviado apenas ao servidor da Valeny AI.
  */
 object Nuvem {
     private const val PREFS = "config"
@@ -62,7 +62,7 @@ object Nuvem {
         enviar(ctx, metodo, caminho, corpo, comToken = token != null, tokenFixo = token)
 
     private fun enviar(ctx: Context, metodo: String, caminho: String, corpo: JSONObject?, comToken: Boolean, tokenFixo: String? = null): Resposta {
-        if (!Servidor.configurado()) throw ErroNuvem("O servidor da Valenial AI ainda não está configurado.")
+        if (!Servidor.configurado()) throw ErroNuvem("O servidor da Valeny AI ainda não está configurado.")
         val c = URL(Servidor.ENDERECO + caminho).openConnection() as HttpURLConnection
         try {
             c.requestMethod = metodo
@@ -86,7 +86,7 @@ object Nuvem {
         } catch (e: ErroNuvem) {
             throw e
         } catch (e: Exception) {
-            throw ErroNuvem("Sem conexão com o servidor da Valenial AI. Tente de novo em instantes.")
+            throw ErroNuvem("Sem conexão com o servidor da Valeny AI. Tente de novo em instantes.")
         } finally {
             c.disconnect()
         }

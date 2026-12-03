@@ -67,7 +67,7 @@ export function RecibosEEtiquetas() {
   return (
     <>
       <Titulo titulo="Recibos e etiquetas" descricao="Recibo, notinha e etiqueta de envio com o nome e o logo da sua loja. Sem valor fiscal. Tudo fica no seu aparelho." />
-      <p className="mb-4 text-sm text-suave">{resumoDoUsoDoc(cota, mes, semLimite)}{semLimite ? "" : " Nos planos pagos não tem limite nem a marca da Valenial AI."}</p>
+      <p className="mb-4 text-sm text-suave">{resumoDoUsoDoc(cota, mes, semLimite)}{semLimite ? "" : " Nos planos pagos não tem limite nem a marca da Valeny AI."}</p>
 
       <div className="mb-5 flex flex-wrap gap-2" role="radiogroup" aria-label="Tipo de documento">
         {TIPOS_DE_DOC.map((t) => (

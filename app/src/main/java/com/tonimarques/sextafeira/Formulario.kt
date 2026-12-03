@@ -21,7 +21,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 
 /**
- * Telas de formulário com a cara da Valenial AI: tela cheia escura com brilho rosa, cartões de vidro,
+ * Telas de formulário com a cara da Valeny AI: tela cheia escura com brilho rosa, cartões de vidro,
  * campos arredondados, botões em pílula e a ação principal sempre visível embaixo.
  * Usado no cadastro de produto e na programação de posts.
  */
@@ -321,7 +321,7 @@ class Formulario(private val activity: Activity, titulo: String, subtitulo: Stri
         return linha to { atual }
     }
 
-    /** Interruptor com texto, nas cores da Valenial AI. */
+    /** Interruptor com texto, nas cores da Valeny AI. */
     fun interruptor(t: String, ligado: Boolean): android.widget.Switch = android.widget.Switch(activity).apply {
         text = t
         textSize = 15f

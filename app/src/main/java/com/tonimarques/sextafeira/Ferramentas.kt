@@ -58,7 +58,7 @@ class Ferramentas(private val activity: Activity, private val memoria: Memoria? 
         .put(
             funcao(
                 "sobre_mim",
-                "Mostra quem você (a Valenial AI) é: versão, IAs que usa e em que ordem, todas as suas ferramentas, o que está ligado, " +
+                "Mostra quem você (a Valeny AI) é: versão, IAs que usa e em que ordem, todas as suas ferramentas, o que está ligado, " +
                     "memória e estudo, limites, lições dos seus erros, erros recentes e últimos ajustes. Use para responder sobre você mesma " +
                     "ou para explicar por que algo não funcionou.",
                 emptyList(),
@@ -787,7 +787,7 @@ class Ferramentas(private val activity: Activity, private val memoria: Memoria? 
     @Volatile
     var respostaPendente: RespostaPendente? = null
 
-    /** Ligação esperando o "sim" (a Valenial AI entendeu o nome e pergunta antes de discar). */
+    /** Ligação esperando o "sim" (a Valeny AI entendeu o nome e pergunta antes de discar). */
     data class LigacaoPendente(val nome: String, val numero: String)
 
     @Volatile
@@ -934,7 +934,7 @@ class Ferramentas(private val activity: Activity, private val memoria: Memoria? 
     }
 
     private fun contaVetorial(acao: String): String {
-        val a = activity as? MainActivity ?: return "Abra o app da Valenial AI para mexer na conta."
+        val a = activity as? MainActivity ?: return "Abra o app da Valeny AI para mexer na conta."
         fun naTela(f: MainActivity.() -> Unit) = a.runOnUiThread { if (!a.isFinishing) a.f() }
         if (!VetorialId.logado(a)) {
             if (acao == "sair") return "Você não está conectada em nenhuma conta neste aparelho."
@@ -947,7 +947,7 @@ class Ferramentas(private val activity: Activity, private val memoria: Memoria? 
                 if (!r.ok) r.erro() else "Conta ${VetorialId.email(a)}.\n" + textoDaAssinatura(r.json) +
                     if (r.json.optBoolean("acesso") && (if (r.json.optBoolean("emTeste")) r.json.optInt("diasDeTesteRestantes") else r.json.optInt("diasPagosRestantes")) <= 3) "\nEstá acabando: diga \"renovar\" ou abra Menu › Vetorial ID › Licença." else ""
             }
-            "conectar" -> "Para conectar o novo aparelho, abra a Valenial AI nele (ou o endereço ${Servidor.ENDERECO}/id no navegador) e entre com ${VetorialId.email(a)} e a sua senha. São até 3 aparelhos vinculados e 2 usando ao mesmo tempo."
+            "conectar" -> "Para conectar o novo aparelho, abra a Valeny AI nele (ou o endereço ${Servidor.ENDERECO}/id no navegador) e entre com ${VetorialId.email(a)} e a sua senha. São até 3 aparelhos vinculados e 2 usando ao mesmo tempo."
             "dispositivos" -> { naTela { abrirDispositivos() }; "Abrindo os dispositivos da sua conta." }
             else -> {
                 naTela {
@@ -1375,7 +1375,7 @@ class Ferramentas(private val activity: Activity, private val memoria: Memoria? 
     }
 
     private fun iniciar(intent: Intent): Boolean {
-        // Celular bloqueado (Valenial AI aberta por cima da tela de bloqueio): pede a senha/digital e só então abre.
+        // Celular bloqueado (Valeny AI aberta por cima da tela de bloqueio): pede a senha/digital e só então abre.
         val bloqueio = activity.getSystemService(android.app.KeyguardManager::class.java)
         if (bloqueio?.isKeyguardLocked == true && intent.resolveActivity(activity.packageManager) != null) {
             bloqueio.requestDismissKeyguard(activity, object : android.app.KeyguardManager.KeyguardDismissCallback() {

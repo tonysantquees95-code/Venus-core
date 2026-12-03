@@ -10,7 +10,7 @@ import org.junit.Test
 class VetorialIdTest {
     @Test
     fun temaVaiEVoltaEntreAndroidEWeb() {
-        // Respirar=0, Valenial AI=0, cor rosa
+        // Respirar=0, Valeny AI=0, cor rosa
         val j = VetorialId.temaParaJson(0, 0, 0xE36BD0)
         assertEquals("respirar", j.getString("orbe"))
         assertEquals("venus", j.getString("icones"))

@@ -1,7 +1,7 @@
 package com.tonimarques.sextafeira
 
 /**
- * Como a Valenial AI "pensa" antes de responder:
+ * Como a Valeny AI "pensa" antes de responder:
  *  1. lê a frase inteira e separa pedidos juntos ("quanto vendi hoje e o que está acabando") em etapas;
  *  2. reconhece perguntas que pedem raciocínio (lógica, contas com enunciado, comparações, decisões, estratégia)
  *     e, nelas, dá ao Gemini mais tempo para raciocinar por dentro, conferir as contas e explicar a conclusão.
@@ -63,7 +63,7 @@ object Raciocinio {
 
     /**
      * "Quanto vendi hoje e o que está acabando?" → ["Quanto vendi hoje", "o que está acabando"], quando cada parte,
-     * sozinha, é um pedido que a Valenial AI entende. Devolve null se a frase é um pedido só.
+     * sozinha, é um pedido que a Valeny AI entende. Devolve null se a frase é um pedido só.
      */
     fun dividir(frase: String, entende: (String) -> String? = ::acaoDe): List<Pair<String, String>>? {
         val texto = frase.trim().trimEnd('?', '!', '.')

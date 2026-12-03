@@ -59,7 +59,7 @@ object VariedadeDePosts {
     fun hashtagsDe(legenda: String): List<String> =
         MARCA_HASHTAG.findAll(legenda).mapNotNull { comoHashtag(it.value.drop(1)) }.distinct().toList()
 
-    /** De onde saem as hashtags que a Valenial AI completa. */
+    /** De onde saem as hashtags que a Valeny AI completa. */
     data class Contexto(val produto: String? = null, val categoria: String? = null, val ramo: String = "", val cidade: String = "", val marca: String = "")
 
     /**

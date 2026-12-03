@@ -48,7 +48,7 @@ function Atualizacoes() {
   const verificar = async () => {
     setEstado({ texto: "Consultando…", ocupado: true, pct: null, pronta: false });
     const r = await ponte.verificarAtualizacao();
-    setEstado(r.erro ? { texto: r.erro, ocupado: false, pct: null, pronta: false } : r.disponivel ? { texto: `Tem uma versão nova: ${r.nova}.`, nova: r.nova, ocupado: false, pct: null, pronta: false } : { texto: `A Valenial AI já está na versão mais nova (${r.atual}).`, ocupado: false, pct: null, pronta: false });
+    setEstado(r.erro ? { texto: r.erro, ocupado: false, pct: null, pronta: false } : r.disponivel ? { texto: `Tem uma versão nova: ${r.nova}.`, nova: r.nova, ocupado: false, pct: null, pronta: false } : { texto: `A Valeny AI já está na versão mais nova (${r.atual}).`, ocupado: false, pct: null, pronta: false });
   };
   const baixar = async () => {
     setEstado((e) => ({ ...e, texto: "Baixando…", ocupado: true, pct: 0 }));
@@ -56,13 +56,13 @@ function Atualizacoes() {
     setEstado((e) => r.ok ? (r.pronta ? { ...e, ocupado: false, pronta: true, pct: 100, texto: "Pronta para instalar." } : { ...e, ocupado: false, pct: null, texto: "Abri o download no navegador." }) : { ...e, ocupado: false, pct: null, texto: r.erro ?? "Não consegui baixar." });
   };
   const instalar = async () => {
-    setEstado((e) => ({ ...e, ocupado: true, texto: "Atualizando… a Valenial AI abre de novo em instantes." }));
+    setEstado((e) => ({ ...e, ocupado: true, texto: "Atualizando… a Valeny AI abre de novo em instantes." }));
     const r = await ponte.instalarAtualizacao();
     if (!r.ok) setEstado((e) => ({ ...e, ocupado: false, texto: r.erro ?? "Não consegui atualizar." }));
   };
   return (
     <div className="space-y-3">
-      <p className="text-sm text-slate-300">Versão instalada: {ponte.versao}. A Valenial AI confere sozinha a cada poucas horas e pergunta antes de baixar. Depois de baixar, você escolhe a hora de instalar.</p>
+      <p className="text-sm text-slate-300">Versão instalada: {ponte.versao}. A Valeny AI confere sozinha a cada poucas horas e pergunta antes de baixar. Depois de baixar, você escolhe a hora de instalar.</p>
       <div className="flex flex-wrap gap-2">
         <button className={botaoSuave} disabled={estado.ocupado} onClick={() => void verificar()}>Verificar atualizações</button>
         {estado.nova && !estado.pronta && <button className={botaoSuave} disabled={estado.ocupado} onClick={() => void baixar()}>Baixar {estado.nova}</button>}
@@ -139,14 +139,14 @@ export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?:
 
         <div className="space-y-3">
           <Titulo cat="conta" />
-          {mostra("conta", "conta") && <Cartao id="conta" titulo="Vetorial ID" descricao="Um login só para Valenial AI, Vindexial e Vortexial em todos os aparelhos.">{sessao ? <ContaLogada /> : <Entrar />}</Cartao>}
+          {mostra("conta", "conta") && <Cartao id="conta" titulo="Vetorial ID" descricao="Um login só para Valeny AI, Vindexial e Vortexial em todos os aparelhos.">{sessao ? <ContaLogada /> : <Entrar />}</Cartao>}
           {mostra("licenca", "conta") && <Cartao id="licenca" titulo="Planos e pagamento" descricao="A partir de R$ 49,90 por mês, com 7 dias de teste grátis. Escolha o plano e pague no cartão (todo mês) ou no Pix/débito (30 dias) na seção Conta acima." />}
 
           {mostra("dispositivos", "conta") && <Cartao id="dispositivos" titulo="Meus dispositivos" descricao="Onde a sua conta está conectada agora."><MeusDispositivos /></Cartao>}
           {mostra("sobre", "conta") && (
-            <Cartao id="sobre" titulo="Sobre a Valenial AI" descricao="Rever a apresentação, ler os termos, ver o que mudou e contar o que achou. A Valenial AI está em fase de testes (beta): o seu feedback nos ajuda a melhorar.">
+            <Cartao id="sobre" titulo="Sobre a Valeny AI" descricao="Rever a apresentação, ler os termos, ver o que mudou e contar o que achou. A Valeny AI está em fase de testes (beta): o seu feedback nos ajuda a melhorar.">
             <div className="flex flex-wrap gap-2">
-              <button type="button" className={botaoSuave} onClick={() => setSobre("aprender")}>Aprender a usar a Valenial AI</button>
+              <button type="button" className={botaoSuave} onClick={() => setSobre("aprender")}>Aprender a usar a Valeny AI</button>
               <button type="button" className={botaoSuave} onClick={() => setSobre("tour")}>Rever a apresentação</button>
               <button type="button" className={botaoSuave} onClick={() => setSobre("termos")}>Termos de uso</button>
               <button type="button" className={botaoSuave} onClick={() => setSobre("novidades")}>O que há de novo</button>
@@ -157,8 +157,8 @@ export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?:
           )}
 
           <Titulo cat="voz" />
-          {mostra("voz", "voz") && <Cartao id="voz" titulo="Voz da Valenial AI" descricao="Escolha a voz, a velocidade e o tom, como no celular."><CartaoVoz /></Cartao>}
-          {mostra("falarRespostas", "voz") && <Chave id="falarRespostas" titulo="Responder em voz alta" descricao="Lê em voz alta o que a Valenial AI responde." ligado={prefs.falarRespostas} aoMudar={(v) => definir("falarRespostas", v)} />}
+          {mostra("voz", "voz") && <Cartao id="voz" titulo="Voz da Valeny AI" descricao="Escolha a voz, a velocidade e o tom, como no celular."><CartaoVoz /></Cartao>}
+          {mostra("falarRespostas", "voz") && <Chave id="falarRespostas" titulo="Responder em voz alta" descricao="Lê em voz alta o que a Valeny AI responde." ligado={prefs.falarRespostas} aoMudar={(v) => definir("falarRespostas", v)} />}
 
           <Titulo cat="loja" />
           {mostra("cadastroLoja", "loja") && (
@@ -173,14 +173,14 @@ export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?:
               <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-300">
                 <li><b>Seu:</b> a chave de pagamento (Mercado Pago ou InfinitePay). Sem ela, link de cobrança, Pix e conferência automática de pagamento não funcionam. Cada lojista usa a sua, e o dinheiro cai direto na sua conta.</li>
                 <li><b>Seu:</b> os dados da empresa, o nicho, as formas de pagamento aceitas e as lojas conectadas (Nuvemshop, Mercado Livre, site). Cada conta tem os seus, separados dos de outros lojistas.</li>
-                <li><b>Sem site?</b> Cadastre a loja direto na Valenial AI: ela cria o catálogo e os links de cobrança para você.</li>
+                <li><b>Sem site?</b> Cadastre a loja direto na Valeny AI: ela cria o catálogo e os links de cobrança para você.</li>
                 <li><b>Da Vetorial Tech:</b> a inteligência artificial, a sincronização e o login unificado. Não precisa de chave de IA.</li>
                 <li>Entre com qualquer e-mail, pessoal ou da empresa: ele vira o seu login Vetorial ID em todos os apps.</li>
               </ul>
             </Cartao>
           )}
           {mostra("alertasDaLoja", "loja") && <Chave id="alertasDaLoja" titulo="Alertas da loja" descricao="Pedido novo, estoque baixo e pagamentos." ligado={prefs.alertasDaLoja} aoMudar={(v) => definir("alertasDaLoja", v)} />}
-          {mostra("painelDoDia", "loja") && <Chave id="painelDoDia" titulo="Painel do dia" descricao="Uma vez por dia, ao abrir a Valenial AI, aparece um resumo curto no chat: a loja e uma dica." ligado={prefs.painelDoDia} aoMudar={(v) => definir("painelDoDia", v)} />}
+          {mostra("painelDoDia", "loja") && <Chave id="painelDoDia" titulo="Painel do dia" descricao="Uma vez por dia, ao abrir a Valeny AI, aparece um resumo curto no chat: a loja e uma dica." ligado={prefs.painelDoDia} aoMudar={(v) => definir("painelDoDia", v)} />}
 
           <Titulo cat="aparencia" />
           {mostra("tema", "aparencia") && (

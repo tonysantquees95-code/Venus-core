@@ -23,7 +23,7 @@ import android.widget.Toast
 
 /**
  * A tela do Valen Robô: liga e desliga, mostra se tem acesso às notificações, guarda o endereço e a chave
- * da Valenial AI da loja, escolhe em quais apps responder, testa a conversa e mostra as últimas respostas.
+ * da Valeny AI da loja, escolhe em quais apps responder, testa a conversa e mostra as últimas respostas.
  */
 class TelaRobo : TelaBase() {
 
@@ -36,19 +36,19 @@ class TelaRobo : TelaBase() {
         novaTela()
 
         coluna.addView(TextView(this).apply {
-            text = "VALENIAL AI ROBÔ"
+            text = "VALENY AI ROBÔ"
             textSize = 18f
             letterSpacing = 0.3f
             typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             setTextColor(destaque)
         })
-        coluna.addView(texto("Responde as clientes no WhatsApp Business com a Valenial AI da loja (se ela não souber, passa para você). No Instagram não há resposta automática: a Valenial AI escreve as respostas prontas e você copia e cola nas respostas rápidas do Instagram.", 13f, apagado))
+        coluna.addView(texto("Responde as clientes no WhatsApp Business com a Valeny AI da loja (se ela não souber, passa para você). No Instagram não há resposta automática: a Valeny AI escreve as respostas prontas e você copia e cola nas respostas rápidas do Instagram.", 13f, apagado))
 
         // ---- o robô antigo (app separado) responderia em dobro: pede para remover
         val antigo = try { packageManager.getPackageInfo("com.tonimarques.venusrobo", 0); true } catch (e: Exception) { false }
         if (antigo) {
             cartao("Robô antigo instalado")
-            adicionar(texto("O app \"Valen Robô\" separado ainda está neste celular. Agora o robô é parte da Valenial AI: desinstale o antigo para as clientes não receberem resposta em dobro.", 13f, Color.parseColor("#FF8A80")))
+            adicionar(texto("O app \"Valen Robô\" separado ainda está neste celular. Agora o robô é parte da Valeny AI: desinstale o antigo para as clientes não receberem resposta em dobro.", 13f, Color.parseColor("#FF8A80")))
             adicionar(botao("Desinstalar o app antigo", true) { startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:com.tonimarques.venusrobo"))) })
         }
 
@@ -56,7 +56,7 @@ class TelaRobo : TelaBase() {
         cartao("Respostas do Instagram")
         val prontas = Respostas.lista(this).count { it.texto.isNotBlank() }
         adicionar(texto(
-            if (prontas == 0) "A Valenial AI da loja escreve as respostas para as perguntas mais comuns, e você cola nas ferramentas oficiais do Instagram. O Instagram responde sozinho, sem risco de bloqueio."
+            if (prontas == 0) "A Valeny AI da loja escreve as respostas para as perguntas mais comuns, e você cola nas ferramentas oficiais do Instagram. O Instagram responde sozinho, sem risco de bloqueio."
             else "$prontas de ${Respostas.modelos().size} respostas prontas para colar no Instagram.",
             13.5f, Color.WHITE,
         ))
@@ -64,8 +64,8 @@ class TelaRobo : TelaBase() {
         adicionar(texto(
             when {
                 regras == null -> "Regras de venda: não consegui ler agora. Tente de novo em instantes."
-                !regras.configuradas -> "Regras de venda: ainda não preenchidas na Valenial AI (Ajustes → Site, ramo e regras de venda)."
-                else -> "✓ Regras de venda lidas da Valenial AI: ${regras.respostas.size} ${if (regras.respostas.size == 1) "resposta exata" else "respostas exatas"}, só do que você preencheu."
+                !regras.configuradas -> "Regras de venda: ainda não preenchidas na Valeny AI (Ajustes → Site, ramo e regras de venda)."
+                else -> "✓ Regras de venda lidas da Valeny AI: ${regras.respostas.size} ${if (regras.respostas.size == 1) "resposta exata" else "respostas exatas"}, só do que você preencheu."
             },
             12.5f, apagado,
         ))
@@ -87,7 +87,7 @@ class TelaRobo : TelaBase() {
         adicionar(ligado)
         adicionar(texto(if (acesso) "✓ Acesso às notificações liberado." else "✗ Falta liberar o acesso às notificações.", 14f, if (acesso) Color.parseColor("#7CE0A3") else Color.parseColor("#FF8A80")))
         if (!acesso) {
-            adicionar(texto("Se o Android não deixar ligar: Configurações → Apps → Valenial AI → ⋮ (canto de cima) → Permitir configurações restritas. Depois volte aqui.", 12.5f, apagado))
+            adicionar(texto("Se o Android não deixar ligar: Configurações → Apps → Valeny AI → ⋮ (canto de cima) → Permitir configurações restritas. Depois volte aqui.", 12.5f, apagado))
             adicionar(botao("Liberar acesso às notificações", true) { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) })
         }
         val energia = getSystemService(PowerManager::class.java)
@@ -120,19 +120,19 @@ class TelaRobo : TelaBase() {
 
         adicionar(texto("No Instagram, o melhor é usar as respostas prontas acima: o Instagram desconfia de respostas feitas pelas notificações do celular.", 12.5f, apagado))
 
-        // ---- quem responde: a Valenial AI deste celular (cada lojista) ou a Valenial AI da loja no site
+        // ---- quem responde: a Valeny AI deste celular (cada lojista) ou a Valeny AI da loja no site
         cartao("Quem responde")
         adicionar(Switch(this).apply {
-            text = "Responder com a Valenial AI deste celular"
+            text = "Responder com a Valeny AI deste celular"
             isChecked = Robo.pelaVenusDoCelular(this@TelaRobo)
             setTextColor(Color.WHITE)
             textSize = 15f
             setOnCheckedChangeListener { _, v -> Robo.definirModo(this@TelaRobo, v) }
             com.tonimarques.sextafeira.Aparencia.pintar(this)
         })
-        adicionar(texto("Ligado: o robô responde com as regras, os produtos e as IAs da Valenial AI instalada aqui (o normal para cada loja). " +
-            "Desligado: pergunta à Valenial AI da loja no site, com o endereço e a chave abaixo.", 12.5f, apagado))
-        cartao("Valenial AI da loja (site)")
+        adicionar(texto("Ligado: o robô responde com as regras, os produtos e as IAs da Valeny AI instalada aqui (o normal para cada loja). " +
+            "Desligado: pergunta à Valeny AI da loja no site, com o endereço e a chave abaixo.", 12.5f, apagado))
+        cartao("Valeny AI da loja (site)")
         adicionar(texto("Endereço", 12.5f, apagado))
         val endereco = campo(Robo.endereco(this).takeUnless { it == Robo.ENDERECO_PADRAO && !com.tonimarques.sextafeira.Perfil.primeiraLoja }.orEmpty(), InputType.TYPE_TEXT_VARIATION_URI)
         adicionar(endereco)
@@ -145,7 +145,7 @@ class TelaRobo : TelaBase() {
             Thread {
                 val resultado = try {
                     val r = Robo.perguntar(this, Robo.WHATSAPP_BUSINESS, "teste", "oi", teste = true)
-                    "A Valenial AI respondeu:\n\n" + r.mensagens.joinToString("\n\n").ifBlank { "(sem texto)" }
+                    "A Valeny AI respondeu:\n\n" + r.mensagens.joinToString("\n\n").ifBlank { "(sem texto)" }
                 } catch (e: Exception) {
                     "Não deu certo: ${e.message}"
                 }

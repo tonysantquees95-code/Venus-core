@@ -5,7 +5,7 @@ import com.tonimarques.sextafeira.MainActivity.Companion.MENU_VIGILIA
 import com.tonimarques.sextafeira.MainActivity.Companion.PREF_FUNDO
 import com.tonimarques.sextafeira.MainActivity.Companion.PREF_VIGILIA
 
-/** Como usar a Valenial AI: conversa direta, orbe por voz, bolha flutuante ou modo silencioso (só automações e alertas). */
+/** Como usar a Valeny AI: conversa direta, orbe por voz, bolha flutuante ou modo silencioso (só automações e alertas). */
 internal object Modos {
     /** O que cada modo liga ou desliga (pura, testada): (escuta contínua com app aberto, escuta com app fechado/bolha). */
     fun efeito(modo: String): Pair<Boolean, Boolean> = when (modo) {
@@ -15,7 +15,7 @@ internal object Modos {
     }
 
     fun descricao(modo: String) = when (modo) {
-        "conversacional" -> "Chat tradicional: você escreve e a Valenial AI responde por texto."
+        "conversacional" -> "Chat tradicional: você escreve e a Valeny AI responde por texto."
         "orbe" -> "Chame pelo nome ou toque no orbe. Pode ficar ouvindo o tempo todo ou só quando chamada."
         "bolha" -> "Uma bolinha flutuante sobre os outros apps, sem tomar a tela (precisa de \"Exibir sobre outros apps\")."
         else -> "Só automações da loja, webhooks e alertas. O app não abre o chat: ao tocar no ícone você vai direto para a Central da loja."

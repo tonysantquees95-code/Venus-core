@@ -10,7 +10,7 @@ import android.widget.TextView
 import android.widget.Toast
 
 /**
- * Os três botõezinhos embaixo de cada resposta da Valenial AI: ouvir (com pausa), compartilhar e guardar.
+ * Os três botõezinhos embaixo de cada resposta da Valeny AI: ouvir (com pausa), compartilhar e guardar.
  * Seguem o visual do app (vidro com a cor de destaque do tema instalado).
  */
 internal const val ROTULO_OUVIR = "Ouvir"

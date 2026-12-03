@@ -7,16 +7,16 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * O "cérebro executivo" da Valenial AI: quando as regras dela não reconhecem a frase, o Gemini só INTERPRETA
- * (recebe a frase, o contexto da conversa e a lista do que a Valenial AI sabe fazer) e devolve qual ação executar.
- * Quem executa é a Valenial AI, no celular: os dados da loja nunca vão para o Gemini.
+ * O "cérebro executivo" da Valeny AI: quando as regras dela não reconhecem a frase, o Gemini só INTERPRETA
+ * (recebe a frase, o contexto da conversa e a lista do que a Valeny AI sabe fazer) e devolve qual ação executar.
+ * Quem executa é a Valeny AI, no celular: os dados da loja nunca vão para o Gemini.
  * Cada frase decifrada fica guardada; na próxima vez ela entende sozinha, até sem internet.
  */
 object Roteador {
 
     data class Rota(val acao: String, val args: Map<String, Any>)
 
-    /** O que a Valenial AI sabe fazer sozinha (nome, para que serve, parâmetros). */
+    /** O que a Valeny AI sabe fazer sozinha (nome, para que serve, parâmetros). */
     val ACOES: List<Triple<String, String, String>> = listOf(
         Triple("loja_resumo", "vendas e faturamento da loja", "periodo: hoje|ontem|semana|mes"),
         Triple("loja_pedidos", "pedidos pagos para separar", ""),
@@ -44,11 +44,11 @@ object Roteador {
         Triple("loja_cadastrar", "cadastrar produto novo", "nome; preco: centavos; estoque: unidades (opcionais)"),
         Triple("programar_post", "programar post ou story no Instagram", "tipo: feed|story; produto: nome (opcional)"),
         Triple("listar_posts", "ver os posts programados", ""),
-        Triple("estudo_ideias", "ver as ideias de post que a Valenial AI preparou no estudo", ""),
+        Triple("estudo_ideias", "ver as ideias de post que a Valeny AI preparou no estudo", ""),
         Triple("story_auto", "stories automáticos do Instagram (dica ou curiosidade de manhã e à tarde): ver como estão, ligar ou desligar", "ligado: true|false (opcional)"),
         Triple("story_auto_ver", "mostrar como vai ficar o próximo story automático, sem publicar", ""),
         Triple("story_auto_agora", "publicar agora um story de dica ou curiosidade com a cara da loja", ""),
-        Triple("story_enquete", "preparar agora o story de dica com enquete (a Valenial AI abre o Instagram e a pessoa põe o adesivo)", ""),
+        Triple("story_enquete", "preparar agora o story de dica com enquete (a Valeny AI abre o Instagram e a pessoa põe o adesivo)", ""),
         Triple("robo_resumo", "como está o robô de WhatsApp e Instagram: atendimentos de hoje e clientes esperando a loja", ""),
         Triple("robo_ligar", "ligar ou desligar o robô de respostas do WhatsApp e Instagram", "ligado: true|false"),
         Triple("vortex", "pedir ao Vortexial para abrir um jogo pelo nome ou otimizar o Vortexial", "acao: abrir_jogo|otimizar; jogo: nome do jogo"),
@@ -130,9 +130,9 @@ object Roteador {
 
     // ------------------------------------------------------------------ pergunta ao Gemini
     fun montarPedido(frase: String, contexto: String): String =
-        "Você é o interpretador de comandos da Valenial AI, assistente de voz do ${Perfil.dono}, dono da loja online ${Perfil.loja}. " +
+        "Você é o interpretador de comandos da Valeny AI, assistente de voz do ${Perfil.dono}, dono da loja online ${Perfil.loja}. " +
             "Escolha qual ação da lista atende a frase dele, ou \"conversa\" se for pergunta geral, papo, conhecimento ou algo fora da lista. " +
-            "Se a frase for comentário, gosto, opinião, relato ou resposta a uma pergunta da Valenial AI (veja a última fala dela no contexto), é \"conversa\" — " +
+            "Se a frase for comentário, gosto, opinião, relato ou resposta a uma pergunta da Valeny AI (veja a última fala dela no contexto), é \"conversa\" — " +
             "mesmo citando música, banda, filme, jogo ou pessoa. Só escolha uma ação da loja quando ele pedir claramente algo da loja (preço, estoque, vendas, pedidos…). " +
             "Use o contexto para entender \"ele\", \"dela\", \"e o do…\", \"o mesmo\". Datas relativas em relação a ${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm (EEEE)", java.util.Locale("pt", "BR")).format(java.util.Date())}.\n" +
             "Ações:\n" + ACOES.joinToString("\n") { "- ${it.first}: ${it.second}" + if (it.third.isNotBlank()) " | ${it.third}" else "" } +

@@ -1,4 +1,4 @@
-// Painel do dia (igual ao do app Android): na primeira vez que a pessoa abre a Valenial AI em cada dia, aparece uma mensagem curta no chat.
+// Painel do dia (igual ao do app Android): na primeira vez que a pessoa abre a Valeny AI em cada dia, aparece uma mensagem curta no chat.
 // Lógica pura, sem tela, para ser testada.
 
 export const CHAVE_PAINEL = "venus.painelDoDia.ultimo";

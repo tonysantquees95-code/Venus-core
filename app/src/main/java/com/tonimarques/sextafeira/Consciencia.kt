@@ -3,7 +3,7 @@ package com.tonimarques.sextafeira
 import android.content.Context
 
 /**
- * O autoconhecimento da Valenial AI: o que ela é, com que IAs pensa, que ferramentas tem, o que está ligado,
+ * O autoconhecimento da Valeny AI: o que ela é, com que IAs pensa, que ferramentas tem, o que está ligado,
  * o que já aprendeu e as lições que tirou dos próprios erros.
  *  - [retrato]: um resumo curto que vai nas instruções de toda conversa (guardado por 5 minutos);
  *  - [relatorio]: o quadro completo, devolvido pela ferramenta sobre_mim quando ela precisa explicar a si mesma.
@@ -103,7 +103,7 @@ object Consciencia {
         val ultimaReserva = if (SegundaIA.ultimaVez > 0) Diario.hora(SegundaIA.ultimaVez) else "ainda não usada nesta sessão"
         return listOf(
             "IDENTIDADE: ${Marca.nome} ${versao(ctx)}, assistente pessoal e comercial do ${Perfil.dono}, app Android próprio. Também existem " +
-                (if (Perfil.primeiraLoja) "a Valenial AI da Loja (atende no site desejo-de-intimidade.tonysantquees95.workers.dev) e " else "") + "o Valen Robô (responde o WhatsApp Business pelas notificações).",
+                (if (Perfil.primeiraLoja) "a Valeny AI da Loja (atende no site desejo-de-intimidade.tonysantquees95.workers.dev) e " else "") + "o Valen Robô (responde o WhatsApp Business pelas notificações).",
             "CÉREBRO (ordem): ${cerebro(ctx).joinToString(" → ")}. IA reserva usada pela última vez: $ultimaReserva. Voz: ${VozNeural.resumo(ctx)}",
             "ESTADO: ${estadoCurto(ctx)}.",
             "MEMÓRIA: $contagem. $estudo.",

@@ -6,7 +6,7 @@ import java.net.URL
 
 /**
  * O caminho até o Gemini. Quem tem chave própria (o dono) fala direto com o Google; todo o resto fala com o
- * servidor da Valenial AI, com o token do Vetorial ID, e a chave do Google fica só lá. Assim PDF, áudio, foto,
+ * servidor da Valeny AI, com o token do Vetorial ID, e a chave do Google fica só lá. Assim PDF, áudio, foto,
  * memória e o resto funcionam sem o usuário criar chave nenhuma.
  */
 object GeminiRota {

@@ -399,7 +399,7 @@ object BancoDeFrases {
             respostas = listOf(
                 "Os polvos têm três corações.",
                 "O mel não estraga: já foram achados potes de mel ainda comestível em tumbas egípcias.",
-                "Um dia em Valenial AI dura mais do que um ano em Valenial AI.",
+                "Um dia em Valeny AI dura mais do que um ano em Valeny AI.",
                 "As bananas são levemente radioativas, por causa do potássio.",
                 "Os golfinhos dormem com metade do cérebro de cada vez.",
                 "As formigas não têm pulmões: elas respiram por pequenos furos no corpo.",

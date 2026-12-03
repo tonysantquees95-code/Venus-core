@@ -1,7 +1,7 @@
 package com.tonimarques.sextafeira
 
 /**
- * Isolamento de sessão: a Valenial AI sempre abre numa conversa nova e limpa. Ao reabrir (voltar de outro app),
+ * Isolamento de sessão: a Valeny AI sempre abre numa conversa nova e limpa. Ao reabrir (voltar de outro app),
  * começa outra conversa só se ficou fora por um tempo e nada está pendente; a antiga fica no histórico.
  */
 object Sessao {

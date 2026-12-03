@@ -10,7 +10,7 @@ import java.net.URL
  * Sem bibliotecas extras: usa só HttpURLConnection e org.json, que já vêm no Android.
  * Tudo aqui é bloqueante: chame fora da thread principal.
  *
- * O text-embedding-004 foi desligado pelo Google em janeiro de 2026. A Valenial AI tenta os modelos novos em ordem
+ * O text-embedding-004 foi desligado pelo Google em janeiro de 2026. A Valeny AI tenta os modelos novos em ordem
  * e fica com o primeiro que responder. Os vetores são pedidos com [DIMENSOES] números (em vez de 3072):
  * quase a mesma qualidade, banco 4 vezes menor e busca mais rápida no celular.
  * O nome guardado em cada linha ([MODELO]) inclui o tamanho; se mudar, Memoria refaz os vetores sozinha.

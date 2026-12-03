@@ -133,7 +133,7 @@ internal fun MainActivity.programarPost(args: Map<String, Any>) {
         legenda.hint = if (i == 1) "Texto que vai escrito no story (curto)" else "Legenda do post, com hashtags"
     }
     f.adicionar(escolhaTipo, 2)
-    val dicaTipo = f.aviso("No story, a Valenial AI monta a arte em tela cheia com a foto inteira, o texto e o endereço do produto.")
+    val dicaTipo = f.aviso("No story, a Valeny AI monta a arte em tela cheia com a foto inteira, o texto e o endereço do produto.")
     f.adicionar(dicaTipo, 8)
 
     // --- foto
@@ -617,7 +617,7 @@ internal fun MainActivity.tirarIdeiaProgramada(ideia: IdeiasDePost.Ideia) {
 }
 
 /**
- * Página das ideias de post que a Valenial AI criou: cada uma com Programar post, Programar story e Gerar outra;
+ * Página das ideias de post que a Valeny AI criou: cada uma com Programar post, Programar story e Gerar outra;
  * em cima, Programar todas e Selecionar (para programar só algumas em lote).
  */
 internal fun MainActivity.mostrarIdeiasDePost(selecionando: Boolean = false) {

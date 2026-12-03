@@ -11,7 +11,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Programar várias ideias de uma vez (Programar todas / Programar selecionadas): a Valenial AI espalha as datas pelas regras de
+ * Programar várias ideias de uma vez (Programar todas / Programar selecionadas): a Valeny AI espalha as datas pelas regras de
  * [VariedadeDePosts], monta as artes e mostra tudo para revisar. Nada é programado antes do botão de confirmar, e o lote
  * não pede ideias novas à IA.
  */

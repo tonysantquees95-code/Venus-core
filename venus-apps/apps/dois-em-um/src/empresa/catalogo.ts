@@ -1,4 +1,4 @@
-// Catálogo público da loja (nome, preço, estoque) para a Valenial AI do computador responder sem mandar ninguém "olhar no site".
+// Catálogo público da loja (nome, preço, estoque) para a Valeny AI do computador responder sem mandar ninguém "olhar no site".
 // Lógica pura: ler a resposta do site, achar o produto pela pergunta e montar a resposta/contexto. Testável sem navegador.
 
 export interface ProdutoDaLoja {

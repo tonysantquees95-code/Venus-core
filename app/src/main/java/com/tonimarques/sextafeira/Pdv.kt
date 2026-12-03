@@ -111,7 +111,7 @@ internal object Pdv {
     /** O texto guardado no QR Code da etiqueta de um produto. */
     fun codigoDoProduto(id: Int): String = "$PREFIXO_CODIGO$id"
 
-    /** O id do produto lido de uma etiqueta; null se o QR Code não for de etiqueta da Valenial AI. */
+    /** O id do produto lido de uma etiqueta; null se o QR Code não for de etiqueta da Valeny AI. */
     fun lerCodigo(texto: String?): Int? {
         val t = texto?.trim().orEmpty()
         if (!t.startsWith(PREFIXO_CODIGO)) return null

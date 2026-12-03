@@ -8,8 +8,8 @@ import java.net.URL
 import java.net.URLEncoder
 
 /**
- * Adaptadores de plataformas de loja: a Valenial AI fala com o site da loja por aqui quando ele não é do Floot.
- * Cada adaptador traduz produtos e pedidos para o formato da Valenial AI (Loja.Produto e Loja.Pedido) e faz as mudanças
+ * Adaptadores de plataformas de loja: a Valeny AI fala com o site da loja por aqui quando ele não é do Floot.
+ * Cada adaptador traduz produtos e pedidos para o formato da Valeny AI (Loja.Produto e Loja.Pedido) e faz as mudanças
  * que ela confirma com o dono: estoque, preço, promoção, mostrar/esconder produto e andamento do pedido.
  *  - Floot (padrão, o site da Desejo de Intimidade): continua no Loja.kt, com login de administrador.
  *  - Shopify: token de um app personalizado (Admin API), pela API GraphQL.
@@ -25,7 +25,7 @@ object Plataformas {
         Tipo("floot", "Site próprio", "Entre com o e-mail e a senha de administrador do site."),
         Tipo("shopify", "Shopify", "No painel da Shopify: Configurações → Apps → Desenvolver apps → criar app → dar acesso a produtos, estoque e pedidos → instalar e copiar o token da Admin API (começa com shpat_)."),
         Tipo("woocommerce", "WooCommerce", "No WordPress: WooCommerce → Configurações → Avançado → REST API → Adicionar chave, com permissão de leitura e escrita. Copie a chave (ck_…) e o segredo (cs_…)."),
-        Tipo("interno", "Sem site (catálogo na Valenial AI)", "Para quem vende pelo WhatsApp, Instagram e Facebook: os produtos, fotos, estoque e vendas ficam aqui na Valenial AI."),
+        Tipo("interno", "Sem site (catálogo na Valeny AI)", "Para quem vende pelo WhatsApp, Instagram e Facebook: os produtos, fotos, estoque e vendas ficam aqui na Valeny AI."),
         Tipo("nuvemshop", "Nuvemshop", "Precisa do token de acesso e do número da loja (user_id), que vêm de um app instalado na sua loja pelo portal de parceiros da Nuvemshop."),
     )
 
@@ -142,7 +142,7 @@ object Plataformas {
         }
     }
 
-    /** Número grande (id da Shopify) → Int estável para a Valenial AI. */
+    /** Número grande (id da Shopify) → Int estável para a Valeny AI. */
     fun idCurto(longo: String): Int = (longo.toLongOrNull() ?: longo.hashCode().toLong()).let { (it % Int.MAX_VALUE).toInt() }
 
     fun ehRetirada(texto: String): Boolean = Regex("retir|pickup|local_pickup|buscar na loja", RegexOption.IGNORE_CASE).containsMatchIn(texto)
@@ -277,7 +277,7 @@ object Plataformas {
                 "shipped" -> "fulfill" to JSONObject().put("notify_customer", true).apply { if (!rastreio.isNullOrBlank()) put("shipping_tracking_number", rastreio) }
                 "delivered" -> "close" to JSONObject()
                 "canceled" -> "cancel" to JSONObject().put("reason", "other").put("email", true)
-                else -> throw Loja.ErroDaLoja("Na Nuvemshop, esse andamento muda pelo painel. Pela Valenial AI: enviado, entregue ou cancelado.")
+                else -> throw Loja.ErroDaLoja("Na Nuvemshop, esse andamento muda pelo painel. Pela Valeny AI: enviado, entregue ou cancelado.")
             }
             conferir(nome, pedir("POST", "$base/orders/${o.id}/$caminho", cabecalhos, corpo.toString()))
         }

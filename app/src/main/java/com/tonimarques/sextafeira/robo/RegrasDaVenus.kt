@@ -4,8 +4,8 @@ import android.content.Context
 import org.json.JSONArray
 
 /**
- * Lê as regras de venda que o dono preencheu na Valenial AI (pagamento, frete, retirada…). As respostas prontas dessas perguntas saem daqui, exatas, sem passar pela IA.
- * Se a Valenial AI não estiver instalada (ou for antiga), devolve null e o robô pergunta à Valenial AI da loja no site.
+ * Lê as regras de venda que o dono preencheu na Valeny AI (pagamento, frete, retirada…). As respostas prontas dessas perguntas saem daqui, exatas, sem passar pela IA.
+ * Se a Valeny AI não estiver instalada (ou for antiga), devolve null e o robô pergunta à Valeny AI da loja no site.
  */
 object RegrasDaVenus {
 

@@ -10,8 +10,8 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Configuração do robô e a conversa com a Valenial AI: a deste celular (padrão para cada lojista, com a loja dele)
- * ou a Valenial AI da loja no site (o modo antigo, com endereço e chave).
+ * Configuração do robô e a conversa com a Valeny AI: a deste celular (padrão para cada lojista, com a loja dele)
+ * ou a Valeny AI da loja no site (o modo antigo, com endereço e chave).
  * O site recebe {messengerPackageName, query:{sender, message, isGroup}} com a chave no cabeçalho x-venus-chave
  * e devolve {"replies":[{"message","delay","delayMax"}], "humano": true|false}.
  */
@@ -51,21 +51,21 @@ object Robo {
     fun chave(ctx: Context) = Cofre.ler(prefs(ctx), "chave")
 
     /**
-     * true = responde pela Valenial AI deste celular; false = pela Valenial AI do site. Quem já tinha a chave do site
-     * continua no site (nada muda); instalações novas usam a Valenial AI do celular.
+     * true = responde pela Valeny AI deste celular; false = pela Valeny AI do site. Quem já tinha a chave do site
+     * continua no site (nada muda); instalações novas usam a Valeny AI do celular.
      */
     fun pelaVenusDoCelular(ctx: Context): Boolean = prefs(ctx).getString("modo", null)?.let { it == "local" } ?: chave(ctx).isBlank()
     fun definirModo(ctx: Context, local: Boolean) = prefs(ctx).edit().putString("modo", if (local) "local" else "site").apply()
 
-    /** Pergunta à Valenial AI deste celular (o mesmo app: sem provedor, sem permissão extra). Bloqueante. */
+    /** Pergunta à Valeny AI deste celular (o mesmo app: sem provedor, sem permissão extra). Bloqueante. */
     fun perguntarNoCelular(ctx: Context, pacote: String, cliente: String, mensagem: String, teste: Boolean): Resposta {
         val saida = try {
             com.tonimarques.sextafeira.AtendenteDoRobo.atender(ctx, pacote, cliente.take(200), mensagem.take(4000), teste)
         } catch (e: Exception) {
-            throw IllegalStateException("A Valenial AI não conseguiu responder agora: ${e.message ?: "erro"}")
+            throw IllegalStateException("A Valeny AI não conseguiu responder agora: ${e.message ?: "erro"}")
         }
         val json = com.tonimarques.sextafeira.AtendenteDoRobo.json(saida)
-        return lerResposta(json) ?: throw IllegalStateException("A Valenial AI respondeu algo que não entendi.")
+        return lerResposta(json) ?: throw IllegalStateException("A Valeny AI respondeu algo que não entendi.")
     }
     fun salvar(ctx: Context, endereco: String, chave: String) =
         prefs(ctx).edit().putString("endereco", endereco.trim()).putString("chave", Cofre.selar(chave.trim())).apply()
@@ -74,7 +74,7 @@ object Robo {
     fun canalLigado(ctx: Context, pacote: String) = pacote != INSTAGRAM && prefs(ctx).getBoolean("canal_$pacote", pacote != WHATSAPP)
     fun definirCanal(ctx: Context, pacote: String, v: Boolean) = prefs(ctx).edit().putBoolean("canal_$pacote", v).apply()
 
-    // ------------------------------------------------------------------ pergunta à Valenial AI da loja
+    // ------------------------------------------------------------------ pergunta à Valeny AI da loja
     fun corpo(pacote: String, cliente: String, mensagem: String, teste: Boolean): JSONObject = JSONObject()
         .put("appPackageName", "com.tonimarques.sextafeira")
         .put("messengerPackageName", pacote)

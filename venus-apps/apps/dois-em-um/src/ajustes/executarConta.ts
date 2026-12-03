@@ -14,7 +14,7 @@ export interface Resposta {
   abrir?: "login" | "ajustes";
 }
 
-/** Se a frase é um comando de conta, executa e devolve a resposta da Valenial AI; senão devolve null (segue para a IA). */
+/** Se a frase é um comando de conta, executa e devolve a resposta da Valeny AI; senão devolve null (segue para a IA). */
 export async function responderComandoDeConta(texto: string, c: ContextoDeConta): Promise<Resposta | null> {
   const cmd = interpretarComandoConta(texto);
   if (!cmd) return null;
@@ -31,7 +31,7 @@ export async function responderComandoDeConta(texto: string, c: ContextoDeConta)
       return { texto: `Conta ${x.usuario.email}.\n${textoDaAssinatura(l)}${l.acesso && dias !== undefined && dias <= 3 ? "\nEstá acabando: renove em Ajustes › Conta." : ""}` };
     }
     if (cmd === "conectar") {
-      return { texto: `Para conectar o novo aparelho, abra a Valenial AI nele (ou ${URL_API}/id no navegador) e entre com ${c.sessao.usuario.email} e a sua senha. Você pode ter até 3 aparelhos vinculados e 2 usando ao mesmo tempo. Quer ver os que já estão conectados? Diga "meus dispositivos".` };
+      return { texto: `Para conectar o novo aparelho, abra a Valeny AI nele (ou ${URL_API}/id no navegador) e entre com ${c.sessao.usuario.email} e a sua senha. Você pode ter até 3 aparelhos vinculados e 2 usando ao mesmo tempo. Quer ver os que já estão conectados? Diga "meus dispositivos".` };
     }
     if (cmd === "dispositivos") {
       const d = await c.api.dispositivos(t);
