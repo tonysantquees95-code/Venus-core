@@ -70,12 +70,12 @@ kotlin {
 
 dependencies {
     // Reconhecimento de voz offline (Vosk), usado só para ouvir "Ei Valen" sem ficar ligando e desligando o microfone.
-    implementation("net.java.dev.jna:jna:5.13.0@aar")
-    implementation("com.alphacephei:vosk-android:0.3.47@aar")
+    implementation("net.java.dev.jna:jna:5.19.1@aar")
+    implementation("com.alphacephei:vosk-android:0.3.75@aar")
     // Recorte do produto na foto (trocar o fundo), feito no próprio celular.
     implementation("com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1")
     // QR Code gerado no próprio celular (cartão, panfleto e QR da Central da loja não dependem mais do servidor).
-    implementation("com.google.zxing:core:3.5.3")
+    implementation("com.google.zxing:core:3.5.4")
     // Leitor de QR Code do Google (Caixa: ler a etiqueta do produto). Usa a tela de leitura do Google Play Services: não precisa da permissão de câmera.
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
     // Ed25519 (conferir a assinatura do selo de licença sem internet).
