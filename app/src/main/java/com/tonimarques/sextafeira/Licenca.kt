@@ -80,7 +80,8 @@ object Licenca {
         return if (restantes > 0 && !voltou) Estado.Teste(restantes) else Estado.Encerrada
     }
 
-    fun liberada(ctx: Context): Boolean = estado(ctx) !is Estado.Encerrada
+    // APK encerrado para esta conta: o robô, a IA e as publicações também param
+    fun liberada(ctx: Context): Boolean = !VetorialId.apkEncerrado(ctx) && estado(ctx) !is Estado.Encerrada
 
     fun descricao(ctx: Context): String = when (val e = estado(ctx)) {
         Estado.Isenta -> "Sem trava (instalação do dono)."

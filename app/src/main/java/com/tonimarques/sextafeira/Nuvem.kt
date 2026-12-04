@@ -80,6 +80,7 @@ object Nuvem {
             val codigo = c.responseCode
             val texto = (if (codigo in 200..299) c.inputStream else c.errorStream)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
             val json = try { JSONObject(texto) } catch (e: Exception) { JSONObject() }
+            if (VetorialId.respostaDeApkEncerrado(json.optString("codigo"), json.optString("motivo"))) VetorialId.encerrarApk(ctx)
             // sessão encerrada em outro aparelho: sai do login e avisa na próxima tela
             if (comToken && tokenFixo == null && codigo == 401 && VetorialId.sessaoPerdida(codigo, json.optString("codigo")) && VetorialId.logado(ctx)) VetorialId.limpar(ctx, "Esta sessão foi encerrada em outro aparelho. Entre de novo.")
             return Resposta(codigo, json)

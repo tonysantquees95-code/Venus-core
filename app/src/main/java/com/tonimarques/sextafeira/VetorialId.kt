@@ -26,6 +26,9 @@ object VetorialId {
     const val PREF_SELO = "vid_selo"
     const val PREF_VISTO = "vid_visto"
     const val PREF_USUARIO_ID = "vid_usuario_id"
+    /** O servidor avisou que este app Android não é mais usado por esta conta (só o administrador usa). Não sai no [limpar]. */
+    const val PREF_APK_ENCERRADO = "apk_encerrado"
+    const val ENDERECO_DA_WEB = Servidor.ENDERECO + "/app/"
 
     val MODOS = listOf("conversacional", "orbe", "bolha", "silencioso")
     val ROTULOS_MODO = mapOf(
@@ -66,6 +69,11 @@ object VetorialId {
     }
 
     fun logado(ctx: Context) = token(ctx).isNotBlank()
+    fun apkEncerrado(ctx: Context): Boolean = prefs(ctx).getBoolean(PREF_APK_ENCERRADO, false)
+    /** Sai da conta e guarda o aviso: daqui em diante o app só mostra o caminho para a web. */
+    fun encerrarApk(ctx: Context) { limpar(ctx); prefs(ctx).edit().putBoolean(PREF_APK_ENCERRADO, true).apply() }
+    fun liberarEntrada(ctx: Context) { prefs(ctx).edit().remove(PREF_APK_ENCERRADO).apply() }
+    fun respostaDeApkEncerrado(codigo: String, motivo: String) = codigo == "apk_encerrado" || motivo == "apk_encerrado"
     fun email(ctx: Context): String = prefs(ctx).getString(PREF_EMAIL, "").orEmpty()
     fun sessao(ctx: Context): String = prefs(ctx).getString(PREF_SESSAO, "").orEmpty()
     fun modo(ctx: Context): String = prefs(ctx).getString(PREF_MODO, "conversacional").orEmpty().let { if (it in MODOS) it else "conversacional" }

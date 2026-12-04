@@ -4,6 +4,7 @@ import { HolographicOrb } from "../../theming";
 import { useChat } from "../../hooks/useChat";
 import { useConversas } from "../../sessao/ConversasProvider";
 import { useVoz } from "../../voz/useVoz";
+import { BotaoInstalar } from "../../components/BotaoInstalar";
 import { AvatarDeConta } from "../../id/Avatar";
 import { useCatalogo } from "../../empresa/CatalogoProvider";
 import { AcoesDaResposta } from "./AcoesDaResposta";
@@ -64,6 +65,7 @@ export function ChatPanel({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
           <IconeMais />
         </button>
         <AvatarDeConta />
+        <BotaoInstalar />
       </header>
 
       {catalogo.estado === "atualizando" && catalogo.produtos.length === 0 && (

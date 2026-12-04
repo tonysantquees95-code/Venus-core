@@ -83,6 +83,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 61, data: "2026-12-03", tipo: "novo", titulo: "Loja online e Instagram na web", texto: "Em Minha loja agora há Canais de venda, Auditoria do catálogo e Links curtos. Em Instagram você liga a conta e publica ou programa posts do feed." },
   { id: 62, data: "2026-12-03", tipo: "novo", titulo: "Caixa na web e no computador", texto: "Venda no balcão pelo menu: escolha os produtos, receba em Pix, dinheiro ou cartão na maquininha e mande o recibo. O estoque baixa e a venda vai para o Vyntenial." },
   { id: 63, data: "2026-12-03", tipo: "melhoria", titulo: "Nome mais curto: Valeny AI", texto: "A Valenial AI agora se chama Valeny AI. Nada muda na conta, no plano nem nos dados, e a chamada continua \"Ei Valen\"." },
+  { id: 64, data: "2026-12-04", tipo: "novo", titulo: "Botão Instalar no alto", texto: "Na web, toque em Instalar, no alto à direita, para criar o atalho da Valeny AI na tela inicial." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

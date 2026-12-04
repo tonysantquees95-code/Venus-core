@@ -209,6 +209,9 @@ object BatimentoId {
                 val r = VetorialId.ping(a)
                 val codigo = r.json.optString("codigo")
                 when {
+                    VetorialId.apkEncerrado(a) -> h.post {
+                        if (!a.isFinishing) { a.startActivity(Intent(a, TravaActivity::class.java)); a.finish() }
+                    }
                     r.status == 409 && codigo == "limite_simultaneo" -> h.post { a.mostrarConflitoDeSessao(r.json.optJSONArray("ativas").itens()) }
                     VetorialId.sessaoPerdida(r.status, codigo) -> {
                         VetorialId.limpar(a, "Esta sessão foi encerrada em outro aparelho. Entre de novo.")

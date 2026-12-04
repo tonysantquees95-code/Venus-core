@@ -77,6 +77,7 @@ internal object Novidades {
         Item(58, "2026-11-29", "melhoria", "Visual novo", "O logo da Valeny AI fica no canto de cima, com o botão do menu logo abaixo, e o menu ganhou o visual novo. A conversa continua abrindo primeiro, com o orbe em movimento."),
         Item(59, "2026-12-02", "novo", "A Vênus agora é Valeny AI", "Mesma conta, plano e dados, com nome novo. Para chamar, diga \"Ei Valen\". Se o acesso estiver bloqueado, a tela explica o motivo e leva à página de assinar."),
         Item(60, "2026-12-03", "melhoria", "Nome mais curto: Valeny AI", "A Valenial AI agora se chama Valeny AI. Nada muda na conta, no plano nem nos dados, e a chamada continua \"Ei Valen\"."),
+        Item(61, "2026-12-04", "melhoria", "Android só para o administrador", "O app Android agora é só do administrador. As outras contas usam a Valeny AI pela web."),
     )
 
     fun rotulo(tipo: String): String = when (tipo) { "novo" -> "Novo"; "melhoria" -> "Melhorou"; "correcao" -> "Corrigido"; else -> tipo }

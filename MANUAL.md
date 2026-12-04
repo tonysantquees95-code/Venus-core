@@ -25,6 +25,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-04 | APK Android só para o administrador (servidor recusa e desconecta as outras contas); botão Instalar na web | `VetorialId.kt`, `TravaActivity.kt`, `components/BotaoInstalar.tsx`, servidor `id/conta.js` |
 | 2026-12-03 | Valenial AI passou a se chamar Valeny AI ("Ei Valen" continua) | apps e web |
 | 2026-12-03 | Web/computador: Caixa (etapa 3, ainda no ramo `caixa-web`): produtos, Pix, dinheiro, cartão na maquininha e recibo; sem aproximação, cobrança automática nem caderninho | `venus-apps/apps/dois-em-um/src/empresa/` (`TelaCaixa.tsx`, `caixa.ts`) |
 | 2026-12-03 | Web/computador: Canais de venda, Auditoria, Links curtos e Posts no Instagram em Minha loja (etapa 2) | `venus-apps/apps/dois-em-um/src/empresa/` (`LojaOnline.tsx`, `InstagramWeb.tsx`, `daLoja.tsx`, `regrasDaLoja.ts`) |

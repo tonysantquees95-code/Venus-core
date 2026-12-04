@@ -43,6 +43,7 @@ class TravaActivity : Activity() {
     override fun onResume() { super.onResume(); if (::corpo.isInitialized) decidir() }
 
     private fun decidir() {
+        if (VetorialId.apkEncerrado(this)) return mostrarApkEncerrado()
         if (!VetorialId.logado(this)) return bloqueio?.let { mostrarBloqueio(it) } ?: mostrarLogin()
         when (val e = VetorialId.estado(this)) {
             is Selo.Estado.Livre -> abrirApp()
@@ -98,6 +99,7 @@ class TravaActivity : Activity() {
             if (rec != null && !rec.preenchidos()) return@botao aviso("Preencha a recuperação: senha de 6 números e pergunta secreta, cada uma duas vezes.")
             enviarLogin(email.text.toString().trim(), senha.text.toString(), nome?.text?.toString().orEmpty().trim(), fone?.text?.toString().orEmpty().trim(), null, null, rec?.json())
         }
+        link("Não usa mais o app Android? Abrir a Valeny AI na web") { abrirWeb() }
         link(if (criar) "Já tenho conta" else "Criar conta") { criar = !criar; mostrarLogin(email.text.toString().trim()) }
         if (!criar) link("Esqueci minha senha") { mostrarRecuperacao(email.text.toString().trim()) }
     }
@@ -108,6 +110,7 @@ class TravaActivity : Activity() {
             if (r == null) return@emFundo aviso("Sem conexão com o servidor. Tente de novo.")
             val codigo = r.json.optString("codigo")
             when {
+                VetorialId.apkEncerrado(this) -> mostrarApkEncerrado()
                 r.ok -> { bloqueio = null; decidir() }
                 r.status == 402 -> mostrarBloqueio(codigo)
                 codigo == "limite_simultaneo" -> escolher("Já há 2 aparelhos usando a conta agora. Encerre um para entrar aqui:",
@@ -173,6 +176,21 @@ class TravaActivity : Activity() {
         link("Sair") { bloqueio = null; emFundo({ VetorialId.sair(this); Nuvem.Resposta(200, JSONObject()) }) { mostrarLogin() } }
     }
 
+    // ------------------------------------------------------------------ app Android encerrado (só o administrador usa)
+    private fun abrirWeb() {
+        try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(VetorialId.ENDERECO_DA_WEB))) }
+        catch (e: Exception) { aviso(VetorialId.ENDERECO_DA_WEB) }
+    }
+
+    private fun mostrarApkEncerrado() {
+        limparTela()
+        corpo.addView(titulo("Agora é pela web"))
+        corpo.addView(texto("Este aplicativo para Android não é mais utilizado e a sua conta foi desconectada dele. A Valeny AI agora funciona pelo navegador, com a mesma conta e senha."))
+        corpo.addView(texto("Depois de abrir, toque em Instalar, no alto da tela, para criar o atalho. Você já pode desinstalar este aplicativo."))
+        botao("Abrir a Valeny AI na web", true) { abrirWeb() }
+        link("Sou o administrador") { VetorialId.liberarEntrada(this); mostrarLogin() }
+    }
+
     // ------------------------------------------------------------------ confirmando
     private fun mostrarValidando(motivo: String) {
         limparTela()
@@ -194,6 +212,7 @@ class TravaActivity : Activity() {
             h.post {
                 ocupado = false
                 if (isFinishing) return@post
+                if (VetorialId.apkEncerrado(this)) { mostrarApkEncerrado(); return@post }
                 when (e) {
                     is Selo.Estado.Livre -> abrirApp()
                     is Selo.Estado.TesteAcabou -> mostrarBloqueio().also { if (manual) aviso("Ainda sem plano ativo.") }
