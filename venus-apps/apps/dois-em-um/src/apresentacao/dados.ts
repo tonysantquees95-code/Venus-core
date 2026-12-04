@@ -12,9 +12,9 @@ export type TipoNovidade = "novo" | "melhoria" | "correcao";
 export interface Novidade { id: number; data: string; tipo: TipoNovidade; titulo: string; texto: string }
 
 export const TOUR: PassoDoTour[] = [
-  { icone: "brilho", titulo: "Bem-vinda à Valeny AI", texto: "A assistente da sua loja: conversa com você, cuida do robô de atendimento e ajuda a vender.", como: ["Passe as telas para conhecer as funções.", "Você pode rever esta apresentação em Ajustes › Sobre a Valeny AI."] },
+  { icone: "brilho", titulo: "Bem-vinda à Valeny AI", texto: "A assistente da sua loja: conversa com você e ajuda a vender.", como: ["Passe as telas para conhecer as funções.", "Você pode rever esta apresentação em Ajustes › Sobre a Valeny AI."] },
   { icone: "conversas", titulo: "Chat", texto: "Peça o que precisar: preços, estoque, ideias de post, contas, lembretes. Dá para falar em voz alta ou digitar.", como: ["Toque no microfone para falar.", "As conversas ficam na gaveta à esquerda."] },
-  { icone: "respostas", titulo: "Robô de atendimento", texto: "O robô responde os clientes no WhatsApp Business com as informações da sua loja, e você acompanha tudo.", como: ["Ligue e desligue o robô na aba Robô.", "Você continua responsável pelo que a loja envia."] },
+  { icone: "respostas", titulo: "Respostas para clientes", texto: "Peça a resposta no chat, confira, copie e envie no WhatsApp. A resposta automática só volta com a API oficial.", como: ["Cole a pergunta do cliente no chat.", "Você continua responsável pelo que a loja envia."] },
   { icone: "loja", titulo: "Minha loja", texto: "Produtos, vendas, clientes, canais de venda e marketing num lugar só.", como: ["Conecte a sua loja, o Mercado Pago e a Meta em Ajustes.", "As chaves ficam guardadas no seu aparelho."] },
   { icone: "sacola", titulo: "Crie a sua loja", texto: "Ainda não tem loja? A Valeny AI te guia: nicho, nome, logo e cores. Quem já tem site só informa o endereço.", como: ["Aparece logo depois do login e dá para pular qualquer etapa.", "Refaça quando quiser em Minha loja › Identidade da loja."] },
   { icone: "agenda", titulo: "Agenda e site do seu negócio", texto: "Para quem atende com hora marcada, o cliente agenda por um link e a equipe vê a agenda no celular. E qualquer negócio pode criar o site em Criar meu site.", como: ["Em Minha loja › Agenda de serviços e Criar meu site.", "Os avisos de nova marcação chegam no celular, sem WhatsApp oficial."] },
@@ -84,6 +84,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 62, data: "2026-12-03", tipo: "novo", titulo: "Caixa na web e no computador", texto: "Venda no balcão pelo menu: escolha os produtos, receba em Pix, dinheiro ou cartão na maquininha e mande o recibo. O estoque baixa e a venda vai para o Vyntenial." },
   { id: 63, data: "2026-12-03", tipo: "melhoria", titulo: "Nome mais curto: Valeny AI", texto: "A Valenial AI agora se chama Valeny AI. Nada muda na conta, no plano nem nos dados, e a chamada continua \"Ei Valen\"." },
   { id: 64, data: "2026-12-04", tipo: "novo", titulo: "Botão Instalar no alto", texto: "Na web, toque em Instalar, no alto à direita, para criar o atalho da Valeny AI na tela inicial." },
+  { id: 65, data: "2026-12-04", tipo: "correcao", titulo: "WhatsApp: sem resposta automática", texto: "Por enquanto a Valeny AI não responde sozinha no WhatsApp: isso volta com a API oficial. Peça a resposta no chat, confira, copie e envie." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };
