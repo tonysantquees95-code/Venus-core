@@ -41,7 +41,7 @@ class FotoProvider : ContentProvider() {
         val arquivo = File(pasta(ctx), nome)
         val colunas = p?.filter { it == OpenableColumns.DISPLAY_NAME || it == OpenableColumns.SIZE }?.toTypedArray()
             ?.takeIf { it.isNotEmpty() } ?: arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE)
-        return MatrixCursor(colunas).apply { addRow(colunas.map { if (it == OpenableColumns.SIZE) arquivo.length() else nome }.toTypedArray()) }
+        return MatrixCursor(colunas).apply { addRow(colunas.map<String, Any> { if (it == OpenableColumns.SIZE) arquivo.length() else nome }.toTypedArray()) }
     }
     override fun insert(uri: Uri, values: ContentValues?): Uri? = null
     override fun delete(uri: Uri, s: String?, a: Array<out String>?) = 0
