@@ -1,4 +1,4 @@
-export type Tela = "chat" | "robo" | "empresa" | "caixa" | "tema" | "ajustes";
+export type Tela = "chat" | "empresa" | "caixa" | "tema" | "ajustes";
 
 export interface Mensagem {
   id: string;
@@ -7,19 +7,6 @@ export interface Mensagem {
   quando: number;
   /** Só nas respostas da IA: por onde veio e quanto demorou (ajuda a achar lentidão). */
   detalhe?: string;
-}
-
-export interface Automacao {
-  id: string;
-  nome: string;
-  descricao: string;
-  ativa: boolean;
-}
-
-export interface EventoRobo {
-  id: string;
-  texto: string;
-  quando: number;
 }
 
 export interface Conversa {

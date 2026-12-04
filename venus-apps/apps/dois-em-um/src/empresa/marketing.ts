@@ -116,7 +116,7 @@ export function lerStories(texto: string): StoryDoDia[] {
   });
 }
 
-// ---------------------------------------------------------------- respostas do Instagram (Robô)
+// ---------------------------------------------------------------- respostas do Instagram
 export interface ModeloDeResposta { id: string; atalho: string; pergunta: string; faq: boolean }
 /** Os mesmos 12 modelos do celular; "faq" = entram nas 4 perguntas frequentes do Direct. */
 export const MODELOS_DE_RESPOSTA: ModeloDeResposta[] = [

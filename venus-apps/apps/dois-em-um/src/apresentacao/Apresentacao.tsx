@@ -1,19 +1,21 @@
 import { useRef, useState } from "react";
 import { botaoPrimario, botaoSuave } from "../ajustes/Controles";
-import { aceitarTermos, marcarTourVisto, marcarVisto, PERMISSOES, ROTULO, TERMOS, TOUR, ultimoId, type Novidade } from "./dados";
+import { aceitarTermos, marcarTourVisto, marcarVisto, PERMISSOES, ROTULO, TERMOS, TOUR, tourVisto, ultimoId, type Novidade } from "./dados";
 import { IconeNomeado } from "../components/Icones";
 
 const BASE = "mx-auto flex min-h-0 w-full max-w-lg flex-1 flex-col px-5 pb-4 pt-6";
 
 /** Primeira abertura: tour → o que o app usa → termos a aceitar. */
-export function Apresentacao({ aoConcluir }: { aoConcluir: () => void }) {
-  const [fase, setFase] = useState<"tour" | "permissoes" | "termos">("tour");
+export function Apresentacao({ aoConcluir }: { aoConcluir: (primeiraVez: boolean) => void }) {
+  // quem já viu o tour e voltou só porque os termos mudaram vai direto aos termos
+  const [primeiraVez] = useState(() => !tourVisto());
+  const [fase, setFase] = useState<"tour" | "permissoes" | "termos">(primeiraVez ? "tour" : "termos");
   return (
     <div className="fixed inset-0 z-50 flex flex-col" style={{ background: "var(--color-fundo)" }}>
       <div className={BASE}>
         {fase === "tour" && <Tour aoTerminar={() => setFase("permissoes")} />}
         {fase === "permissoes" && <Permissoes aoVoltar={() => setFase("tour")} aoContinuar={() => setFase("termos")} />}
-        {fase === "termos" && <Termos aoVoltar={() => setFase("permissoes")} aoAceitar={() => { aceitarTermos(); marcarTourVisto(); marcarVisto(ultimoId()); aoConcluir(); }} />}
+        {fase === "termos" && <Termos aoVoltar={() => setFase("permissoes")} aoAceitar={() => { aceitarTermos(); marcarTourVisto(); if (primeiraVez) marcarVisto(ultimoId()); aoConcluir(primeiraVez); }} />}
       </div>
     </div>
   );

@@ -91,7 +91,7 @@ export function ChatPanel({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
         ))}
         {mensagens.length === 0 && (
           <li className="m-auto flex max-w-xs flex-col items-center gap-4 text-center text-suave">
-            <p className="text-sm">Oi! Eu sou a Valeny AI. Esta é uma conversa nova: pergunte o que quiser ou peça para o Robô trabalhar por você.</p>
+            <p className="text-sm">Oi! Eu sou a Valeny AI. Esta é uma conversa nova: pergunte o que quiser.</p>
           </li>
         )}
         {enviando && <li className="self-start text-sm text-suave">Valeny AI está digitando…</li>}

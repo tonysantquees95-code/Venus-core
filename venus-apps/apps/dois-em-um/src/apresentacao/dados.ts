@@ -2,7 +2,7 @@
 // REGRA: toda mudança que altere o que o app faz ou como se usa ganha uma linha em NOVIDADES, com id = o maior id + 1
 // (e a mesma linha em `app/src/main/java/com/tonimarques/sextafeira/Novidades.kt`, para o Android).
 // Mudou o texto dos termos: suba VERSAO_DOS_TERMOS e a pessoa aceita de novo.
-export const VERSAO_DOS_TERMOS = 1;
+export const VERSAO_DOS_TERMOS = 2;
 const CHAVE_TERMOS = "venus.termos";
 const CHAVE_TOUR = "venus.tour";
 const CHAVE_NOVIDADES = "venus.novidades.vistas";
@@ -33,7 +33,7 @@ export const TERMOS: { titulo: string; texto: string }[] = [
   { titulo: "1. O que é", texto: "A Valeny AI está em teste (beta): uma versão em desenvolvimento, oferecida a lojistas convidados para testar e dar sugestões. Pode ter falhas, mudar e ficar fora do ar." },
   { titulo: "2. Suas chaves e contas", texto: "A Valeny AI funciona com as suas próprias chaves e contas: inteligência artificial, cobrança (Mercado Pago, InfinitePay) e Meta (Instagram, WhatsApp). Os limites, as regras e as eventuais tarifas dessas empresas valem para você." },
   { titulo: "3. Seus dados", texto: "Produtos, vendas, clientes e conversas ficam guardados no seu aparelho, e as chaves ficam cifradas. Para entender e responder, a Valeny AI envia o texto necessário aos serviços de inteligência artificial que você configurou. Nada é vendido nem compartilhado para outros fins." },
-  { titulo: "4. Robô e mensagens", texto: "O robô responde em nome da sua loja com as informações que você cadastrou. Você continua responsável pelo que a sua loja envia aos clientes." },
+  { titulo: "4. Mensagens aos clientes", texto: "A Valeny AI sugere respostas com as informações que você cadastrou. Quem envia é você, e você continua responsável pelo que a sua loja envia aos clientes." },
   { titulo: "5. Confira antes de confirmar", texto: "Podem acontecer respostas erradas. Confira preços, estoque, cobranças e publicações antes de confirmar. A Valeny AI é oferecida como está, sem garantias." },
   { titulo: "6. Atualizações e saída", texto: "A Valeny AI se atualiza pelo canal oficial; recursos podem mudar, melhorar ou sair. Você pode parar de usar quando quiser. Suas contas nas outras empresas continuam suas." },
   { titulo: "7. Mudanças e contato", texto: "Estes termos podem mudar: quando mudarem, a Valeny AI pede que você aceite de novo. Dúvidas e sugestões: fale com Toni Marques, pelo mesmo contato do convite." },
@@ -85,6 +85,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 63, data: "2026-12-03", tipo: "melhoria", titulo: "Nome mais curto: Valeny AI", texto: "A Valenial AI agora se chama Valeny AI. Nada muda na conta, no plano nem nos dados, e a chamada continua \"Ei Valen\"." },
   { id: 64, data: "2026-12-04", tipo: "novo", titulo: "Botão Instalar no alto", texto: "Na web, toque em Instalar, no alto à direita, para criar o atalho da Valeny AI na tela inicial." },
   { id: 65, data: "2026-12-04", tipo: "correcao", titulo: "WhatsApp: sem resposta automática", texto: "Por enquanto a Valeny AI não responde sozinha no WhatsApp: isso volta com a API oficial. Peça a resposta no chat, confira, copie e envie." },
+  { id: 66, data: "2026-12-04", tipo: "melhoria", titulo: "Menu mais simples", texto: "A tela do Robô saiu do menu: não há resposta automática por enquanto. Os termos de uso foram ajustados." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

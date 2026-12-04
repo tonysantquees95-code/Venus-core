@@ -379,7 +379,7 @@ export function RespostasDoInstagram() {
   const todas = async () => { for (const m of modelosDaLoja(empresa)) if (!salvas[m.id]?.editada) await gerar(m.id); };
   return (
     <>
-      <Titulo titulo="Respostas do Instagram (Robô)" descricao="Respostas prontas para colar nas “Perguntas frequentes” (até 4) e nas “Respostas salvas” do Direct do Instagram." />
+      <Titulo titulo="Respostas do Instagram" descricao="Respostas prontas para colar nas “Perguntas frequentes” (até 4) e nas “Respostas salvas” do Direct do Instagram." />
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <button className={botaoPrimario} disabled={fazendo !== null} onClick={() => void todas()}>{fazendo ? "Escrevendo…" : "Gerar todas"}</button>
         <Erro texto={erro} />

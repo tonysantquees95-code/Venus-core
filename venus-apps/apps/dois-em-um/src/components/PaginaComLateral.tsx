@@ -23,7 +23,7 @@ interface Props {
 }
 
 /**
- * Página com uma segunda barra lateral, ao lado da barra principal (Chat, Robô, Empresa, Tema, Ajustes):
+ * Página com uma segunda barra lateral, ao lado da barra principal (Chat, Empresa, Tema, Ajustes):
  * escolhe-se a seção e ela ocupa a tela inteira. Em tela estreita a barra vira abas no alto.
  */
 export function PaginaComLateral({ titulo, itens, atual, aoEscolher, topo, rodape, children, abrirDireto }: Props) {

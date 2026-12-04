@@ -25,6 +25,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-04 | Tela "Valen Robô" removida da web/computador; termos versão 2 | `App.tsx`, `SidebarDrawer.tsx`, `apresentacao/dados.ts` |
 | 2026-12-04 | Web não oferece mais resposta automática no WhatsApp (só com a API oficial) | `apresentacao/dados.ts`, `hooks/useRobo.ts` |
 | 2026-12-04 | APK Android só para o administrador (servidor recusa e desconecta as outras contas); botão Instalar na web | `VetorialId.kt`, `TravaActivity.kt`, `components/BotaoInstalar.tsx`, servidor `id/conta.js` |
 | 2026-12-03 | Valenial AI passou a se chamar Valeny AI ("Ei Valen" continua) | apps e web |
