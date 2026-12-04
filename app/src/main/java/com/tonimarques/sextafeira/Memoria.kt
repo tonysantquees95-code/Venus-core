@@ -86,7 +86,7 @@ class Memoria(contexto: Context) : SQLiteOpenHelper(contexto, "sexta.db", null, 
                 }
                 if (titulo.isBlank() && doUsuario) {
                     titulo = BuscaDeConversas.tituloProvisorio(textos[id].orEmpty())
-                    db.execSQL("UPDATE conversas SET titulo = ? WHERE id = ?", arrayOf(titulo, conversa))
+                    db.execSQL("UPDATE conversas SET titulo = ? WHERE id = ?", arrayOf<Any>(titulo, conversa))
                 }
                 db.execSQL("UPDATE mensagens SET conversa = ? WHERE id = ?", arrayOf(conversa, id))
                 db.execSQL("UPDATE conversas SET ultimo = ? WHERE id = ?", arrayOf(quando, conversa))
@@ -170,7 +170,7 @@ class Memoria(contexto: Context) : SQLiteOpenHelper(contexto, "sexta.db", null, 
         if (doUsuario && !texto.startsWith("Fontes: ")) {
             writableDatabase.execSQL(
                 "UPDATE conversas SET titulo = ? WHERE id = ? AND (titulo IS NULL OR titulo = '')",
-                arrayOf(BuscaDeConversas.tituloProvisorio(texto), conversa),
+                arrayOf<Any>(BuscaDeConversas.tituloProvisorio(texto), conversa),
             )
         }
     }
@@ -236,7 +236,7 @@ class Memoria(contexto: Context) : SQLiteOpenHelper(contexto, "sexta.db", null, 
     }
 
     fun definirResumo(id: Long, titulo: String, resumo: String) {
-        writableDatabase.execSQL("UPDATE conversas SET titulo = ?, resumo = ? WHERE id = ?", arrayOf(titulo, resumo, id))
+        writableDatabase.execSQL("UPDATE conversas SET titulo = ?, resumo = ? WHERE id = ?", arrayOf<Any>(titulo, resumo, id))
     }
 
     /** Conversas já encerradas, com pelo menos 4 mensagens, que a IA ainda não resumiu. */
