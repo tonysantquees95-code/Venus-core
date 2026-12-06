@@ -19,7 +19,7 @@
     "@venus/nucleo": "*"
   },
   "devDependencies": {
-    "@capacitor/assets": "^3.0.5",
+    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^7.4.0",
     "@venus/build-config": "*",
     "typescript": "^5.7.0",
