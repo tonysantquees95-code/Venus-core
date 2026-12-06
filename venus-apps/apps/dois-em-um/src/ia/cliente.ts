@@ -52,7 +52,7 @@ async function pelaRota(sistema: string | undefined, mensagens: MensagemIA[]): P
 const seg = (ms: number) => `${(ms / 1000).toFixed(1).replace(".", ",")}s`;
 const motivo = (e: unknown) => (e instanceof DOMException && (e.name === "TimeoutError" || e.name === "AbortError") ? "tempo esgotado" : e instanceof Error ? e.message.slice(0, 40) : "erro");
 
-/** Pergunta à Mayvis AI. Logado: pela IA da conta (a do celular); se falhar (ou sem conta), pela rota pública. */
+/** Pergunta à May. Logado: pela IA da conta (a do celular); se falhar (ou sem conta), pela rota pública. */
 export async function perguntarIA(sistema: string | undefined, mensagens: MensagemIA[]): Promise<string> {
   return (await perguntarIAcomDetalhe(sistema, mensagens)).texto;
 }
@@ -75,6 +75,6 @@ export async function perguntarIAcomDetalhe(sistema: string | undefined, mensage
     return { texto, detalhe: passos.join(" → ") };
   } catch (e) {
     const detalhe = e instanceof Error ? e.message : "";
-    throw new Error(/rota:(401|403)/.test(detalhe) ? "Entre com o seu Vetorial ID (em Ajustes) para a Mayvis AI responder." : navigator.onLine === false ? "Sem internet." : `Não consegui falar com o servidor agora${detalhe ? ` (${detalhe})` : ""}. Tente de novo em instantes.`);
+    throw new Error(/rota:(401|403)/.test(detalhe) ? "Entre com o seu Vetorial ID (em Ajustes) para a May responder." : navigator.onLine === false ? "Sem internet." : `Não consegui falar com o servidor agora${detalhe ? ` (${detalhe})` : ""}. Tente de novo em instantes.`);
   }
 }

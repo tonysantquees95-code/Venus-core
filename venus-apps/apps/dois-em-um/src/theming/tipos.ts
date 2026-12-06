@@ -20,7 +20,7 @@ export interface Tema {
   orbe: OrbeId;
   icones: PacoteIconesId;
   cores: Cores;
-  /** Paleta "Automática": o orbe muda de cor devagar, nos tons da Mayvis AI (como no celular). */
+  /** Paleta "Automática": o orbe muda de cor devagar, nos tons da May (como no celular). */
   auto: boolean;
 }
 

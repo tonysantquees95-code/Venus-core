@@ -29,7 +29,7 @@ export function ChatPanel({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
   const [texto, setTexto] = useState("");
   const fim = useRef<HTMLDivElement>(null);
   const tamanhoDoOrbe = useTamanhoDoOrbe();
-  // falou: o que foi entendido vai direto para a Mayvis AI, como no celular
+  // falou: o que foi entendido vai direto para a May, como no celular
   const voz = useVoz((t) => void enviar(t, true));
 
   const estadoOrbe = voz.estado === "gravando" ? "ouvindo" : enviando || voz.estado === "transcrevendo" ? "pensando" : "ocioso";
@@ -103,7 +103,7 @@ export function ChatPanel({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
         <input
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
-          placeholder="Escreva para a Mayvis AI…"
+          placeholder="Escreva para a May…"
           className="min-w-0 flex-1 rounded-full border border-borda bg-painel px-4 py-2.5 text-sm outline-none focus:border-venus"
         />
         <button
@@ -112,7 +112,7 @@ export function ChatPanel({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
           disabled={enviando || voz.estado === "transcrevendo"}
           aria-label={voz.estado === "gravando" ? "Parar de gravar e enviar" : "Falar com a Mayvis AI"}
           aria-pressed={voz.estado === "gravando"}
-          title={voz.estado === "gravando" ? "Gravando… toque para enviar" : voz.estado === "transcrevendo" ? "Entendendo o que você disse…" : "Falar com a Mayvis AI"}
+          title={voz.estado === "gravando" ? "Gravando… toque para enviar" : voz.estado === "transcrevendo" ? "Entendendo o que você disse…" : "Falar com a May"}
           className={`grid size-11 place-items-center rounded-full border border-borda transition active:scale-95 disabled:opacity-40
             ${voz.estado === "gravando" ? "animate-pulse bg-rose-500 text-white" : "bg-painel text-suave hover:text-texto"}`}
         >

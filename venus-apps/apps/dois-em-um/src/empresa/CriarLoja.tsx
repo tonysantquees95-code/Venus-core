@@ -85,7 +85,7 @@ function GaleriaDeLogos({ empresa, aoMudar, aoErro }: { empresa: Empresa; aoMuda
           </button>
         ))}
       </div>
-      <p className="mt-2 text-xs text-suave">Prefere o seu próprio logo? Use “Escolher o logo” acima: a Mayvis AI passa a usar a imagem que você enviar.</p>
+      <p className="mt-2 text-xs text-suave">Prefere o seu próprio logo? Use “Escolher o logo” acima: a May passa a usar a imagem que você enviar.</p>
     </div>
   );
 }
@@ -149,7 +149,7 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
     if (passo === "cores" && !empresa.cor) { const [cor, corApoio] = paletasDoNicho(empresa.ramo)[0]!; salvar({ cor, corApoio }); }
   }, [passo, empresa.cor, empresa.ramo, salvar]);
 
-  // quem criou o site em /criar/ antes de baixar: a Mayvis AI reconhece e oferece usar os dados
+  // quem criou o site em /criar/ antes de baixar: a May reconhece e oferece usar os dados
   useEffect(() => {
     if (!sessao || empresa.loja) return;
     let vivo = true;
@@ -202,11 +202,11 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
         {passo === "como" && (
           <>
             <h1 className="text-2xl font-black">Vamos configurar a sua loja</h1>
-            <p className="mt-1 text-suave">Como você vende hoje? Assim a Mayvis AI já começa sabendo do seu negócio. Dá para mudar depois.</p>
+            <p className="mt-1 text-suave">Como você vende hoje? Assim a May já começa sabendo do seu negócio. Dá para mudar depois.</p>
             {achado && (
               <div className="mt-5 rounded-2xl border border-venus bg-painel p-4">
                 <p className="font-bold">Encontrei o site que você criou</p>
-                <p className="mt-1 text-sm text-suave">{achado.nome}. Quer usar esses dados na Mayvis AI?</p>
+                <p className="mt-1 text-sm text-suave">{achado.nome}. Quer usar esses dados na May?</p>
                 <button type="button" className={`${botaoPrimario} mt-3 w-full`}
                   onClick={() => { setTrilha("loja"); salvar({ modo: "interno", loja: achado.nome, ...(achado.link ? { site: achado.link } : {}) }); setPasso("nome"); }}>Usar o meu site</button>
               </div>
@@ -214,7 +214,7 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
             <div className="mt-5 flex flex-col gap-3">
               {([
                 ["site", "Tenho loja com site", "Nuvemshop, Mercado Livre ou site próprio. A Mayvis AI lê produtos, estoque e pedidos."],
-                ["interno", "Vendo sem site", "WhatsApp, Instagram e Facebook. Produtos, fotos e estoque ficam aqui na Mayvis AI."],
+                ["interno", "Vendo sem site", "WhatsApp, Instagram e Facebook. Produtos, fotos e estoque ficam aqui na May."],
                 ["nova", "Ainda não tenho loja", "Eu te ajudo a montar: nicho, nome, logo e cores. Leva poucos minutos."]
               ] as const).map(([id, titulo, sub]) => (
                 <button key={id} type="button" className="rounded-2xl border border-borda bg-painel p-4 text-left transition hover:border-venus active:scale-[0.99]"
@@ -258,7 +258,7 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
         {passo === "nome" && (
           <>
             <h1 className="text-2xl font-black">{trilha === "site" ? "Conte um pouco sobre você" : "Como se chama a sua loja?"}</h1>
-            <p className="mt-1 text-suave">É o nome que aparece para os clientes e nas respostas da Mayvis AI.</p>
+            <p className="mt-1 text-suave">É o nome que aparece para os clientes e nas respostas da May.</p>
             <div className="mt-5 grid gap-3">
               <label className="flex flex-col gap-1 text-sm"><span className="text-suave">Nome da loja</span>
                 <input className={campo} maxLength={120} value={empresa.loja} onChange={(e) => salvar({ loja: e.target.value })} /></label>
@@ -307,7 +307,7 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
               {trilha === "site" && <button type="button" className={botaoPrimario} onClick={() => concluir("canais")}>Ligar a minha loja</button>}
               <button type="button" className={botaoSuave} onClick={() => concluir("regras")}>Cadastrar as regras de venda</button>
               {trilha === "site" && <button type="button" className={botaoSuave} onClick={() => setPasso("cores")}>Criar logo e cores agora</button>}
-              <button type="button" className="py-2 text-sm text-suave underline" onClick={() => concluir()}>Começar a conversar com a Mayvis AI</button>
+              <button type="button" className="py-2 text-sm text-suave underline" onClick={() => concluir()}>Começar a conversar com a May</button>
             </div>
           </>
         )}

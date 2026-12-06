@@ -254,7 +254,7 @@ export function useId(): Ctx {
 
 /**
  * SÓ para a demonstração do site (build com VITE_DEMO=1, que o build normal nunca usa): uma conta de mentira, sem servidor,
- * para a Mayvis AI de verdade abrir dentro do celular da página inicial. O app publicado continua exigindo o selo de licença assinado.
+ * para a May de verdade abrir dentro do celular da página inicial. O app publicado continua exigindo o selo de licença assinado.
  */
 /** Na demonstração não há servidor: toda chamada de conta responde "indisponível" em vez de quebrar a tela. */
 const apiDaDemo = new Proxy({}, { get: () => () => Promise.reject(new Error("Indisponível na demonstração.")) }) as ApiId;

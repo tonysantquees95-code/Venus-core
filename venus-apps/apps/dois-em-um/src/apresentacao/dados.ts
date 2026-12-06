@@ -1,4 +1,4 @@
-// Primeira abertura (tour → permissões explicadas → termos) e "O que há de novo" da Mayvis AI no Windows e na web.
+// Primeira abertura (tour → permissões explicadas → termos) e "O que há de novo" da May no Windows e na web.
 // REGRA: toda mudança que altere o que o app faz ou como se usa ganha uma linha em NOVIDADES, com id = o maior id + 1
 // (e a mesma linha em `app/src/main/java/com/tonimarques/sextafeira/Novidades.kt`, para o Android).
 // Mudou o texto dos termos: suba VERSAO_DOS_TERMOS e a pessoa aceita de novo.

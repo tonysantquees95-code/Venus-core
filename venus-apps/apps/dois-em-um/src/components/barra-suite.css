@@ -44,5 +44,5 @@
 .barra-fixa { position: sticky; top: 8px; height: calc(100dvh - 16px); margin: 8px 0 8px 8px; }
 .barra-gaveta { position: absolute; left: 8px; top: calc(env(safe-area-inset-top) + 8px); bottom: calc(env(safe-area-inset-bottom) + 8px); max-width: calc(100vw - 16px); }
 .barra-gaveta .barra-menu { width: min(226px, calc(100vw - 92px)); }
-/* cores do tema da Mayvis AI */
+/* cores do tema da May */
 :root { --color-neon: var(--color-venus); --color-magenta: var(--color-robo); }

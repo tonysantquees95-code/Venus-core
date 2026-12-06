@@ -32,7 +32,7 @@ const ESFERA: number[][] = (() => {
 const rgba = (c: RGB, a: number) => `rgba(${c.r},${c.g},${c.b},${Math.max(0, Math.min(1, a))})`;
 
 /**
- * Orbe da Mayvis AI: porte fiel do Orbe.kt do celular (esfera de partículas com constelações,
+ * Orbe da May: porte fiel do Orbe.kt do celular (esfera de partículas com constelações,
  * brilho, núcleo e reflexo de vidro), com os mesmos cinco movimentos e quatro estados.
  */
 export function HolographicOrb({ variante, tamanho = 48, className = "", estado = "ocioso", nivelVoz = 0 }: Props) {

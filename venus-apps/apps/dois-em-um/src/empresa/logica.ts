@@ -13,7 +13,7 @@ export interface Empresa {
   logo: string;
   cor: string;
   corApoio: string;
-  /** Como vende: com site, sem site (catálogo na Mayvis AI) ou ainda não decidiu. */
+  /** Como vende: com site, sem site (catálogo na May) ou ainda não decidiu. */
   modo: "" | "site" | "interno";
   /** Regras de venda (pagamento, frete, trocas…): cadastradas no celular e guardadas aqui sem perder nada. */
   regras: Record<string, any> | null;
@@ -101,7 +101,7 @@ export function regrasEmLinhas(r: Record<string, any> | null): string[] {
   return l;
 }
 
-/** Texto que acompanha cada conversa para a Mayvis AI saber de quem está falando. Vazio se não há cadastro. */
+/** Texto que acompanha cada conversa para a May saber de quem está falando. Vazio se não há cadastro. */
 export function contextoDaEmpresa(e: Empresa): string {
   if (!empresaPreenchida(e)) return "";
   const linhas = [

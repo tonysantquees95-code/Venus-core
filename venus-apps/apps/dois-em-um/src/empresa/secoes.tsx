@@ -145,7 +145,7 @@ export function PrimeirosPassos({ aoIr }: { aoIr: (id: string) => void }) {
   const feitos = passos.filter((p) => p.feito).length;
   return (
     <>
-      <Titulo titulo="Primeiros passos" descricao="A lista do que configurar para a Mayvis AI funcionar com a sua loja." />
+      <Titulo titulo="Primeiros passos" descricao="A lista do que configurar para a May funcionar com a sua loja." />
       <Cartao id="empresa-passos" titulo={`${feitos} de ${passos.length} prontos`}>
         <ul className="space-y-2">
           {passos.map((p) => (
@@ -177,7 +177,7 @@ export function Historico() {
   const conversa = achadas.find((c) => c.id === aberta) ?? null;
   return (
     <>
-      <Titulo titulo="Histórico de conversas" descricao="Tudo o que você e a loja conversaram com a Mayvis AI neste computador. Procure por assunto e continue de onde parou." />
+      <Titulo titulo="Histórico de conversas" descricao="Tudo o que você e a loja conversaram com a May neste computador. Procure por assunto e continue de onde parou." />
       <div className="mb-4 flex flex-wrap gap-2">
         <input type="search" className={`${campo} max-w-md flex-1`} placeholder="Buscar em todas as conversas…" aria-label="Buscar nas conversas" value={termo} onChange={(e) => { setTermo(e.target.value); setAberta(null); }} />
         {historico.length > 0 && (confirmar === "tudo"
@@ -186,7 +186,7 @@ export function Historico() {
       </div>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,360px)_1fr]">
         <ul className="flex flex-col gap-2" aria-label="Conversas">
-          {achadas.length === 0 && <Vazio>{termo ? `Nada encontrado para “${termo}”.` : "Ainda não há conversas. Fale com a Mayvis AI no Chat."}</Vazio>}
+          {achadas.length === 0 && <Vazio>{termo ? `Nada encontrado para “${termo}”.` : "Ainda não há conversas. Fale com a May no Chat."}</Vazio>}
           {achadas.map((c) => {
             const r = resumirConversa(c);
             return (
@@ -242,7 +242,7 @@ export function IdeiasDePost() {
   });
   return (
     <>
-      <Titulo titulo="Ideias de post" descricao="Sugestões da Mayvis AI para as próximas semanas, prontas para copiar e postar." />
+      <Titulo titulo="Ideias de post" descricao="Sugestões da May para as próximas semanas, prontas para copiar e postar." />
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <button className={botaoPrimario} disabled={g.ocupado} onClick={async () => { const n = await gerar(6, []); if (n) setIdeias(n); }}>{g.ocupado ? "Criando…" : ideias.length ? "Gerar todas de novo" : "Gerar ideias agora"}</button>
         {ideias.length > 0 && <button className={botaoSuave} disabled={g.ocupado} onClick={async () => { const n = await gerar(3, []); if (n) mk.juntarIdeias(n); }}>Mais 3 ideias</button>}

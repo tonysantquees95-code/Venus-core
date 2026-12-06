@@ -1,4 +1,4 @@
-// Configuração da voz da Mayvis AI: lógica pura (testável sem navegador). Espelha o que o app Android já oferece.
+// Configuração da voz da May: lógica pura (testável sem navegador). Espelha o que o app Android já oferece.
 
 export interface VozNeuralOpcao { id: string; nome: string; descricao: string }
 export const VOZES_NEURAIS: VozNeuralOpcao[] = [

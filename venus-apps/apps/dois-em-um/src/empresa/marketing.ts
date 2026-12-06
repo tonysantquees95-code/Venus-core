@@ -230,7 +230,7 @@ export function docDeIdeias(l: IdeiaDePost[]) {
   return { itens: l.map(({ id: _id, ...resto }) => resto) };
 }
 
-/** Resumo curto do que já existe nas publicações (celular e computador), para a Mayvis AI responder "como está o Instagram?". */
+/** Resumo curto do que já existe nas publicações (celular e computador), para a May responder "como está o Instagram?". */
 export function contextoDeMarketing(ideias: IdeiaDePost[], posts: PostProgramado[], stories: StoriesDoCelular | null, agora = Date.now(), resumoInstagram = ""): string {
   const vivas = ideias.filter((i) => !i.removida);
   const futuros = posts.filter((p) => p.quando > agora).sort((a, b) => a.quando - b.quando).slice(0, 8);

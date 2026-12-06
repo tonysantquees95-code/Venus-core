@@ -3,7 +3,7 @@ import { botaoPrimario, botaoSuave } from "../ajustes/Controles";
 import { CHAVE_DISPENSADO, mostrarTutorialIOS, navegadorIOS, PASSOS_IOS } from "./logica";
 import { IconeNomeado } from "../components/Icones";
 
-/** No iPhone, explica passo a passo como instalar a Mayvis AI na Tela de Início (só aparece fora do app instalado). */
+/** No iPhone, explica passo a passo como instalar a May na Tela de Início (só aparece fora do app instalado). */
 export function InstalarIOS() {
   const [aberto, setAberto] = useState(false);
   const [passo, setPasso] = useState(0);

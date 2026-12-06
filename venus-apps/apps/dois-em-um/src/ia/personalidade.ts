@@ -1,5 +1,5 @@
 /**
- * Como a Mayvis AI conversa (mesmas regras do celular, em Marca.kt).
+ * Como a May conversa (mesmas regras do celular, em Marca.kt).
  * Vai sempre na frente das instruções da conversa: sem isso, no Windows a IA respondia como um robô qualquer.
  */
 import { ehAdmin } from "../id/admin.ts";

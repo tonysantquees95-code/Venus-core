@@ -13,7 +13,7 @@ export const CATEGORIAS: { id: Categoria; nome: string }[] = [
 
 export type ModoDeUso = "conversacional" | "orbe" | "bolha" | "silencioso";
 export const MODOS: { id: ModoDeUso; nome: string; descricao: string }[] = [
-  { id: "conversacional", nome: "Conversa direta", descricao: "Chat tradicional: você escreve, a Mayvis AI responde por texto." },
+  { id: "conversacional", nome: "Conversa direta", descricao: "Chat tradicional: você escreve, a May responde por texto." },
   { id: "orbe", nome: "Orbe por voz", descricao: "Chame pelo nome ou toque no orbe. Escuta contínua ou só quando chamada." },
   { id: "bolha", nome: "Bolha flutuante", descricao: "Uma bolinha sobre os outros apps, sem ocupar a tela." },
   { id: "silencioso", nome: "Silencioso", descricao: "Só automações, webhooks e alertas da loja, sem abrir o chat." }

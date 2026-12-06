@@ -56,7 +56,7 @@ function Atualizacoes() {
     setEstado((e) => r.ok ? (r.pronta ? { ...e, ocupado: false, pronta: true, pct: 100, texto: "Pronta para instalar." } : { ...e, ocupado: false, pct: null, texto: "Abri o download no navegador." }) : { ...e, ocupado: false, pct: null, texto: r.erro ?? "Não consegui baixar." });
   };
   const instalar = async () => {
-    setEstado((e) => ({ ...e, ocupado: true, texto: "Atualizando… a Mayvis AI abre de novo em instantes." }));
+    setEstado((e) => ({ ...e, ocupado: true, texto: "Atualizando… a May abre de novo em instantes." }));
     const r = await ponte.instalarAtualizacao();
     if (!r.ok) setEstado((e) => ({ ...e, ocupado: false, texto: r.erro ?? "Não consegui atualizar." }));
   };
@@ -158,7 +158,7 @@ export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?:
 
           <Titulo cat="voz" />
           {mostra("voz", "voz") && <Cartao id="voz" titulo="Voz da Mayvis AI" descricao="Escolha a voz, a velocidade e o tom, como no celular."><CartaoVoz /></Cartao>}
-          {mostra("falarRespostas", "voz") && <Chave id="falarRespostas" titulo="Responder em voz alta" descricao="Lê em voz alta o que a Mayvis AI responde." ligado={prefs.falarRespostas} aoMudar={(v) => definir("falarRespostas", v)} />}
+          {mostra("falarRespostas", "voz") && <Chave id="falarRespostas" titulo="Responder em voz alta" descricao="Lê em voz alta o que a May responde." ligado={prefs.falarRespostas} aoMudar={(v) => definir("falarRespostas", v)} />}
 
           <Titulo cat="loja" />
           {mostra("cadastroLoja", "loja") && (
@@ -173,14 +173,14 @@ export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?:
               <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-300">
                 <li><b>Seu:</b> a chave de pagamento (Mercado Pago ou InfinitePay). Sem ela, link de cobrança, Pix e conferência automática de pagamento não funcionam. Cada lojista usa a sua, e o dinheiro cai direto na sua conta.</li>
                 <li><b>Seu:</b> os dados da empresa, o nicho, as formas de pagamento aceitas e as lojas conectadas (Nuvemshop, Mercado Livre, site). Cada conta tem os seus, separados dos de outros lojistas.</li>
-                <li><b>Sem site?</b> Cadastre a loja direto na Mayvis AI: ela cria o catálogo e os links de cobrança para você.</li>
+                <li><b>Sem site?</b> Cadastre a loja direto na May: ela cria o catálogo e os links de cobrança para você.</li>
                 <li><b>Da Vetorial Tech:</b> a inteligência artificial, a sincronização e o login unificado. Não precisa de chave de IA.</li>
                 <li>Entre com qualquer e-mail, pessoal ou da empresa: ele vira o seu login Vetorial ID em todos os apps.</li>
               </ul>
             </Cartao>
           )}
           {mostra("alertasDaLoja", "loja") && <Chave id="alertasDaLoja" titulo="Alertas da loja" descricao="Pedido novo, estoque baixo e pagamentos." ligado={prefs.alertasDaLoja} aoMudar={(v) => definir("alertasDaLoja", v)} />}
-          {mostra("painelDoDia", "loja") && <Chave id="painelDoDia" titulo="Painel do dia" descricao="Uma vez por dia, ao abrir a Mayvis AI, aparece um resumo curto no chat: a loja e uma dica." ligado={prefs.painelDoDia} aoMudar={(v) => definir("painelDoDia", v)} />}
+          {mostra("painelDoDia", "loja") && <Chave id="painelDoDia" titulo="Painel do dia" descricao="Uma vez por dia, ao abrir a May, aparece um resumo curto no chat: a loja e uma dica." ligado={prefs.painelDoDia} aoMudar={(v) => definir("painelDoDia", v)} />}
 
           <Titulo cat="aparencia" />
           {mostra("tema", "aparencia") && (
