@@ -13,7 +13,7 @@ export const CATEGORIAS: { id: Categoria; nome: string }[] = [
 
 export type ModoDeUso = "conversacional" | "orbe" | "bolha" | "silencioso";
 export const MODOS: { id: ModoDeUso; nome: string; descricao: string }[] = [
-  { id: "conversacional", nome: "Conversa direta", descricao: "Chat tradicional: você escreve, a Valeny AI responde por texto." },
+  { id: "conversacional", nome: "Conversa direta", descricao: "Chat tradicional: você escreve, a Mayvis AI responde por texto." },
   { id: "orbe", nome: "Orbe por voz", descricao: "Chame pelo nome ou toque no orbe. Escuta contínua ou só quando chamada." },
   { id: "bolha", nome: "Bolha flutuante", descricao: "Uma bolinha sobre os outros apps, sem ocupar a tela." },
   { id: "silencioso", nome: "Silencioso", descricao: "Só automações, webhooks e alertas da loja, sem abrir o chat." }
@@ -64,19 +64,19 @@ export const CATALOGO: ItemDeAjuste[] = [
   { id: "licenca", categoria: "conta", titulo: "Planos e pagamento", descricao: "Teste grátis, validade e renovação da licença.", palavras: ["plano", "licenca", "assinatura", "pagamento", "renovar", "teste"] },
   { id: "dispositivos", categoria: "conta", titulo: "Meus dispositivos", descricao: "Até 3 aparelhos vinculados, 2 em uso ao mesmo tempo. Encerre sessões à distância.", palavras: ["dispositivo", "aparelho", "sessao", "encerrar", "celular", "windows", "iphone"] },
   { id: "sobre", categoria: "conta", titulo: "Aprender, novidades e feedback", descricao: "Guia, termos, o que há de novo e envio de erros.", palavras: ["ajuda", "aprender", "guia", "novidade", "termos", "feedback", "erro", "sobre"] },
-  { id: "voz", categoria: "voz", titulo: "Voz da Valeny AI", descricao: "Escolher a voz, a velocidade e o tom; voz neural da Microsoft.", palavras: ["voz", "tom", "velocidade", "falar", "neural", "azure", "francisca", "audio", "grave", "agudo"] },
-  { id: "falarRespostas", categoria: "voz", titulo: "Responder em voz alta", descricao: "Lê em voz alta o que a Valeny AI responde.", palavras: ["falar", "voz", "audio", "som", "leitura"] },
+  { id: "voz", categoria: "voz", titulo: "Voz da Mayvis AI", descricao: "Escolher a voz, a velocidade e o tom; voz neural da Microsoft.", palavras: ["voz", "tom", "velocidade", "falar", "neural", "azure", "francisca", "audio", "grave", "agudo"] },
+  { id: "falarRespostas", categoria: "voz", titulo: "Responder em voz alta", descricao: "Lê em voz alta o que a Mayvis AI responde.", palavras: ["falar", "voz", "audio", "som", "leitura"] },
   { id: "cadastroLoja", categoria: "loja", titulo: "Cadastro guiado", descricao: "Passo a passo para criar a loja: nicho, nome, logo e cores. Dá para pular o que quiser.", palavras: ["loja", "criar", "logo", "cores", "nicho", "cadastro", "identidade", "primeiro acesso"] },
   { id: "canais", categoria: "loja", titulo: "Canais de venda", descricao: "Nuvemshop, Mercado Livre e site próprio (até 3) são conectados em Minha loja › Canais de venda.", palavras: ["nuvemshop", "mercado livre", "site", "canal", "loja", "ecommerce", "estoque"] },
   { id: "pagamentos", categoria: "loja", titulo: "Pagamentos e chaves do lojista", descricao: "Cada lojista usa a própria conta de pagamento (Mercado Pago ou InfinitePay). A inteligência artificial é da Vetorial Tech.", palavras: ["pagamento", "api", "chave", "mercado pago", "infinitepay", "pix", "cobranca", "token", "inteligencia", "ia", "cadastro", "empresa", "cnpj"] },
   { id: "alertasDaLoja", categoria: "loja", titulo: "Alertas da loja", descricao: "Pedido novo, estoque baixo e pagamentos.", palavras: ["loja", "pedido", "estoque", "pagamento", "alerta"] },
-  { id: "painelDoDia", categoria: "loja", titulo: "Painel do dia", descricao: "Uma vez por dia, ao abrir a Valeny AI, aparece um resumo curto no chat: a loja e uma dica.", palavras: ["painel", "dia", "resumo", "bom dia", "dica", "manha"] },
+  { id: "painelDoDia", categoria: "loja", titulo: "Painel do dia", descricao: "Uma vez por dia, ao abrir a Mayvis AI, aparece um resumo curto no chat: a loja e uma dica.", palavras: ["painel", "dia", "resumo", "bom dia", "dica", "manha"] },
   { id: "tema", categoria: "aparencia", titulo: "Cor, orbe e ícones", descricao: "Cor de destaque, modelo do orbe e pacote de ícones.", palavras: ["cor", "cores", "orbe", "icone", "aparencia", "visual", "estilo", "tema"] },
   { id: "conversas", categoria: "memoria", titulo: "Conversas", descricao: "Começar uma conversa nova ou procurar no histórico.", palavras: ["conversa", "historico", "memoria", "nova"] },
   { id: "notificacoes", categoria: "sistema", titulo: "Notificações", descricao: "Avisos do sistema para pedidos, estoque e lembretes.", palavras: ["notificacao", "aviso", "alerta", "push"] },
   { id: "iniciarComOSistema", categoria: "sistema", titulo: "Iniciar com o sistema", descricao: "No Windows e no Mac, abre junto com o computador, na bandeja.", palavras: ["windows", "mac", "bandeja", "iniciar", "boot", "tray"] },
   { id: "atualizacoes", categoria: "sistema", titulo: "Atualizações", descricao: "No Windows: versão instalada e botão para verificar e instalar a versão nova.", palavras: ["atualizar", "atualizacao", "versao", "nova", "verificar", "update", "baixar"] },
-  { id: "servidor", categoria: "sistema", titulo: "Diagnóstico de conexão", descricao: "Estado do servidor da Valeny AI.", palavras: ["servidor", "worker", "conexao", "status", "online", "internet", "diagnostico"] }
+  { id: "servidor", categoria: "sistema", titulo: "Diagnóstico de conexão", descricao: "Estado do servidor da Mayvis AI.", palavras: ["servidor", "worker", "conexao", "status", "online", "internet", "diagnostico"] }
 ];
 
 export const semAcento = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();

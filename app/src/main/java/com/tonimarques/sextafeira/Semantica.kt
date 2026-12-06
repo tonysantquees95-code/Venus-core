@@ -5,7 +5,7 @@ import org.json.JSONObject
 
 /**
  * Entender pelo sentido, no próprio celular: a frase vira um vetor (embedding do Gemini, uma chamada leve e rápida)
- * e é comparada pela similaridade de cosseno com tudo o que a Valeny AI já aprendeu (memória vetorial, SQLite).
+ * e é comparada pela similaridade de cosseno com tudo o que a Mayvis AI já aprendeu (memória vetorial, SQLite).
  * Se achar algo com o mesmo sentido, ela resolve sozinha, sem chamar o modelo principal do Gemini:
  *  - "como tá nosso insta" ≈ "como está o Instagram" → instagram_resumo;
  *  - uma charada já resolvida, dita de outro jeito → a resposta conferida;

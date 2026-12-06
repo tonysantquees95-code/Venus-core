@@ -66,13 +66,13 @@ class ResultadoTest {
     }
 
     @Test fun frasesClaras() {
-        assertEquals("A Valeny AI ainda não respondeu nenhum cliente.", Resultado.fraseDeAtendimento(Resultado.Dia()))
-        assertEquals("A Valeny AI atendeu 1 cliente (1 resposta).", Resultado.fraseDeAtendimento(Resultado.Dia(setOf("a"), 1, 0)))
+        assertEquals("A Mayvis AI ainda não respondeu nenhum cliente.", Resultado.fraseDeAtendimento(Resultado.Dia()))
+        assertEquals("A Mayvis AI atendeu 1 cliente (1 resposta).", Resultado.fraseDeAtendimento(Resultado.Dia(setOf("a"), 1, 0)))
         assertTrue(Resultado.fraseDeAtendimento(Resultado.Dia(setOf("a", "b"), 4, 2)).endsWith("e passou 2 conversas para você."))
         assertEquals("Nenhuma venda paga.", Resultado.fraseDeVendas(Resultado.Vendas(0, 0)))
         assertTrue(Resultado.fraseDeVendas(Resultado.Vendas(2, 15050)).startsWith("2 vendas pagas, "))
         assertEquals("", Resultado.ontemParaOAviso(Resultado.Dia()))
-        assertTrue(Resultado.ontemParaOAviso(Resultado.Dia(setOf("a"), 1, 0)).startsWith("Ontem a Valeny AI atendeu"))
+        assertTrue(Resultado.ontemParaOAviso(Resultado.Dia(setOf("a"), 1, 0)).startsWith("Ontem a Mayvis AI atendeu"))
     }
 
     @Test fun avisoDaManhaUmaVezPorDiaNaHora() {

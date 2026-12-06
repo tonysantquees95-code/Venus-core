@@ -83,7 +83,7 @@ export function SidebarDrawer({ aberto, aoFechar, aoNavegar, aoIr }: Props) {
       >
         {/* menu padrão da suíte (modelo: Painel Dev); o histórico de conversas fica dentro dele */}
         <BarraSuite
-          nome="Valeny AI" sub="Vetorial Tech" logo={aberto ? <HolographicOrb tamanho={44} /> : null}
+          nome="Mayvis AI" sub="Vetorial Tech" logo={aberto ? <HolographicOrb tamanho={44} /> : null}
           aba="chat" ir={(id) => (id === "chat" ? aoNavegar() : id === "meusite" ? irPara("empresa", "meusite") : aoIr(id as Tela))} aoFechar={aoFechar} className="barra-gaveta"
           itens={[
             { id: "chat", rotulo: "Conversa", icone: <IconeChat width={19} height={19} /> },

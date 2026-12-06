@@ -11,7 +11,7 @@ import android.webkit.WebViewClient
 import android.widget.LinearLayout
 import android.widget.TextView
 
-/** O painel ao vivo da loja (faturamento, taxas, auditoria) aberto aqui dentro da Valeny AI, em tela cheia, e não no navegador. */
+/** O painel ao vivo da loja (faturamento, taxas, auditoria) aberto aqui dentro da Mayvis AI, em tela cheia, e não no navegador. */
 @SuppressLint("SetJavaScriptEnabled")
 internal fun MainActivity.abrirPainelDentro() {
     emFundo({ Nuvem.garantirConta(this) }) { r ->

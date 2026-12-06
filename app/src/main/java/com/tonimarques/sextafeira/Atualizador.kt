@@ -26,7 +26,7 @@ import javax.crypto.spec.GCMParameterSpec
  * temporário do APK. Nos dois casos o arquivo é conferido pelo SHA-256 publicado antes de instalar.
  *
  * Também cuida do Valen Robô (app separado, publicado como "robo-1.N"): se ele estiver instalado e houver
- * versão nova, a Valeny AI baixa e abre a instalação dele do mesmo jeito. O token fica só na Valeny AI.
+ * versão nova, a Mayvis AI baixa e abre a instalação dele do mesmo jeito. O token fica só na Mayvis AI.
  */
 class Atualizador(private val contexto: Context) {
 
@@ -36,7 +36,7 @@ class Atualizador(private val contexto: Context) {
 
     data class Versao(
         val numero: Int, val tag: String, val urlApi: String, val urlPublica: String, val tamanho: Long, val notas: String,
-        /** Qual app esta versão atualiza (vazio = a própria Valeny AI). */
+        /** Qual app esta versão atualiza (vazio = a própria Mayvis AI). */
         val pacote: String = "",
         /** Impressão digital SHA-256 que o GitHub publica para o arquivo (vazio = o GitHub não informou). */
         val sha256: String = "",
@@ -71,12 +71,12 @@ class Atualizador(private val contexto: Context) {
         null
     }
 
-    /** Faz a próxima abertura procurar de novo (depois de atualizar a Valeny AI, para oferecer o robô em seguida). */
+    /** Faz a próxima abertura procurar de novo (depois de atualizar a Mayvis AI, para oferecer o robô em seguida). */
     fun esquecerBusca() = prefs.edit().remove(P_ULTIMA).apply()
 
     /**
      * A versão nova do Valen Robô, ou null (não instalado, já está na última, ou não deu para consultar).
-     * Nunca lança erro: o robô é extra, não deve atrapalhar a atualização da Valeny AI.
+     * Nunca lança erro: o robô é extra, não deve atrapalhar a atualização da Mayvis AI.
      */
     fun procurarRobo(): Versao? {
         val instalada = versaoDoRobo() ?: return null
@@ -113,7 +113,7 @@ class Atualizador(private val contexto: Context) {
             return if (v.numero > versaoInstalada()) v else null
         }
         // Com token: consulta o GitHub direto. Se der qualquer problema (repositório renomeado, token sem acesso,
-        // GitHub fora do ar), o canal do servidor da Valeny AI assume, para a atualização pelo app nunca parar.
+        // GitHub fora do ar), o canal do servidor da Mayvis AI assume, para a atualização pelo app nunca parar.
         val erro: ErroDeAtualizacao = try {
             return procurarComToken()
         } catch (e: ErroDeAtualizacao) {
@@ -132,7 +132,7 @@ class Atualizador(private val contexto: Context) {
         when (codigo) {
             in 200..299 -> {}
             401 -> throw ErroDeAtualizacao("O token do GitHub não vale mais. Cadastre um novo.", precisaToken = true)
-            403, 404 -> throw ErroDeAtualizacao("O token não tem acesso às versões da Valeny AI.", precisaToken = true)
+            403, 404 -> throw ErroDeAtualizacao("O token não tem acesso às versões da Mayvis AI.", precisaToken = true)
             else -> throw ErroDeAtualizacao("O GitHub respondeu com erro $codigo.")
         }
         val v = lerVersao(JSONObject(texto)) ?: throw ErroDeAtualizacao("A última publicação não tem o Venus.apk.")
@@ -214,7 +214,7 @@ class Atualizador(private val contexto: Context) {
         throw ErroDeAtualizacao("O download não abriu.")
     }
 
-    /** A versão mais nova pelo canal público (sem token): primeiro o servidor da Valeny AI, depois o site da loja. */
+    /** A versão mais nova pelo canal público (sem token): primeiro o servidor da Mayvis AI, depois o site da loja. */
     private fun doCanal(robo: Boolean): Versao? {
         val app = if (robo) "robo" else "venus"
         val canais = listOfNotNull(if (Servidor.configurado()) "${Servidor.ENDERECO}/atualizacao" else null, CANAL)
@@ -347,7 +347,7 @@ class Atualizador(private val contexto: Context) {
             val tag = json.optString("tag_name")
             val numero = numeroDaVersao(tag) ?: return null
             val assets = json.optJSONArray("assets") ?: return null
-            // a Valeny AI é o Venus.apk (o Valen Robô sai em outra publicação, mas nunca pega o arquivo errado)
+            // a Mayvis AI é o Venus.apk (o Valen Robô sai em outra publicação, mas nunca pega o arquivo errado)
             val ordem = (0 until assets.length()).mapNotNull { assets.optJSONObject(it) }
                 .sortedByDescending { it.optString("name").equals("Venus.apk", ignoreCase = true) }
             for (a in ordem) {

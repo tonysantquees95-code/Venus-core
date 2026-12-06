@@ -14,7 +14,7 @@ import android.widget.Switch
 /**
  * A aparência escolhida valendo para o app inteiro: cor de destaque, modelo do orbe e pacote de ícones.
  * A tela principal atualiza [destaque] a cada mudança de cor do orbe; as outras telas (ajustes, formulários,
- * gaveta, popup) só leem daqui, assim tudo na Valeny AI segue o mesmo estilo.
+ * gaveta, popup) só leem daqui, assim tudo na Mayvis AI segue o mesmo estilo.
  */
 object Aparencia {
     @Volatile var destaque: Int = Color.parseColor("#E36BD0")

@@ -6,15 +6,15 @@ import org.json.JSONObject
 import java.util.Calendar
 
 /**
- * "Sua loja hoje": quantos clientes a Valeny AI atendeu (robô do WhatsApp e do Instagram) e quanto a loja vendeu.
- * Só conta o que a Valeny AI de fato registrou: não diz quais vendas vieram das conversas, porque isso ela não sabe.
+ * "Sua loja hoje": quantos clientes a Mayvis AI atendeu (robô do WhatsApp e do Instagram) e quanto a loja vendeu.
+ * Só conta o que a Mayvis AI de fato registrou: não diz quais vendas vieram das conversas, porque isso ela não sabe.
  * Guarda só um código de cada cliente (o mesmo hash das conversas), nunca nome, telefone ou texto. A lógica é pura para ser testada.
  */
 object Resultado {
     private const val PREFS = "resultado_loja"
     private const val MANTER_DIAS = 35
 
-    /** O que a Valeny AI fez num dia: clientes diferentes, respostas dadas e conversas passadas para a loja. */
+    /** O que a Mayvis AI fez num dia: clientes diferentes, respostas dadas e conversas passadas para a loja. */
     data class Dia(val clientes: Set<String> = emptySet(), val respostas: Int = 0, val passadas: Int = 0)
 
     fun chaveDoDia(agora: Calendar): String =
@@ -65,8 +65,8 @@ object Resultado {
     private fun plural(n: Int, um: String, varios: String) = "$n ${if (n == 1) um else varios}"
 
     fun fraseDeAtendimento(d: Dia): String =
-        if (d.respostas == 0) "A Valeny AI ainda não respondeu nenhum cliente."
-        else "A Valeny AI atendeu ${plural(d.clientes.size, "cliente", "clientes")} (${plural(d.respostas, "resposta", "respostas")})" +
+        if (d.respostas == 0) "A Mayvis AI ainda não respondeu nenhum cliente."
+        else "A Mayvis AI atendeu ${plural(d.clientes.size, "cliente", "clientes")} (${plural(d.respostas, "resposta", "respostas")})" +
             if (d.passadas > 0) " e passou ${plural(d.passadas, "conversa", "conversas")} para você." else "."
 
     fun fraseDeVendas(v: Vendas): String =

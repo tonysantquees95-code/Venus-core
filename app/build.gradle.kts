@@ -12,9 +12,9 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        // Mantém o identificador da Sexta-feira: a Valeny AI instala por cima e herda chave, memórias e histórico.
+        // Mantém o identificador da Sexta-feira: a Mayvis AI instala por cima e herda chave, memórias e histórico.
         applicationId = "com.tonimarques.sextafeira"
-        resValue("string", "app_name", "Valeny AI")
+        resValue("string", "app_name", "Mayvis AI")
         minSdk = 26
         targetSdk = 34
         versionCode = numeroDaVersao

@@ -17,13 +17,13 @@ import java.util.TimeZone
 import java.util.UUID
 
 /**
- * Cobrança por link para a loja sem site: a Valeny AI cria o link de pagamento da venda (Pix ou cartão) na
- * plataforma que o lojista escolheu, o lojista manda para a cliente no WhatsApp, e a Valeny AI confere sozinha
+ * Cobrança por link para a loja sem site: a Mayvis AI cria o link de pagamento da venda (Pix ou cartão) na
+ * plataforma que o lojista escolheu, o lojista manda para a cliente no WhatsApp, e a Mayvis AI confere sozinha
  * (a cada 2 minutos enquanto houver cobrança aberta, por até 7 dias) e dá baixa na venda quando o pagamento entra.
  *
  * - Mercado Pago: o lojista cola o Access Token de produção da conta dele. Link = Checkout Pro (Pix e cartão);
  *   a conferência é pela busca de pagamentos com a referência da venda.
- * - InfinitePay: só a InfiniteTag. O aviso de pagamento (webhook) chega no servidor da Valeny AI, e a conferência
+ * - InfinitePay: só a InfiniteTag. O aviso de pagamento (webhook) chega no servidor da Mayvis AI, e a conferência
  *   passa por lá (o servidor confirma com a InfinitePay antes de responder).
  */
 object Cobranca {
@@ -31,7 +31,7 @@ object Cobranca {
     const val ACAO = "com.tonimarques.sextafeira.COBRANCAS"
     const val INTERVALO_MS = 2 * 60_000L
     private const val PREFS = "cobranca"
-    /** Quem recebe o aviso de pagamento da InfinitePay: o servidor da Valeny AI (Cloudflare) ou, sem ele, o site da loja. */
+    /** Quem recebe o aviso de pagamento da InfinitePay: o servidor da Mayvis AI (Cloudflare) ou, sem ele, o site da loja. */
     private val SERVIDOR_AVISOS get() = if (Servidor.configurado()) Servidor.ENDERECO + "/cobranca" else "https://desejo-de-intimidade.tonysantquees95.workers.dev/_api/venus/cobranca"
     private const val MP = "https://api.mercadopago.com"
     private const val DIAS_ABERTA = 7
@@ -207,7 +207,7 @@ object Cobranca {
         }
     }
 
-    /** Erro da InfinitePay em português simples. "External checkout is not enabled" = o checkout integrado está desligado na CONTA (não é erro da Valeny AI). */
+    /** Erro da InfinitePay em português simples. "External checkout is not enabled" = o checkout integrado está desligado na CONTA (não é erro da Mayvis AI). */
     internal fun erroInfinitePay(codigo: Int, texto: String): String {
         val t = texto.lowercase()
         return when {

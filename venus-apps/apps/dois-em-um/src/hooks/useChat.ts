@@ -46,7 +46,7 @@ export function useChat() {
       marcarEnviando(id, true);
       const resposta = (texto: string, detalhe?: string): Mensagem => ({ id: novoId(), autor: "venus", texto, quando: Date.now(), ...(detalhe ? { detalhe } : {}) });
       try {
-        // comandos de conta ("status da minha conta", "sair da minha conta aqui"…) a Valeny AI resolve sozinha
+        // comandos de conta ("status da minha conta", "sair da minha conta aqui"…) a Mayvis AI resolve sozinha
         const local = await responderComandoDeConta(limpo, conta);
         if (local) {
           anexar(id, resposta(local.texto));

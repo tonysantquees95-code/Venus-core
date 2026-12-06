@@ -1,8 +1,8 @@
 import { criarConfigVite } from "@venus/build-config";
 
 export default criarConfigVite({
-  nome: "Valeny AI",
-  nomeCurto: "Valeny AI",
+  nome: "Mayvis AI",
+  nomeCurto: "Mayvis AI",
   descricao: "Assistente pessoal e comercial",
   corTema: "#EC6FD6",
   corFundo: "#08080F",

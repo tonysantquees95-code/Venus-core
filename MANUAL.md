@@ -25,11 +25,12 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
-| 2026-12-06 | Primeira configuração da Valeny AI na web: tour de 5 telas, regras de venda cadastradas na web, nome da loja sem repetir, cores antes do logo, IA só comercial fora da conta do dono; termos versão 3 | `apresentacao/dados.ts`, `empresa/CriarLoja.tsx`, `empresa/secoes.tsx`, `ia/personalidade.ts` |
+| 2026-12-06 | Valeny AI passou a se chamar Mayvis AI, apelido May (apresentação e WhatsApp); "Ei Valen" e "Valen Robô" não mudaram | apps, web, site e servidor |
+| 2026-12-06 | Primeira configuração da Mayvis AI na web: tour de 5 telas, regras de venda cadastradas na web, nome da loja sem repetir, cores antes do logo, IA só comercial fora da conta do dono; termos versão 3 | `apresentacao/dados.ts`, `empresa/CriarLoja.tsx`, `empresa/secoes.tsx`, `ia/personalidade.ts` |
 | 2026-12-04 | Tela "Valen Robô" removida da web/computador; termos versão 2 | `App.tsx`, `SidebarDrawer.tsx`, `apresentacao/dados.ts` |
 | 2026-12-04 | Web não oferece mais resposta automática no WhatsApp (só com a API oficial) | `apresentacao/dados.ts`, `hooks/useRobo.ts` |
 | 2026-12-04 | APK Android só para o administrador (servidor recusa e desconecta as outras contas); botão Instalar na web | `VetorialId.kt`, `TravaActivity.kt`, `components/BotaoInstalar.tsx`, servidor `id/conta.js` |
-| 2026-12-03 | Valenial AI passou a se chamar Valeny AI ("Ei Valen" continua) | apps e web |
+| 2026-12-03 | Valenial AI passou a se chamar Mayvis AI ("Ei Valen" continua) | apps e web |
 | 2026-12-03 | Web/computador: Caixa (etapa 3, ainda no ramo `caixa-web`): produtos, Pix, dinheiro, cartão na maquininha e recibo; sem aproximação, cobrança automática nem caderninho | `venus-apps/apps/dois-em-um/src/empresa/` (`TelaCaixa.tsx`, `caixa.ts`) |
 | 2026-12-03 | Web/computador: Canais de venda, Auditoria, Links curtos e Posts no Instagram em Minha loja (etapa 2) | `venus-apps/apps/dois-em-um/src/empresa/` (`LojaOnline.tsx`, `InstagramWeb.tsx`, `daLoja.tsx`, `regrasDaLoja.ts`) |
 | 2026-12-02 | Web e computador: menu e Ajustes com as seções do Android, sem ativação por voz; comandos do computador só no login do administrador. Android: `jvmTarget` no formato novo (`compilerOptions`) | `venus-apps/apps/dois-em-um`, `app/build.gradle.kts` |

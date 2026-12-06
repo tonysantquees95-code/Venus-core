@@ -1,4 +1,4 @@
-// Valeny AI para Windows: janela do dashboard + bandeja do sistema + atalho global + notificações nativas
+// Mayvis AI para Windows: janela do dashboard + bandeja do sistema + atalho global + notificações nativas
 // + monitor de conexão com os Workers. A interface é o mesmo app React (Dois em Um) dos outros aparelhos.
 const { app, BrowserWindow, Tray, Menu, Notification, globalShortcut, ipcMain, nativeImage, protocol, net, shell, dialog, session, safeStorage } = require("electron");
 const fs = require("node:fs");
@@ -47,25 +47,25 @@ function mostrar() {
 function criarJanela(oculta) {
   janela = new BrowserWindow({
     width: 1280, height: 820, minWidth: 420, minHeight: 600,
-    show: !oculta, backgroundColor: "#08080F", title: "Valeny AI", autoHideMenuBar: true,
+    show: !oculta, backgroundColor: "#08080F", title: "Mayvis AI", autoHideMenuBar: true,
     ...(MAC ? {} : { icon: path.join(__dirname, "build", "icon.ico") }),
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true },
   });
-  // só o microfone (para falar com a Valeny AI) e as notificações; o resto é negado
+  // só o microfone (para falar com a Mayvis AI) e as notificações; o resto é negado
   janela.webContents.session.setPermissionRequestHandler((_wc, permissao, ok) => ok(permissao === "media" || permissao === "notifications"));
   janela.webContents.session.setPermissionCheckHandler((_wc, permissao) => permissao === "media" || permissao === "notifications");
   janela.loadURL("app://venus/index.html");
   // links de fora abrem no navegador; o app nunca navega para outro site
   janela.webContents.setWindowOpenHandler(({ url }) => { if (statusModulo.linkExterno(url)) shell.openExternal(url); return { action: "deny" }; });
   janela.webContents.on("will-navigate", (e, url) => { if (!statusModulo.ehDoApp(url)) { e.preventDefault(); if (statusModulo.linkExterno(url)) shell.openExternal(url); } });
-  // fechar a janela esconde na bandeja: a Valeny AI continua em segundo plano
+  // fechar a janela esconde na bandeja: a Mayvis AI continua em segundo plano
   janela.on("close", (e) => { if (!saindo) { e.preventDefault(); janela.hide(); } });
   janela.on("closed", () => { janela = null; });
 }
 
 function montarBandeja() {
   bandeja = new Tray(nativeImage.createFromPath(path.join(__dirname, "build", "tray.png")));
-  bandeja.setToolTip("Valeny AI");
+  bandeja.setToolTip("Mayvis AI");
   bandeja.on("click", () => (janela && janela.isVisible() && janela.isFocused() ? janela.hide() : mostrar()));
   atualizarMenu();
 }
@@ -74,11 +74,11 @@ function atualizarMenu() {
   if (!bandeja) return;
   const iniciar = app.getLoginItemSettings().openAtLogin;
   bandeja.setContextMenu(Menu.buildFromTemplate([
-    { label: "Abrir a Valeny AI", click: mostrar },
+    { label: "Abrir a Mayvis AI", click: mostrar },
     { label: `Chamar de qualquer tela: ${NOME_ATALHO}`, enabled: false },
     { type: "separator" },
     { label: statusModulo.textoDoStatus(ultimoStatus), enabled: false },
-    ...(novaVersao ? [{ label: `Atualizar a Valeny AI para a versão 1.${novaVersao.numero}`, click: () => void conferirAtualizacao(true) }] : []),
+    ...(novaVersao ? [{ label: `Atualizar a Mayvis AI para a versão 1.${novaVersao.numero}`, click: () => void conferirAtualizacao(true) }] : []),
     { label: "Verificar atualizações", click: () => void conferirAtualizacao(true) },
     { label: MAC ? "Iniciar com o Mac" : "Iniciar com o Windows", type: "checkbox", checked: iniciar, click: (i) => definirIniciar(i.checked) },
     { type: "separator" },
@@ -114,8 +114,8 @@ async function medir(monitor) {
   ultimoStatus = { online: r.online, ms: r.ms, quando: Date.now() };
   if (r.mudou) atualizarMenu();
   if (janela) janela.webContents.send("venus:status", ultimoStatus);
-  if (r.aviso === "caiu") notificar("Valeny AI sem conexão", "Não consegui falar com o servidor. Vou avisar quando voltar.");
-  if (r.aviso === "voltou") notificar("Valeny AI conectada de novo", "A conexão com o servidor voltou.");
+  if (r.aviso === "caiu") notificar("Mayvis AI sem conexão", "Não consegui falar com o servidor. Vou avisar quando voltar.");
+  if (r.aviso === "voltou") notificar("Mayvis AI conectada de novo", "A conexão com o servidor voltou.");
 }
 
 app.whenReady().then(async () => {
@@ -190,7 +190,7 @@ async function baixarAtualizacao() {
   const avisar = (p) => { if (janela) janela.webContents.send("venus:atualizacao-progresso", p); };
   try {
     const info = await infoDoServidor(); // o link do GitHub vale poucos minutos: pede de novo na hora de baixar
-    if (!info || !atualizador.temNovaVersao(app.getVersion(), info.numero)) return { ok: false, erro: "A Valeny AI já está na versão mais nova." };
+    if (!info || !atualizador.temNovaVersao(app.getVersion(), info.numero)) return { ok: false, erro: "A Mayvis AI já está na versão mais nova." };
     if (baixada && baixada.numero === info.numero && fs.existsSync(baixada.arquivo)) return { ok: true, pronta: true };
     const arquivo = path.join(os.tmpdir(), `VenusSetup-${info.numero}.exe`);
     const r = await net.fetch(info.url);
@@ -224,7 +224,7 @@ async function baixarAtualizacao() {
   }
 }
 
-/** Etapa 2: roda o instalador já baixado em modo silencioso e fecha a Valeny AI para ela ser trocada. */
+/** Etapa 2: roda o instalador já baixado em modo silencioso e fecha a Mayvis AI para ela ser trocada. */
 function instalarBaixada() {
   if (!baixada || !fs.existsSync(baixada.arquivo)) return { ok: false, erro: "Ainda não há atualização baixada." };
   const filho = spawn(baixada.arquivo, atualizador.argsDoInstalador(), { detached: true, stdio: "ignore" });
@@ -239,24 +239,24 @@ function instalarBaixada() {
 async function conferirAtualizacao(manual) {
   const r = await verificarAtualizacao();
   if (!r.disponivel) {
-    if (manual) void dialog.showMessageBox({ type: r.erro ? "warning" : "info", title: "Valeny AI", message: r.erro || `A Valeny AI já está na versão mais nova (${r.atual}).`, buttons: ["OK"] });
+    if (manual) void dialog.showMessageBox({ type: r.erro ? "warning" : "info", title: "Mayvis AI", message: r.erro || `A Mayvis AI já está na versão mais nova (${r.atual}).`, buttons: ["OK"] });
     return;
   }
   if (!manual && jaPerguntou === novaVersao.numero) return;
   jaPerguntou = novaVersao.numero;
   const alvo = janela && janela.isVisible() ? janela : undefined;
   const { response } = await dialog.showMessageBox(alvo, {
-    type: "question", title: "Atualização da Valeny AI", buttons: ["Baixar agora", "Depois"], defaultId: 0, cancelId: 1,
-    message: `Tem uma versão nova da Valeny AI (${r.nova}).`,
-    detail: (r.notas ? r.notas + "\n\n" : "") + (MAC ? "Vou abrir o download. Depois de baixar, abra o arquivo e arraste a Valeny AI para a pasta Aplicativos, trocando a antiga." : "Vou baixar agora, mostrando o andamento em Ajustes › Atualizações. Quando terminar, você escolhe a hora de instalar."),
+    type: "question", title: "Atualização da Mayvis AI", buttons: ["Baixar agora", "Depois"], defaultId: 0, cancelId: 1,
+    message: `Tem uma versão nova da Mayvis AI (${r.nova}).`,
+    detail: (r.notas ? r.notas + "\n\n" : "") + (MAC ? "Vou abrir o download. Depois de baixar, abra o arquivo e arraste a Mayvis AI para a pasta Aplicativos, trocando a antiga." : "Vou baixar agora, mostrando o andamento em Ajustes › Atualizações. Quando terminar, você escolhe a hora de instalar."),
   });
   if (response === 0) {
     const i = await baixarAtualizacao();
-    if (!i.ok) { void dialog.showMessageBox({ type: "warning", title: "Valeny AI", message: i.erro, buttons: ["OK"] }); return; }
+    if (!i.ok) { void dialog.showMessageBox({ type: "warning", title: "Mayvis AI", message: i.erro, buttons: ["OK"] }); return; }
     if (i.pronta) {
       const { response: r2 } = await dialog.showMessageBox(janela && janela.isVisible() ? janela : undefined, {
-        type: "question", title: "Atualização da Valeny AI", buttons: ["Instalar agora", "Depois"], defaultId: 0, cancelId: 1,
-        message: `A Valeny AI ${r.nova} está pronta para instalar.`, detail: "A Valeny AI fecha, atualiza sozinha e abre de novo em alguns segundos.",
+        type: "question", title: "Atualização da Mayvis AI", buttons: ["Instalar agora", "Depois"], defaultId: 0, cancelId: 1,
+        message: `A Mayvis AI ${r.nova} está pronta para instalar.`, detail: "A Mayvis AI fecha, atualiza sozinha e abre de novo em alguns segundos.",
       });
       if (r2 === 0) instalarBaixada();
     }
@@ -356,9 +356,9 @@ function idDoComputador() {
 const ID_DO_COMPUTADOR = idDoComputador();
 ipcMain.on("venus:id-do-computador", (e) => { e.returnValue = ID_DO_COMPUTADOR; });
 
-/** Limpeza: apaga tudo o que a Valeny AI guardou neste computador (login, conversas, cache) e abre limpa. */
+/** Limpeza: apaga tudo o que a Mayvis AI guardou neste computador (login, conversas, cache) e abre limpa. */
 ipcMain.handle("venus:limpar-dados", async () => {
-  const { response } = await dialog.showMessageBox({ type: "warning", title: "Valeny AI", message: "Limpar os dados da Valeny AI neste computador?", detail: "Você sai da conta e as conversas guardadas aqui são apagadas. O que está na sua conta Vetorial ID continua lá.", buttons: ["Limpar e reiniciar", "Cancelar"], defaultId: 1, cancelId: 1 });
+  const { response } = await dialog.showMessageBox({ type: "warning", title: "Mayvis AI", message: "Limpar os dados da Mayvis AI neste computador?", detail: "Você sai da conta e as conversas guardadas aqui são apagadas. O que está na sua conta Vetorial ID continua lá.", buttons: ["Limpar e reiniciar", "Cancelar"], defaultId: 1, cancelId: 1 });
   if (response !== 0) return { ok: false };
   try {
     await session.defaultSession.clearStorageData();
@@ -370,14 +370,14 @@ ipcMain.handle("venus:limpar-dados", async () => {
   return { ok: true };
 });
 
-/** Desinstalar: abre o desinstalador do Windows da própria Valeny AI (o de "Aplicativos instalados") e fecha o app. */
+/** Desinstalar: abre o desinstalador do Windows da própria Mayvis AI (o de "Aplicativos instalados") e fecha o app. */
 ipcMain.handle("venus:desinstalar", async () => {
-  const { response } = await dialog.showMessageBox({ type: "warning", title: "Valeny AI", message: "Desinstalar a Valeny AI deste computador?", detail: "Para instalar de novo depois, baixe o instalador no Painel Dev ou no site. Sua conta e seus dados na nuvem não são apagados.", buttons: ["Desinstalar", "Cancelar"], defaultId: 1, cancelId: 1 });
+  const { response } = await dialog.showMessageBox({ type: "warning", title: "Mayvis AI", message: "Desinstalar a Mayvis AI deste computador?", detail: "Para instalar de novo depois, baixe o instalador no Painel Dev ou no site. Sua conta e seus dados na nuvem não são apagados.", buttons: ["Desinstalar", "Cancelar"], defaultId: 1, cancelId: 1 });
   if (response !== 0) return { ok: false };
-  if (MAC) return { ok: false, erro: "No Mac, feche a Valeny AI e arraste o app da pasta Aplicativos para a Lixeira." };
+  if (MAC) return { ok: false, erro: "No Mac, feche a Mayvis AI e arraste o app da pasta Aplicativos para a Lixeira." };
   const pasta = require("node:path").dirname(process.execPath);
   const alvo = require("node:fs").readdirSync(pasta).find((f) => /^Uninstall .*\.exe$/i.test(f));
-  if (!alvo) return { ok: false, erro: "Não achei o desinstalador. Use Configurações do Windows → Aplicativos → Valeny AI → Desinstalar." };
+  if (!alvo) return { ok: false, erro: "Não achei o desinstalador. Use Configurações do Windows → Aplicativos → Mayvis AI → Desinstalar." };
   try {
     const f = spawn(require("node:path").join(pasta, alvo), [], { detached: true, stdio: "ignore" });
     f.on("error", () => {});

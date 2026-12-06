@@ -12,7 +12,7 @@ import kotlin.math.PI
 import kotlin.math.sin
 
 /*
- * Os três pontinhos pulando na conversa enquanto a Valeny AI pensa (como o "digitando…" do WhatsApp).
+ * Os três pontinhos pulando na conversa enquanto a Mayvis AI pensa (como o "digitando…" do WhatsApp).
  * Aparece sozinho quando o orbe entra em PENSANDO e some quando chega a resposta ou ela volta a ouvir/falar/descansar.
  */
 

@@ -12,7 +12,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * A "caixa-preta" da Valeny AI: anota sozinha o que deu errado (travamentos, erros de ações, falhas da IA,
+ * A "caixa-preta" da Mayvis AI: anota sozinha o que deu errado (travamentos, erros de ações, falhas da IA,
  * frases que ela não entendeu, respostas lentas e quando você diz "não foi isso") e, de tempos em tempos,
  * manda um relatório para o repositório do app no GitHub (aba Issues). Assim, quando você pede uma
  * atualização, o Claude lê esses relatórios e corrige o que apareceu.
@@ -212,7 +212,7 @@ object Registro {
         }
     }
 
-    /** "IllegalStateException: mensagem" + os pontos do código da Valeny AI onde aconteceu. */
+    /** "IllegalStateException: mensagem" + os pontos do código da Mayvis AI onde aconteceu. */
     fun resumoDoErro(e: Throwable): String {
         val causa = generateSequence(e) { it.cause }.last()
         val linhas = (e.stackTrace + causa.stackTrace).filter { it.className.startsWith("com.tonimarques") }
@@ -226,7 +226,7 @@ object Registro {
     fun relatorio(lista: List<Ocorrencia>, aparelho: String): String {
         val fmt = SimpleDateFormat("dd/MM HH:mm", Locale("pt", "BR"))
         val sb = StringBuilder()
-        sb.append("Relatório gerado pela própria Valeny AI. Aparelho: $aparelho.\n")
+        sb.append("Relatório gerado pela própria Mayvis AI. Aparelho: $aparelho.\n")
         sb.append("Versões: ${lista.map { it.versao }.distinct().joinToString(", ")}.\n")
         for ((tipo, nome) in NOMES) {
             val doTipo = lista.filter { it.tipo == tipo }.sortedByDescending { it.vezes }
@@ -286,7 +286,7 @@ object Registro {
                     null
                 }
                 401 -> "O token do GitHub não vale mais. Cadastre um novo nos ajustes."
-                403, 404 -> "O token do GitHub não tem permissão para relatórios. No GitHub, edite o token e libere \"Issues: Read and write\" para o repositório da Valeny AI."
+                403, 404 -> "O token do GitHub não tem permissão para relatórios. No GitHub, edite o token e libere \"Issues: Read and write\" para o repositório da Mayvis AI."
                 else -> "O GitHub não aceitou o relatório (erro ${c.responseCode})."
             }
         } catch (e: Exception) {

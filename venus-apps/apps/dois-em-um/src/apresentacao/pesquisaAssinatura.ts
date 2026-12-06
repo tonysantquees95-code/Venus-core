@@ -34,7 +34,7 @@ export function deveMostrar(fase: Fase, dias: number, ultimoDia: string | null, 
   return h >= 8 && h <= 21;
 }
 
-export const perguntaDoMotivo = (d: Decisao): string => (d === "vai" ? "O que a Valeny AI trouxe para você querer assinar?" : d === "nao" ? "Por que você não vai assinar?" : "O que falta para você decidir?");
+export const perguntaDoMotivo = (d: Decisao): string => (d === "vai" ? "O que a Mayvis AI trouxe para você querer assinar?" : d === "nao" ? "Por que você não vai assinar?" : "O que falta para você decidir?");
 
 export const DECISOES: { id: Decisao; nome: string }[] = [{ id: "vai", nome: "Vou assinar" }, { id: "talvez", nome: "Ainda não sei" }, { id: "nao", nome: "Não vou assinar" }];
 

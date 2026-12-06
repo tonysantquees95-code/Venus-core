@@ -15,9 +15,9 @@ import java.io.File
 
 /**
  * Fila de posts do Instagram: foto, legenda e horário.
- * Com o Instagram conectado (token da Meta) e a loja conectada, na hora marcada a Valeny AI publica sozinha:
+ * Com o Instagram conectado (token da Meta) e a loja conectada, na hora marcada a Mayvis AI publica sozinha:
  * a foto sobe para o site da loja (o Instagram busca a imagem por um endereço público) e vai para o feed ou story.
- * Sem conexão, ou se der erro, chega uma notificação; tocando nela a Valeny AI copia a legenda e abre o Instagram.
+ * Sem conexão, ou se der erro, chega uma notificação; tocando nela a Mayvis AI copia a legenda e abre o Instagram.
  */
 object Postagens {
 
@@ -308,7 +308,7 @@ object Postagens {
 
     /**
      * Story pela API vai só como imagem (sem texto nem adesivos), e o Instagram corta o que não for 9:16.
-     * Então a Valeny AI monta a arte 1080×1920: fundo com a própria foto desfocada, a foto inteira no meio,
+     * Então a Mayvis AI monta a arte 1080×1920: fundo com a própria foto desfocada, a foto inteira no meio,
      * o texto escrito embaixo e o endereço do produto (ou do site) num selo rosa.
      */
     fun montarStory(jpeg: ByteArray, texto: String, link: String): ByteArray {

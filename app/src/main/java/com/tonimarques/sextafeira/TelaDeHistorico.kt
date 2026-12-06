@@ -26,7 +26,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Histórico com a identidade da Valeny AI: cada conversa num cartão de vidro (título, resumo e assunto),
+ * Histórico com a identidade da Mayvis AI: cada conversa num cartão de vidro (título, resumo e assunto),
  * busca por assunto em todas as conversas e cada conversa mostrada em balões, com o botão para continuar nela.
  */
 class TelaDeHistorico(

@@ -1,9 +1,9 @@
-// Controle do computador pela Valeny AI: entende o pedido (texto ou voz) e devolve uma AÇÃO de uma lista fixa.
+// Controle do computador pela Mayvis AI: entende o pedido (texto ou voz) e devolve uma AÇÃO de uma lista fixa.
 // Nada aqui executa comando livre: o que vem do usuário só escolhe entre alternativas conhecidas (ou vira o termo de uma busca).
 
 const semAcento = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-/** Programas que a Valeny AI sabe abrir. `iniciar` é sempre texto nosso, nunca do usuário. */
+/** Programas que a Mayvis AI sabe abrir. `iniciar` é sempre texto nosso, nunca do usuário. */
 export const PROGRAMAS = {
   "bloco de notas": { nome: "o Bloco de Notas", exe: "notepad.exe" },
   "calculadora": { nome: "a Calculadora", exe: "calc.exe" },
@@ -103,7 +103,7 @@ export function interpretar(textoBruto) {
   const conf = alvo.match(/^(as |a |o )?(configuracoes?|ajustes) ?(d[eoa]s? |do |da )?(.*)$/);
   if (conf) {
     const chave = achar(CONFIGURACOES, conf[4] || "");
-    if (conf[4] && !chave && /venus|valen|vetorial/.test(conf[4])) return null; // ajustes da própria Valeny AI ficam no app
+    if (conf[4] && !chave && /venus|valen|vetorial/.test(conf[4])) return null; // ajustes da própria Mayvis AI ficam no app
     return { acao: "configuracoes", chave: chave ?? "geral" };
   }
   const pasta = achar(PASTAS, alvo.replace(/^(a )?(pasta )?(de |do |da )?/, ""));
@@ -170,7 +170,7 @@ export function montarExecucao(a) {
   }
 }
 
-/** O que a Valeny AI responde depois de fazer. */
+/** O que a Mayvis AI responde depois de fazer. */
 export function respostaDa(a) {
   switch (a.acao) {
     case "programa": return `Abrindo ${PROGRAMAS[a.chave]?.nome ?? a.chave}.`;

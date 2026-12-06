@@ -1,6 +1,6 @@
 import { URL_API } from "@venus/nucleo";
 
-/** Cliente do Vetorial ID (servidor da Valeny AI). Sem segredos: só o token da sessão do próprio usuário. */
+/** Cliente do Vetorial ID (servidor da Mayvis AI). Sem segredos: só o token da sessão do próprio usuário. */
 /** Senha de 6 números e pergunta secreta do cadastro (cada uma digitada duas vezes). */
 export type DadosDeRecuperacao = { pin: string; pinConfirma: string; pergunta: string; resposta: string; respostaConfirma: string };
 
@@ -136,7 +136,7 @@ export function criarApi(base: string = URL_API, f: typeof fetch = (...a) => fet
     fotoDaVitrine: (t: string, sku: string, dados: string) => chamar<{ ok: boolean; url: string }>("PUT", "/loja/vitrine/foto", { sku, dados }, t),
     /** Rotas da loja aberta (canais, auditoria, links curtos e posts): vão com o x-loja, como no celular. */
     daLoja: <T>(t: string, metodo: "GET" | "POST" | "PUT" | "DELETE", caminho: string, corpo?: unknown) => chamar<T>(metodo, caminho, corpo, t),
-    /** O site que a pessoa criou em /criar/ antes de baixar (se existir): a Valeny AI aproveita o nome e o endereço. */
+    /** O site que a pessoa criou em /criar/ antes de baixar (se existir): a Mayvis AI aproveita o nome e o endereço. */
     siteCriado: (t: string) => chamar<{ projeto: { nome?: string } | null; publicado: boolean; link: string | null }>("GET", "/criador/projeto", undefined, t),
     lerSync: (t: string, desde: number) => chamar<{ agora: number; docs: DocSync[] }>("GET", `/id/sync?desde=${desde}`, undefined, t),
     gravarSync: (t: string, chave: string, valor: unknown, versao: number) =>

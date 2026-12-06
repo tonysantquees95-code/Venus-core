@@ -17,7 +17,7 @@ class VenusApp : Application() {
 }
 
 /**
- * A IA reserva: quando o Gemini trava, fica sem cota ou sai do ar, a Valeny AI pergunta para outra IA
+ * A IA reserva: quando o Gemini trava, fica sem cota ou sai do ar, a Mayvis AI pergunta para outra IA
  * (Groq, grátis com ~1.000 pedidos por dia, ou Grok da xAI, pago). As duas usam o formato da OpenAI.
  *
  * Para não mexer no resto do app, ela recebe o pedido no formato do Gemini (systemInstruction, contents,
@@ -104,11 +104,11 @@ object SegundaIA {
     }
 
     /**
-     * A IA da Valeny AI no servidor: o app não precisa de chave nenhuma, só de estar logado no Vetorial ID.
+     * A IA da Mayvis AI no servidor: o app não precisa de chave nenhuma, só de estar logado no Vetorial ID.
      * O servidor guarda a chave e responde no mesmo formato da OpenAI/Groq (rota /ia/v1).
      */
     val DO_SERVIDOR = Provedor(
-        "venus", "IA da Valeny AI (servidor)", "",
+        "venus", "IA da Mayvis AI (servidor)", "",
         listOf("openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-oss-20b"),
         Regex("gpt-oss|llama-3\\.3"), "",
     )
@@ -122,7 +122,7 @@ object SegundaIA {
     /** Tem a IA do servidor (Vetorial ID logado)? É o caminho de quem não usa chave própria. */
     fun doServidorDisponivel(c: Context? = ctx): Boolean = doServidor(c) != null
 
-    /** As IAs na ordem em que são tentadas: chave própria (se o dono tiver), Cloudflare própria e, por fim, a IA da Valeny AI no servidor. */
+    /** As IAs na ordem em que são tentadas: chave própria (se o dono tiver), Cloudflare própria e, por fim, a IA da Mayvis AI no servidor. */
     fun cadeia(c: Context? = ctx): List<Pair<Provedor, String>> = listOfNotNull(
         chave(c).takeIf { it.isNotBlank() }?.let { provedor(c) to it },
         cloudflare(c),

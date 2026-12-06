@@ -6,8 +6,8 @@ import org.json.JSONObject
 import java.security.MessageDigest
 
 /**
- * O "cérebro" do Valen Robô quando ele responde pela Valeny AI deste celular (cada lojista com a sua loja),
- * em vez de perguntar à Valeny AI do site. Mesmo jeito do robô do site:
+ * O "cérebro" do Valen Robô quando ele responde pela Mayvis AI deste celular (cada lojista com a sua loja),
+ * em vez de perguntar à Mayvis AI do site. Mesmo jeito do robô do site:
  * primeira mensagem → boas-vindas com as opções; volta em até 14 dias → "em que posso ajudar";
  * opções 2 a 5 com as respostas exatas das regras de venda; troca, defeito, atraso ou "falar com alguém"
  * → chama a equipe e fica 12 h quieto com aquela cliente; o resto vai para a IA (Groq → Cloudflare → Gemini)
@@ -96,7 +96,7 @@ object AtendenteDoRobo {
 
     /**
      * A solicitação de troca/devolução e a confirmação de compra que o site prepara (as mesmas que o robô do site reconhece).
-     * [pedido] busca o pedido pelo número (na cópia local da Valeny AI); [prazoPostagem] em dias úteis. Null = não é uma delas.
+     * [pedido] busca o pedido pelo número (na cópia local da Mayvis AI); [prazoPostagem] em dias úteis. Null = não é uma delas.
      */
     fun especial(mensagem: String, pedido: (Int) -> Loja.Pedido?, prazoPostagem: Int, embalagemDiscreta: Boolean = true, aceitaPix: Boolean = true): Decisao? {
         val t = normalizar(mensagem)

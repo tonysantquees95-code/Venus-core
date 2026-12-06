@@ -13,7 +13,7 @@ export interface Empresa {
   logo: string;
   cor: string;
   corApoio: string;
-  /** Como vende: com site, sem site (catálogo na Valeny AI) ou ainda não decidiu. */
+  /** Como vende: com site, sem site (catálogo na Mayvis AI) ou ainda não decidiu. */
   modo: "" | "site" | "interno";
   /** Regras de venda (pagamento, frete, trocas…): cadastradas no celular e guardadas aqui sem perder nada. */
   regras: Record<string, any> | null;
@@ -101,11 +101,11 @@ export function regrasEmLinhas(r: Record<string, any> | null): string[] {
   return l;
 }
 
-/** Texto que acompanha cada conversa para a Valeny AI saber de quem está falando. Vazio se não há cadastro. */
+/** Texto que acompanha cada conversa para a Mayvis AI saber de quem está falando. Vazio se não há cadastro. */
 export function contextoDaEmpresa(e: Empresa): string {
   if (!empresaPreenchida(e)) return "";
   const linhas = [
-    `Você é a Valeny AI, assistente ${ehAdmin() ? "pessoal e comercial" : "comercial"}${e.dono ? ` de ${e.dono}` : ""}. Fale em português do Brasil, de forma direta.`,
+    `Você é a Mayvis AI, apelido May (apresente-se como May, da loja), assistente ${ehAdmin() ? "pessoal e comercial" : "comercial"}${e.dono ? ` de ${e.dono}` : ""}. Fale em português do Brasil, de forma direta.`,
     e.loja ? `Loja: ${e.loja}${e.cidade ? `, ${e.cidade}${e.uf ? `/${e.uf}` : ""}` : ""}.` : "",
     e.ramo ? `Ramo: ${e.ramo}.` : "",
     e.site ? `Site: ${e.site}.` : "",

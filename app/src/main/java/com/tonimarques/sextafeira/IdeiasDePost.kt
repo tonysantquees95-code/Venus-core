@@ -19,7 +19,7 @@ import java.net.URL
 import java.util.Calendar
 
 /**
- * As ideias de post que a Valeny AI estuda toda semana, prontas para virar post ou story programado:
+ * As ideias de post que a Mayvis AI estuda toda semana, prontas para virar post ou story programado:
  * ela acha o produto citado no catálogo, baixa a foto e monta a arte (feed 4:5 ou story 9:16) com a cara da loja.
  */
 object IdeiasDePost {

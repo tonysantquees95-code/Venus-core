@@ -5,7 +5,7 @@ import android.os.Build
 import org.json.JSONObject
 
 /**
- * Vetorial ID no Android: login único (e-mail e senha) que vale na Valeny AI, no Windows, no iPhone, no Vindex e no Vortex.
+ * Vetorial ID no Android: login único (e-mail e senha) que vale na Mayvis AI, no Windows, no iPhone, no Vindex e no Vortex.
  * Até 3 aparelhos vinculados e 2 usando ao mesmo tempo; o app dá um batimento (ping) a cada minuto.
  */
 object VetorialId {

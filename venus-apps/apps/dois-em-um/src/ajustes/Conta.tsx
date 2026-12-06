@@ -227,7 +227,7 @@ function ManutencaoDoWindows({ setMsg }: { setMsg: (m: string) => void }) {
       <p className="text-xs text-suave">Manutenção deste computador. Reinstalar ou limpar não renova o teste grátis: o computador continua reconhecido.</p>
       <div className="flex flex-wrap gap-2">
         <button className={botaoSuave} onClick={() => void rodar(p.limparDados)}>Limpar dados e reiniciar</button>
-        <button className={botaoSuave} onClick={() => void rodar(p.desinstalar)}>Desinstalar a Valeny AI</button>
+        <button className={botaoSuave} onClick={() => void rodar(p.desinstalar)}>Desinstalar a Mayvis AI</button>
       </div>
     </div>
   );

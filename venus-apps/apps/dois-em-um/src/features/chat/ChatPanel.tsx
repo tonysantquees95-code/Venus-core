@@ -29,7 +29,7 @@ export function ChatPanel({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
   const [texto, setTexto] = useState("");
   const fim = useRef<HTMLDivElement>(null);
   const tamanhoDoOrbe = useTamanhoDoOrbe();
-  // falou: o que foi entendido vai direto para a Valeny AI, como no celular
+  // falou: o que foi entendido vai direto para a Mayvis AI, como no celular
   const voz = useVoz((t) => void enviar(t, true));
 
   const estadoOrbe = voz.estado === "gravando" ? "ouvindo" : enviando || voz.estado === "transcrevendo" ? "pensando" : "ocioso";
@@ -45,7 +45,7 @@ export function ChatPanel({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
   }
 
   return (
-    <section aria-label="Chat com a Valeny AI" className="flex min-h-0 min-w-0 flex-1 flex-col">
+    <section aria-label="Chat com a Mayvis AI" className="flex min-h-0 min-w-0 flex-1 flex-col">
       <header className="flex items-center gap-2 border-b border-borda px-2 py-2.5">
         {/* padrão da suíte: a marca no canto de cima e o botão do menu logo abaixo dela */}
         <div className="flex shrink-0 flex-col items-center gap-0.5">
@@ -91,10 +91,10 @@ export function ChatPanel({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
         ))}
         {mensagens.length === 0 && (
           <li className="m-auto flex max-w-xs flex-col items-center gap-4 text-center text-suave">
-            <p className="text-sm">Oi! Eu sou a Valeny AI. Esta é uma conversa nova: pergunte o que quiser.</p>
+            <p className="text-sm">Oi! Eu sou a May, da Mayvis AI. Esta é uma conversa nova: pergunte o que quiser.</p>
           </li>
         )}
-        {enviando && <li className="self-start text-sm text-suave">Valeny AI está digitando…</li>}
+        {enviando && <li className="self-start text-sm text-suave">Mayvis AI está digitando…</li>}
         <div ref={fim} />
       </ol>
 
@@ -103,16 +103,16 @@ export function ChatPanel({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
         <input
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
-          placeholder="Escreva para a Valeny AI…"
+          placeholder="Escreva para a Mayvis AI…"
           className="min-w-0 flex-1 rounded-full border border-borda bg-painel px-4 py-2.5 text-sm outline-none focus:border-venus"
         />
         <button
           type="button"
           onClick={voz.alternar}
           disabled={enviando || voz.estado === "transcrevendo"}
-          aria-label={voz.estado === "gravando" ? "Parar de gravar e enviar" : "Falar com a Valeny AI"}
+          aria-label={voz.estado === "gravando" ? "Parar de gravar e enviar" : "Falar com a Mayvis AI"}
           aria-pressed={voz.estado === "gravando"}
-          title={voz.estado === "gravando" ? "Gravando… toque para enviar" : voz.estado === "transcrevendo" ? "Entendendo o que você disse…" : "Falar com a Valeny AI"}
+          title={voz.estado === "gravando" ? "Gravando… toque para enviar" : voz.estado === "transcrevendo" ? "Entendendo o que você disse…" : "Falar com a Mayvis AI"}
           className={`grid size-11 place-items-center rounded-full border border-borda transition active:scale-95 disabled:opacity-40
             ${voz.estado === "gravando" ? "animate-pulse bg-rose-500 text-white" : "bg-painel text-suave hover:text-texto"}`}
         >

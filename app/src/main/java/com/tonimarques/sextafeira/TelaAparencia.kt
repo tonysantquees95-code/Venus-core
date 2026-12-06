@@ -172,7 +172,7 @@ class TelaAparencia(
         }
         conteudo.addView(rolagem)
         conteudo.addView(TextView(a).apply {
-            text = "Automática: as cores mudam devagar, nos tons da Valeny AI."
+            text = "Automática: as cores mudam devagar, nos tons da Mayvis AI."
             textSize = 11.5f
             setTextColor(MainActivity.COR_TEXTO_APAGADO)
             setPadding(0, a.dp(6), 0, 0)

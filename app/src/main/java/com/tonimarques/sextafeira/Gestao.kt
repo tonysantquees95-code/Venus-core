@@ -5,7 +5,7 @@ import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 /**
- * O que os ERPs com IA fazem de melhor, trazido para a Valeny AI:
+ * O que os ERPs com IA fazem de melhor, trazido para a Mayvis AI:
  * curva ABC e sugestão de compra com ponto de pedido (Estoque.ai, LEAFIO, Zoho),
  * clientes para recompra (Nuvemshop), calendário comercial (previsão sazonal)
  * e ações em lote, como promoção nos produtos parados (Shopify Sidekick).

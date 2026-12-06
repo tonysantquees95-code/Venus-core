@@ -159,7 +159,7 @@ class Cerebro(
 
     /**
      * Aprende uma frase que o Gemini resolveu com uma ferramenta sem detalhes variáveis
-     * (ex.: "acende o flash aí" → lanterna ligada). Da próxima vez, a Valeny AI resolve sozinha.
+     * (ex.: "acende o flash aí" → lanterna ligada). Da próxima vez, a Mayvis AI resolve sozinha.
      * Devolve true se aprendeu.
      */
     fun aprenderComIA(frase: String, ferramenta: String, args: Map<String, Any?>): Boolean {
@@ -372,7 +372,7 @@ class Cerebro(
         /**
          * "Ei Valen, coloca a música tal" → "coloca a música tal"; "Ei Valen" → "" (só a chamada);
          * "Valen, aumentar o volume" → "aumentar o volume" (sem a chamada só vale com exigirChamada = false).
-         * Se a frase não começa chamando a Valeny AI, devolve null. O resto sai com as palavras como foram ditas.
+         * Se a frase não começa chamando a Mayvis AI, devolve null. O resto sai com as palavras como foram ditas.
          */
         fun pedidoPorNome(texto: String, exigirChamada: Boolean = false): String? {
             val tokens = texto.replace("[unk]", " ").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
@@ -387,7 +387,7 @@ class Cerebro(
                 else -> return null
             }
             if (exigirChamada && !chamou) return null
-            // "Valeny AI": o "AI" faz parte do nome, não do pedido
+            // "Mayvis AI": o "AI" faz parte do nome, não do pedido
             val doNome = if (chaves.getOrNull(i) in setOf("valen", "valenial", "valeny", "valeni") && chaves.getOrNull(i + 1) == "ai") 2 else usadas
             return tokens.drop(i + doNome).joinToString(" ").trim().trimStart(',', '.', '!', ' ').trim()
         }
@@ -395,7 +395,7 @@ class Cerebro(
         /** Como o "ei" costuma sair escrito quando o reconhecimento não entende direito. */
         private val EI_MAL_OUVIDO = setOf("e", "a", "eh", "ehi", "hei", "ey", "eis", "he", "ae")
 
-        /** Exatamente "<ei mal ouvido> Valeny AI" (duas palavras): vale como "Ei Valen" mesmo com o nome sozinho desligado. */
+        /** Exatamente "<ei mal ouvido> Mayvis AI" (duas palavras): vale como "Ei Valen" mesmo com o nome sozinho desligado. */
         fun pareceChamadaCurta(texto: String): Boolean {
             val chaves = texto.replace("[unk]", " ").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
                 .map { ComandosLocais.normalizar(it).replace(Regex("[^a-z0-9]"), "") }
@@ -409,7 +409,7 @@ class Cerebro(
         private val CHAMADAS = setOf("ei", "oi", "ola", "hey", "opa", "ai", "fala", "e", "ok")
 
         /**
-         * Só o nome, sem "ativar": "Valeny AI", "ei Valen", "oi Valen". Frases com mais palavras
+         * Só o nome, sem "ativar": "Mayvis AI", "ei Valen", "oi Valen". Frases com mais palavras
          * ("o planeta Vênus é quente") não contam, para não acordar com qualquer conversa.
          */
         fun pareceSoONome(texto: String): Boolean {
@@ -473,7 +473,7 @@ class Cerebro(
 
         /**
          * Comando de música em fala livre ("pula essa", "diminui o volume para dez por cento", "aumenta o volume em 50%"),
-         * ou null. Só entende música: qualquer outra coisa é ignorada até chamarem a Valeny AI pelo nome.
+         * ou null. Só entende música: qualquer outra coisa é ignorada até chamarem a Mayvis AI pelo nome.
          */
         fun comandoDeMusica(texto: String, maxPalavras: Int = 10, exigirNome: Boolean = false): String? {
             if (Regex("\\[unk]").findAll(texto).count() >= 2) return null // muito barulho/letra de música: não é comando
@@ -564,8 +564,8 @@ class Cerebro(
 
         /**
          * Tira da frase o que é só conversa, para entender o pedido:
-         * "muito interessante Valeny AI e qual é a menor cidade da Itália" → "qual é a menor cidade da Itália";
-         * "não, eu quis perguntar qual é..." → "qual é..."; "abre o WhatsApp, Valeny AI" → "abre o WhatsApp".
+         * "muito interessante Mayvis AI e qual é a menor cidade da Itália" → "qual é a menor cidade da Itália";
+         * "não, eu quis perguntar qual é..." → "qual é..."; "abre o WhatsApp, Mayvis AI" → "abre o WhatsApp".
          * A normalização mantém o tamanho do texto, então os cortes valem para o original (com acentos).
          */
         fun limparFala(texto: String): String {

@@ -37,7 +37,7 @@ internal fun MainActivity.configurarCobranca() {
             "mercadopago" -> {
                 f.cartao("Passo a passo: Mercado Pago")
                 f.paragrafo("1. Toque em Abrir o Mercado Pago e entre com a conta da loja.\n" +
-                    "2. Toque em Criar aplicação. Dê um nome (ex.: Valeny AI), escolha Pagamentos online e Checkout Pro, e confirme.\n" +
+                    "2. Toque em Criar aplicação. Dê um nome (ex.: Mayvis AI), escolha Pagamentos online e Checkout Pro, e confirme.\n" +
                     "3. Na aplicação, abra Credenciais de produção (se pedir, ative informando o ramo e o site ou Instagram da loja).\n" +
                     "4. Copie o Access Token (começa com APP_USR-), volte aqui, cole e toque em Salvar e conferir.", 14f, android.graphics.Color.WHITE)
                 f.adicionar(f.botao("Abrir o Mercado Pago") { abrir(Cobranca.PROVEDORES.first { it.id == "mercadopago" }.site) }, 12)

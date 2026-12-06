@@ -103,7 +103,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
     internal var ouvirAposPermissao = false
     internal var naTela = false
     internal var corAtual = Color.parseColor("#36D6FF")
-    /** Botões que seguem o pacote de ícones escolhido (true = ícone com degradê próprio da Valeny AI). */
+    /** Botões que seguem o pacote de ícones escolhido (true = ícone com degradê próprio da Mayvis AI). */
     internal val botoesTema = mutableListOf<Pair<ImageButton, Boolean>>()
     internal var gaveta: Gaveta? = null
     private var saiuEm = 0L
@@ -121,21 +121,21 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
     internal val prefs by lazy { getSharedPreferences("config", Context.MODE_PRIVATE) }
     internal val tarefaVigilia = Runnable { iniciarVigilia() }
     internal var despertador: Despertador? = null
-    /** Ouve "Valeny AI", "chega", "espera"... enquanto ela fala, para dar para interromper. */
+    /** Ouve "Mayvis AI", "chega", "espera"... enquanto ela fala, para dar para interromper. */
     internal var interruptor: Interruptor? = null
     /** Até quando continuar tentando ouvir depois que ela fala (o reconhecedor desiste rápido no silêncio). */
     internal var escutaAte = 0L
     /** O último pedido e a ação feita, para anotar quando você diz "não foi isso". */
     internal var ultimoPedido: String? = null
     internal var ultimaAcaoFeita: String? = null
-    /** O que a Valeny AI acabou de dizer: o roteador usa para saber se a sua frase é resposta a ela. */
+    /** O que a Mayvis AI acabou de dizer: o roteador usa para saber se a sua frase é resposta a ela. */
     internal var ultimaDaVenus: String = ""
     internal val apagarTela = Runnable { window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
 
     // ------------------------------------------------------------ ciclo de vida
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Trava de segurança: sem Vetorial ID e licença válida (teste de 7 dias ou plano) a Valeny AI não abre.
+        // Trava de segurança: sem Vetorial ID e licença válida (teste de 7 dias ou plano) a Mayvis AI não abre.
         if (VetorialId.estado(this) !is Selo.Estado.Livre) {
             travada = true
             startActivity(Intent(this, TravaActivity::class.java))
@@ -392,7 +392,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
     // ------------------------------------------------- foco de áudio (música)
     internal var foco: android.media.AudioFocusRequest? = null
 
-    /** Enquanto a Valeny AI ouve e responde, a música pausa sozinha (e volta depois). */
+    /** Enquanto a Mayvis AI ouve e responde, a música pausa sozinha (e volta depois). */
     internal fun pedirFoco() {
         if (foco != null) return
         val audio = getSystemService(android.media.AudioManager::class.java) ?: return
@@ -652,7 +652,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
         aplicarIcones()
     }
 
-    /** Monta o visual de cada botão conforme o pacote (Valeny AI = degradê, Linha = traço na cor, Sólido = círculo na cor). */
+    /** Monta o visual de cada botão conforme o pacote (Mayvis AI = degradê, Linha = traço na cor, Sólido = círculo na cor). */
     internal fun aplicarIcones() = pintarIcones()
 
     /** Repinta todos os botões conforme o pacote; chamado também a cada mudança de cor do orbe. */
@@ -669,7 +669,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
         TelaAparencia(this) { aplicarTema() }.show()
     }
 
-    /** O Robô é parte da Valeny AI: abre a tela dele (liga/desliga, acesso às notificações, canais e últimas conversas). */
+    /** O Robô é parte da Mayvis AI: abre a tela dele (liga/desliga, acesso às notificações, canais e últimas conversas). */
     internal fun abrirRobo() {
         startActivity(Intent(this, com.tonimarques.sextafeira.robo.TelaRobo::class.java))
     }
@@ -880,7 +880,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
             try {
                 for (c in memoria.conversasSemResumo(3)) {
                     val transcricao = memoria.mensagensDaConversa(c.id, 120).filter { !it.texto.startsWith("Fontes: ") }
-                        .joinToString("\n") { (if (it.doUsuario) "Usuário: " else "Valeny AI: ") + it.texto }
+                        .joinToString("\n") { (if (it.doUsuario) "Usuário: " else "Mayvis AI: ") + it.texto }
                     val (titulo, resumo) = Gemini.resumirConversa(k, m, transcricao) ?: continue
                     memoria.definirResumo(c.id, titulo, resumo)
                 }
@@ -994,7 +994,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
             pedido = resto
         }
 
-        // "muito interessante Valeny AI e qual é..." → "qual é..."
+        // "muito interessante Mayvis AI e qual é..." → "qual é..."
         val original = pedido
         pedido = Cerebro.limparFala(pedido)
 
@@ -1110,7 +1110,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     /**
      * As regras não entenderam: primeiro vê se já aprendeu essa frase; senão o Gemini só interpreta qual ação é
-     * (a Valeny AI executa no celular). Se for conversa ou pergunta geral, segue o caminho de sempre.
+     * (a Mayvis AI executa no celular). Se for conversa ou pergunta geral, segue o caminho de sempre.
      */
     internal fun rotearOuPerguntar(pedido: String) {
         if (documentoAtivo() != null) {
@@ -1149,7 +1149,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
             // 2) o Gemini só interpreta qual ação é
             // o roteador também vê o que ela acabou de dizer: "Adoro a Human Nature" depois de "qual música você curtiu?" é resposta, não pedido
             val comFala = if (ultimaDaVenus.isBlank()) contexto else
-                (if (contexto.isBlank()) "" else "$contexto; ") + "última fala da Valeny AI: \"${ultimaDaVenus.take(300)}\""
+                (if (contexto.isBlank()) "" else "$contexto; ") + "última fala da Mayvis AI: \"${ultimaDaVenus.take(300)}\""
             val rotaBruta = Roteador.rotear(k, m, pedido, comFala)
             // trava: comentário de gosto ("adoro", "curto", "amo"…) nunca vira consulta de produto da loja
             val rota = rotaBruta?.takeUnless { Roteador.ehComentarioDeGosto(pedido) && it.acao in Roteador.ACOES_DE_PRODUTO }
@@ -1468,7 +1468,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
     }
 
-    /** Pesquisa e responde no chat: Google (pela IA) → pesquisa própria da Valeny AI → navegador, nessa ordem. */
+    /** Pesquisa e responde no chat: Google (pela IA) → pesquisa própria da Mayvis AI → navegador, nessa ordem. */
     internal fun buscaInteligente(termo: String) {
         val assistente = obterGemini()
         val conhecimento = ferramentas.conhecimento
@@ -1497,7 +1497,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
 
     /**
-     * Uma pergunta que os comandos não resolveram. A Valeny AI tenta sozinha primeiro:
+     * Uma pergunta que os comandos não resolveram. A Mayvis AI tenta sozinha primeiro:
      *  1. uma resposta que ela já deu antes;
      *  2. a pesquisa própria (Wikipédia, notícias acompanhadas, Google Notícias, DuckDuckGo);
      *  3. só então o Gemini (se houver chave e o modo independente estiver desligado).
@@ -1566,7 +1566,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
     }
 
-    /** Uma linha discreta no chat (ex.: a frase que a Valeny AI corrigiu). */
+    /** Uma linha discreta no chat (ex.: a frase que a Mayvis AI corrigiu). */
     internal fun mostrarNota(texto: String) {
         val vista = TextView(this).apply {
             text = texto
@@ -1582,7 +1582,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
         rolarParaBaixo()
     }
 
-    /** Depois que o Gemini resolve, a Valeny AI aprende para resolver sozinha da próxima vez. */
+    /** Depois que o Gemini resolve, a Mayvis AI aprende para resolver sozinha da próxima vez. */
     internal fun aprenderComResposta(pedido: String, resposta: Gemini.RespostaIA) {
         try {
             if (resposta.chamadas.size == 1) {
@@ -1636,7 +1636,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
             contentDescription = "Ver as ${fontes.size} fontes"
             setOnClickListener { listarFontes(fontes) }
         }
-        // uma bolinha por fonte (até 3), com a cor da Valeny AI
+        // uma bolinha por fonte (até 3), com a cor da Mayvis AI
         repeat(minOf(3, fontes.size)) { i ->
             selo.addView(View(this).apply {
                 background = GradientDrawable().apply {
@@ -1774,7 +1774,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 } else {
                     tirarBalaoVivo()
                     Registro.anotar(this, "ia", resposta.texto, pedido)
-                    // Gemini fora do ar: no papo solto vale a frase pronta; no resto a Valeny AI pesquisa sozinha antes de desistir.
+                    // Gemini fora do ar: no papo solto vale a frase pronta; no resto a Mayvis AI pesquisa sozinha antes de desistir.
                     if (reserva != null) responder(reserva) else pesquisarSozinha(pedido, amplo = true, depoisIA = false, motivo = "Essa eu ainda não sei sozinha, e o Gemini não respondeu agora.")
                 }
             }
@@ -1949,7 +1949,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
         tocador = null
     }
 
-    /** Você falou "Valeny AI", "chega", "espera"... durante a fala: ela se cala e passa a ouvir. */
+    /** Você falou "Mayvis AI", "chega", "espera"... durante a fala: ela se cala e passa a ouvir. */
     internal fun interromperFala() {
         if (!falando) return
         pararFala()
@@ -2420,7 +2420,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
     // ----------------------------------------------------------- estudo diário
     internal var estudando = false
 
-    /** Story em sequência: depois de postar no Instagram e voltar, a Valeny AI abre o WhatsApp com a mesma imagem para o status. */
+    /** Story em sequência: depois de postar no Instagram e voltar, a Mayvis AI abre o WhatsApp com a mesma imagem para o status. */
     internal var whatsappDepois: java.io.File? = null
     internal var saiuParaOInstagram = false
 

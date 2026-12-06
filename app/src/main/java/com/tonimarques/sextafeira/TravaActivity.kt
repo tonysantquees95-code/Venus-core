@@ -20,7 +20,7 @@ import android.widget.TextView
 import org.json.JSONObject
 
 /**
- * Trava de segurança: a Valeny AI só abre com Vetorial ID e licença válida (teste de 7 dias ou plano).
+ * Trava de segurança: a Mayvis AI só abre com Vetorial ID e licença válida (teste de 7 dias ou plano).
  * Tela única com três estados: entrar/criar conta (com recuperação de senha), "o seu teste acabou" e "confirmando a conta".
  */
 class TravaActivity : Activity() {
@@ -74,7 +74,7 @@ class TravaActivity : Activity() {
     private fun link(rotulo: String, acao: () -> Unit) = TextView(this).apply {
         text = rotulo; textSize = 13f; setTextColor(Color.rgb(170, 170, 190)); gravity = Gravity.CENTER; setPadding(0, dp(14), 0, dp(14)); setOnClickListener { acao() }
     }.also { corpo.addView(it, LinearLayout.LayoutParams(-1, -2)) }
-    private fun limparTela() { corpo.removeAllViews(); corpo.addView(titulo("Valeny AI").also { it.textSize = 30f }) }
+    private fun limparTela() { corpo.removeAllViews(); corpo.addView(titulo("Mayvis AI").also { it.textSize = 30f }) }
     private fun aviso(t: String) = android.widget.Toast.makeText(this, t, android.widget.Toast.LENGTH_LONG).show()
     private fun emFundo(trabalho: () -> Nuvem.Resposta, pronto: (Nuvem.Resposta?) -> Unit) {
         if (ocupado) return
@@ -88,7 +88,7 @@ class TravaActivity : Activity() {
     // ------------------------------------------------------------------ entrar / criar conta
     private fun mostrarLogin(email0: String = "") {
         limparTela()
-        corpo.addView(texto(VetorialId.pegarAviso(this).ifBlank { if (criar) "Crie o seu Vetorial ID. Conta nova ganha 7 dias de teste grátis." else "Entre com o seu Vetorial ID para usar a Valeny AI." }))
+        corpo.addView(texto(VetorialId.pegarAviso(this).ifBlank { if (criar) "Crie o seu Vetorial ID. Conta nova ganha 7 dias de teste grátis." else "Entre com o seu Vetorial ID para usar a Mayvis AI." }))
         val nome = if (criar) campo("Nome da loja ou o seu nome", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS) else null
         val fone = if (criar) campo("Celular com DDD (para recuperar a senha)", InputType.TYPE_CLASS_PHONE) else null
         val email = campo("E-mail", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS).also { it.setText(email0) }
@@ -99,7 +99,7 @@ class TravaActivity : Activity() {
             if (rec != null && !rec.preenchidos()) return@botao aviso("Preencha a recuperação: senha de 6 números e pergunta secreta, cada uma duas vezes.")
             enviarLogin(email.text.toString().trim(), senha.text.toString(), nome?.text?.toString().orEmpty().trim(), fone?.text?.toString().orEmpty().trim(), null, null, rec?.json())
         }
-        link("Não usa mais o app Android? Abrir a Valeny AI na web") { abrirWeb() }
+        link("Não usa mais o app Android? Abrir a Mayvis AI na web") { abrirWeb() }
         link(if (criar) "Já tenho conta" else "Criar conta") { criar = !criar; mostrarLogin(email.text.toString().trim()) }
         if (!criar) link("Esqueci minha senha") { mostrarRecuperacao(email.text.toString().trim()) }
     }
@@ -185,9 +185,9 @@ class TravaActivity : Activity() {
     private fun mostrarApkEncerrado() {
         limparTela()
         corpo.addView(titulo("Agora é pela web"))
-        corpo.addView(texto("Este aplicativo para Android não é mais utilizado e a sua conta foi desconectada dele. A Valeny AI agora funciona pelo navegador, com a mesma conta e senha."))
+        corpo.addView(texto("Este aplicativo para Android não é mais utilizado e a sua conta foi desconectada dele. A Mayvis AI agora funciona pelo navegador, com a mesma conta e senha."))
         corpo.addView(texto("Depois de abrir, toque em Instalar, no alto da tela, para criar o atalho. Você já pode desinstalar este aplicativo."))
-        botao("Abrir a Valeny AI na web", true) { abrirWeb() }
+        botao("Abrir a Mayvis AI na web", true) { abrirWeb() }
         link("Sou o administrador") { VetorialId.liberarEntrada(this); mostrarLogin() }
     }
 

@@ -14,7 +14,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 
 /**
- * O pop-up da Valeny AI: só o orbe na parte de baixo da tela, ouvindo e respondendo,
+ * O pop-up da Mayvis AI: só o orbe na parte de baixo da tela, ouvindo e respondendo,
  * sem abrir o app inteiro. Usa toda a inteligência da tela principal (é uma versão dela)
  * e se fecha sozinho quando a conversa termina.
  */

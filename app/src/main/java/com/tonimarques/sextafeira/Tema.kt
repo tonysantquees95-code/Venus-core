@@ -6,9 +6,9 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * Aparência da Valeny AI: modelo do orbe, pacote de ícones e a cor (paleta). Tudo é lógica pura e guardada
+ * Aparência da Mayvis AI: modelo do orbe, pacote de ícones e a cor (paleta). Tudo é lógica pura e guardada
  * em SharedPreferences, para a tela aplicar na hora e para os testes rodarem sem o Android.
- * Cor 0 = automática (as cores oscilam em torno dos tons da Valeny AI, como sempre foi).
+ * Cor 0 = automática (as cores oscilam em torno dos tons da Mayvis AI, como sempre foi).
  */
 object Tema {
     const val PREF_MODELO = "tema_modelo"
@@ -21,7 +21,7 @@ object Tema {
         ONDA("Onda", "Ondas atravessando a esfera"), FLUTUAR("Flutuar", "Balança e inclina com leveza"),
     }
     enum class Icones(val rotulo: String, val descricao: String) {
-        VENUS("Valeny AI", "Identidade da Valeny AI"), LINHA("Linha", "Traço fino e arredondado"), SOLIDO("Técnico", "Bloco sólido e firme"),
+        VENUS("Mayvis AI", "Identidade da Mayvis AI"), LINHA("Linha", "Traço fino e arredondado"), SOLIDO("Técnico", "Bloco sólido e firme"),
         NEON("Neon", "Contorno luminoso"), VIDRO("Duotone", "Miolo translúcido, vidro fosco"),
     }
 
@@ -30,7 +30,7 @@ object Tema {
     /** Cores prontas (0xRRGGBB, sem transparência). A primeira, 0, é "automática". */
     val PREDEFINIDAS = listOf(
         Predefinida("Automática", 0),
-        Predefinida("Valeny AI", 0xE36BD0),
+        Predefinida("Mayvis AI", 0xE36BD0),
         Predefinida("Ciano", 0x36D6FF),
         Predefinida("Âmbar", 0xF5B93A),
         Predefinida("Esmeralda", 0x2ECC8F),

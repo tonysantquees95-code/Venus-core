@@ -41,7 +41,7 @@ import java.util.Calendar
 import java.util.Locale
 
 /*
- * O que eu aprendi: ver e apagar o que a Valeny AI aprendeu.
+ * O que eu aprendi: ver e apagar o que a Mayvis AI aprendeu.
  * Funções da tela principal (MainActivity) separadas por assunto; o comportamento é o mesmo de antes.
  */
 

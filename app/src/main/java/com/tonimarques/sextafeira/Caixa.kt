@@ -12,7 +12,7 @@ import android.widget.Button
 import android.widget.TextView
 
 /**
- * Janelinhas de pergunta/confirmação com o visual atual da Valeny AI: cor escolhida pela pessoa (título, borda, botões),
+ * Janelinhas de pergunta/confirmação com o visual atual da Mayvis AI: cor escolhida pela pessoa (título, borda, botões),
  * cantos e vidro escuro iguais aos cartões das telas de Ajustes. Troque `AlertDialog.Builder` por `CaixaBuilder`.
  */
 internal open class CaixaBuilder(contexto: Context) : AlertDialog.Builder(contexto) {

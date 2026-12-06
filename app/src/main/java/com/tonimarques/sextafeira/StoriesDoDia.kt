@@ -40,7 +40,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Stories do dia: duas vezes por dia (manhã e tarde) a Valeny AI publica sozinha no Instagram da loja um story de
+ * Stories do dia: duas vezes por dia (manhã e tarde) a Mayvis AI publica sozinha no Instagram da loja um story de
  * dica ou curiosidade do ramo da loja (bem-estar e intimidade só nas lojas desse ramo), com fundo preto, rosa neon,
  * logo e foto de um produto da loja ao fundo. Vêm ligados só na primeira loja; as outras ligam em Publicações.
  *
@@ -106,7 +106,7 @@ object StoriesDoDia {
     }
 
     /**
-     * Story da tarde com enquete: a API do Instagram não coloca adesivos, então a Valeny AI prepara a imagem
+     * Story da tarde com enquete: a API do Instagram não coloca adesivos, então a Mayvis AI prepara a imagem
      * (com espaço para a enquete), copia a pergunta e abre o Instagram; você põe o adesivo e publica.
      */
     fun tardeInterativa(ctx: Context) = prefs(ctx).getBoolean("tarde_interativa", false)
@@ -394,7 +394,7 @@ object StoriesDoDia {
         Diario.anotar(ctx, "instagram", "Story da ${nomeTurno(turno)} preparado para postar com um toque ($motivo): ${tema.titulo}", "automatico", ok = false)
         val gerente = ctx.getSystemService(NotificationManager::class.java)
         gerente.createNotificationChannel(NotificationChannel(CANAL, "Stories do dia", NotificationManager.IMPORTANCE_DEFAULT))
-        // o toque passa pela Valeny AI: abre o Instagram e, quando você volta, o status do WhatsApp com a mesma imagem
+        // o toque passa pela Mayvis AI: abre o Instagram e, quando você volta, o status do WhatsApp com a mesma imagem
         val emSequencia = PendingIntent.getActivity(
             ctx, 74_220,
             Intent(ctx, MainActivity::class.java).setAction(ACAO_INTERATIVO).putExtra("arquivo", arquivo.name).putExtra("pergunta", "")
@@ -459,7 +459,7 @@ object StoriesDoDia {
     private fun avisarEnquete(ctx: Context, tema: Tema, arquivo: File) {
         val gerente = ctx.getSystemService(NotificationManager::class.java)
         gerente.createNotificationChannel(NotificationChannel(CANAL, "Stories do dia", NotificationManager.IMPORTANCE_DEFAULT))
-        // o toque passa pela Valeny AI, que copia a pergunta e abre o Instagram
+        // o toque passa pela Mayvis AI, que copia a pergunta e abre o Instagram
         val instagram = PendingIntent.getActivity(
             ctx, 74_210,
             Intent(ctx, MainActivity::class.java).setAction(ACAO_INTERATIVO).putExtra("arquivo", arquivo.name).putExtra("pergunta", tema.pergunta)
@@ -828,7 +828,7 @@ object StoriesDoDia {
     private const val LOGO = "/_cdn/static/5fca2697-82ee-406c-9472-4a112f72f1b7-C-pia-de-C-pia-de-Logotipo-Boutique_20261026_013613_0000.png"
 
     private fun baixarImagem(url: String): Bitmap? {
-        // foto do catálogo da Valeny AI (loja sem site): já está no celular
+        // foto do catálogo da Mayvis AI (loja sem site): já está no celular
         if (url.startsWith("file://")) return BitmapFactory.decodeFile(url.removePrefix("file://"))
         val c = URL(url).openConnection() as HttpURLConnection
         return try {

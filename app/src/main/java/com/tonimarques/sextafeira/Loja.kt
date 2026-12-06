@@ -20,7 +20,7 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * Ligação da Valeny AI com a loja Desejo de Intimidade (site no Floot).
+ * Ligação da Mayvis AI com a loja Desejo de Intimidade (site no Floot).
  * Entra como o administrador da loja (o mesmo login do painel), pela internet, e lê pedidos e estoque.
  * A senha fica guardada só no celular, criptografada pela chave segura do Android.
  * Os dados dos clientes ficam no celular: nada disso é enviado ao Gemini.
@@ -35,7 +35,7 @@ class Loja(private val contexto: Context) {
     /** Loja em outra plataforma (Shopify, WooCommerce, Nuvemshop); null = site no Floot (o padrão). */
     private val externa: Plataformas.Adaptador? get() = Plataformas.ativa(contexto)
     private val ehFloot get() = Plataformas.tipo(contexto) == "floot"
-    /** Sem site: catálogo dentro da Valeny AI. */
+    /** Sem site: catálogo dentro da Mayvis AI. */
     val ehInterno get() = Plataformas.tipo(contexto) == "interno"
 
     // ------------------------------------------------------------- conta
@@ -294,7 +294,7 @@ class Loja(private val contexto: Context) {
                 return "Pronto: venda registrada (${dinheiro(v.totalCentavos)})." + (p.estoque?.let { " ${p.nome} fica com ${(it - a.valor).coerceAtLeast(0)} no estoque." } ?: "")
             }
             "custo" -> {
-                if (x !is CatalogoInterno) throw ErroDaLoja("O custo do produto só fica guardado no site próprio ou no catálogo da Valeny AI por enquanto.")
+                if (x !is CatalogoInterno) throw ErroDaLoja("O custo do produto só fica guardado no site próprio ou no catálogo da Mayvis AI por enquanto.")
                 val p = a.produto!!
                 x.mudarProduto(p, "custo", a.valor)
                 return "Pronto: custo de ${p.nome} cadastrado em ${dinheiro(a.valor!!)}."
@@ -341,8 +341,8 @@ class Loja(private val contexto: Context) {
 
     fun ligarRobo(ligado: Boolean): String {
         enviar("/_api/admin/robo_ligar", JSONObject().put("ligado", ligado))
-        return if (ligado) "Robô ligado: a Valeny AI volta a responder o WhatsApp e o Instagram da loja."
-        else "Robô desligado: a Valeny AI parou de responder o WhatsApp e o Instagram até você pedir para ligar."
+        return if (ligado) "Robô ligado: a Mayvis AI volta a responder o WhatsApp e o Instagram da loja."
+        else "Robô desligado: a Mayvis AI parou de responder o WhatsApp e o Instagram até você pedir para ligar."
     }
 
     /** Envia a foto do produto para o site e devolve o endereço dela. */
@@ -362,7 +362,7 @@ class Loja(private val contexto: Context) {
     fun marcarStory(id: Int, onde: String): String = enviar("/_api/admin/stories_marcar", JSONObject().put("id", id).put("onde", onde)).optString("por")
 
     /**
-     * Entrega ao site as regras de venda (pagamento, frete, retirada…), as mesmas que a Valeny AI usa no app,
+     * Entrega ao site as regras de venda (pagamento, frete, retirada…), as mesmas que a Mayvis AI usa no app,
      * com o resumo e as respostas prontas (o robô e o Direct do Instagram respondem com elas).
      */
     fun enviarRegrasDeVenda(regras: RegrasDeVenda, loja: String) {
@@ -377,7 +377,7 @@ class Loja(private val contexto: Context) {
     /** Pedidos novos da página Publicações (o site já marca como "fazendo"). */
     fun pedidosDePublicacao(): List<PedidosDoSite.Pedido> {
         val json = buscar("/_api/admin/pedidos_publicacao")
-        // o site manda junto o canal de aviso (ntfy): com ele, a Valeny AI só pergunta ao site quando há novidade
+        // o site manda junto o canal de aviso (ntfy): com ele, a Mayvis AI só pergunta ao site quando há novidade
         PedidosDoSite.guardarCanal(contexto, json.optString("aviso").takeIf { it.isNotBlank() && it != "null" })
         return PedidosDoSite.lerPedidos(json)
     }
@@ -396,7 +396,7 @@ class Loja(private val contexto: Context) {
         )
     }
 
-    /** As ideias de post da Valeny AI, para a página Publicações do site. */
+    /** As ideias de post da Mayvis AI, para a página Publicações do site. */
     fun enviarIdeias(ideias: JSONArray) {
         enviar("/_api/admin/ideias", JSONObject().put("ideias", ideias))
     }

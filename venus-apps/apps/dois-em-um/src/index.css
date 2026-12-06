@@ -60,7 +60,7 @@ body {
 .pf-contato { font-size: 14pt; font-weight: 700; }
 .pf-suave { font-size: 10pt; color: #555; }
 
-/* Barra de rolagem no tema da Valeny AI: escondida e só aparece quando o mouse passa por cima da área rolável. */
+/* Barra de rolagem no tema da Mayvis AI: escondida e só aparece quando o mouse passa por cima da área rolável. */
 * { scrollbar-width: none; }
 *:hover { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-venus) 35%, var(--color-fundo)) transparent; }
 *::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }

@@ -1,4 +1,4 @@
-// Respostas "ao vivo" da Valeny AI web, como no celular: cotação (AwesomeAPI), previsão (Open-Meteo)
+// Respostas "ao vivo" da Mayvis AI web, como no celular: cotação (AwesomeAPI), previsão (Open-Meteo)
 // e pesquisa na internet (rota /chat do servidor: Tavily + Gemini com busca do Google).
 // Sem imports relativos para poder ser testado direto pelo node.
 

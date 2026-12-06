@@ -151,7 +151,7 @@ object Documentos {
         return c.copy(feitos = c.feitos + chave(tipo, numero))
     }
 
-    /** No plano pago o documento sai sem a marca da Valeny AI no rodapé. */
+    /** No plano pago o documento sai sem a marca da Mayvis AI no rodapé. */
     fun comMarca(semLimite: Boolean): Boolean = !semLimite
 
     /** Texto de uso para a tela. */

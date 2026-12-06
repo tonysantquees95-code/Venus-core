@@ -11,7 +11,7 @@ import kotlin.math.roundToLong
 import kotlin.math.sqrt
 
 /**
- * Raciocínio que a Valeny AI faz sozinha, sem internet:
+ * Raciocínio que a Mayvis AI faz sozinha, sem internet:
  *  - contas ("quanto é 25 vezes 4", "15% de 200", "raiz de 144", "dois mil mais quinhentos");
  *  - conversões ("quantos quilômetros são 10 milhas", "30 graus celsius em fahrenheit");
  *  - datas ("quantos dias faltam para o natal", "quando é o carnaval", "que dia cai a páscoa").
@@ -35,7 +35,7 @@ object Calculadora {
     @Volatile
     var ultimoResultado: Double? = null
 
-    /** Mensagens recentes da conversa (suas e da Valeny AI), a mais nova no fim. */
+    /** Mensagens recentes da conversa (suas e da Mayvis AI), a mais nova no fim. */
     private val recentes = ArrayDeque<String>()
 
     /** Guarda uma mensagem da conversa, para "25% desse valor", "o frete mais o produto"... */

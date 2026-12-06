@@ -15,7 +15,7 @@ import java.util.TimeZone
 
 /**
  * Pedidos da página Publicações do site (a Natália no iPhone): "gerar outro story", "programar post" e
- * "programar story" de uma ideia. A Valeny AI confere a cada 2 minutos com um alarme exato que se reagenda;
+ * "programar story" de uma ideia. A Mayvis AI confere a cada 2 minutos com um alarme exato que se reagenda;
  * a VigiaDaLoja (15 min) e a abertura do app servem de rede de segurança. Com o celular parado há muito
  * tempo (modo soneca), o Android pode espaçar os alarmes para uns 9 a 15 minutos.
  * Também manda para o site as ideias de post (quando mudam), para aparecerem na página.
@@ -62,7 +62,7 @@ object PedidosDoSite {
         return doServidor.orEmpty() + doNtfy.orEmpty()
     }
 
-    /** O canal de avisos no servidor da Valeny AI (Cloudflare). Null se não deu para olhar. */
+    /** O canal de avisos no servidor da Mayvis AI (Cloudflare). Null se não deu para olhar. */
     private fun avisosDoServidor(ctx: Context, canal: String): List<String>? {
         if (!Servidor.configurado()) return null
         val p = prefs(ctx)
@@ -191,7 +191,7 @@ object PedidosDoSite {
             when (p.tipo) {
                 "story_outro" -> outroStory(ctx, loja, p.turno ?: "tarde")
                 "post", "story" -> programarIdeia(ctx, loja, p)
-                else -> Resultado(false, "Não sei fazer esse pedido (${p.tipo}). Atualize a Valeny AI app.", null)
+                else -> Resultado(false, "Não sei fazer esse pedido (${p.tipo}). Atualize a Mayvis AI app.", null)
             }
         } catch (e: Exception) {
             Resultado(false, "Não consegui: ${e.message ?: "erro"}", null)
@@ -200,7 +200,7 @@ object PedidosDoSite {
         try {
             loja.responderPedidoDePublicacao(p.id, r.ok, r.texto, r.imagemUrl)
         } catch (e: Exception) {
-            // o site não recebeu: depois de 15 min ele devolve o pedido para a fila e a Valeny AI tenta de novo
+            // o site não recebeu: depois de 15 min ele devolve o pedido para a fila e a Mayvis AI tenta de novo
         }
     }
 
@@ -225,7 +225,7 @@ object PedidosDoSite {
         val quando = p.quando ?: return Resultado(false, "Faltou o horário.", null)
         if (quando < System.currentTimeMillis()) return Resultado(false, "O horário escolhido já passou. Peça de novo com outro horário.", null)
         val item = Memoria(ctx).itensDoTipo("ideia_post", 80).firstOrNull { it.id == id }
-            ?: return Resultado(false, "Essa ideia não está mais na Valeny AI (o estudo da semana trocou as ideias).", null)
+            ?: return Resultado(false, "Essa ideia não está mais na Mayvis AI (o estudo da semana trocou as ideias).", null)
         val ideia = IdeiasDePost.ler(item)
         val tipo = if (p.tipo == "story") "story" else "feed"
         val produto = try {
