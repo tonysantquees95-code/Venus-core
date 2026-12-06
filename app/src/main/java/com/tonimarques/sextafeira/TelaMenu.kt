@@ -120,7 +120,7 @@ internal fun MainActivity.abrirMenu(@Suppress("UNUSED_PARAMETER") ancora: View) 
         TelaDeAjustes.Secao(
             "Conta e modos de uso", listOf(
                 TelaDeAjustes.Ajuste("Vetorial ID", {
-                    if (VetorialId.logado(this)) "Conectada como ${VetorialId.email(this)}. Mesma conta no Windows, iPhone, Vindexial e Vortexial."
+                    if (VetorialId.logado(this)) "Conectada como ${VetorialId.email(this)}. Mesma conta no Windows, iPhone, Vlop Clean e RoyalHub."
                     else "Entre com e-mail e senha para usar a conta em todos os aparelhos e sincronizar o tema."
                 }) { abrirConta() },
                 TelaDeAjustes.Ajuste("Meus dispositivos", { "Até 3 aparelhos vinculados e 2 usando ao mesmo tempo. Encerre sessões à distância." }) { abrirDispositivos() },

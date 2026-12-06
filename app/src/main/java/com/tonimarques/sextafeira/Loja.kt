@@ -331,7 +331,7 @@ class Loja(private val contexto: Context) {
 
     fun prepararStatus(id: Int, status: String, rastreio: String?): Preparo = montarStatus(pedidos(), id, status, rastreio)
 
-    // ------------------------------------------------------------- Valen Robô (WhatsApp e Instagram)
+    // ------------------------------------------------------------- Mayvis Robô (WhatsApp e Instagram)
     /** Como está o robô: ligado, atendimentos de hoje e clientes esperando a loja. */
     fun robo(): String = try {
         montarRobo(buscar("/_api/admin/robo"))

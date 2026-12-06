@@ -512,7 +512,7 @@ open class MainActivity : Activity(), TextToSpeech.OnInitListener {
         nomes.addView(subtitulo)
         cabecalho.addView(nomes, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         // Publicações (stories, posts, Instagram e status) ao lado dos ajustes
-        val botaoRobo = botaoIcone(R.drawable.ic_robo, "Valen Robô", COR_TEXTO_APAGADO) { abrirRobo() }.apply {
+        val botaoRobo = botaoIcone(R.drawable.ic_robo, "Mayvis Robô", COR_TEXTO_APAGADO) { abrirRobo() }.apply {
             setPadding(dp(9), dp(9), dp(9), dp(9))
         }
         botoesTema += botaoRobo to true

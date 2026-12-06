@@ -79,7 +79,7 @@ object Consciencia {
         if (StoriesDoDia.ligado(ctx)) "stories automáticos ligados" else null,
         if (Estudo.ligado(ctx)) null else "estudo diário desligado",
         try {
-            Atualizador(ctx).versaoDoRobo()?.let { "Valen Robô 1.$it instalado" }
+            Atualizador(ctx).versaoDoRobo()?.let { "Mayvis Robô 1.$it instalado" }
         } catch (e: Exception) {
             null
         },
@@ -103,7 +103,7 @@ object Consciencia {
         val ultimaReserva = if (SegundaIA.ultimaVez > 0) Diario.hora(SegundaIA.ultimaVez) else "ainda não usada nesta sessão"
         return listOf(
             "IDENTIDADE: ${Marca.nome} ${versao(ctx)}, assistente pessoal e comercial do ${Perfil.dono}, app Android próprio. Também existem " +
-                (if (Perfil.primeiraLoja) "a Mayvis AI da Loja (atende no site desejo-de-intimidade.tonysantquees95.workers.dev) e " else "") + "o Valen Robô (responde o WhatsApp Business pelas notificações).",
+                (if (Perfil.primeiraLoja) "a Mayvis AI da Loja (atende no site desejo-de-intimidade.tonysantquees95.workers.dev) e " else "") + "o Mayvis Robô (responde o WhatsApp Business pelas notificações).",
             "CÉREBRO (ordem): ${cerebro(ctx).joinToString(" → ")}. IA reserva usada pela última vez: $ultimaReserva. Voz: ${VozNeural.resumo(ctx)}",
             "ESTADO: ${estadoCurto(ctx)}.",
             "MEMÓRIA: $contagem. $estudo.",

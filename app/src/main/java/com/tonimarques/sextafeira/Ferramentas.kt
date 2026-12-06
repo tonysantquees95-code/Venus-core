@@ -67,20 +67,20 @@ class Ferramentas(private val activity: Activity, private val memoria: Memoria? 
         .put(
             funcao(
                 "vortex",
-                "Pede ao Vortexial (central de jogos retrô do computador ou do celular, que precisa estar aberto) para abrir um jogo pelo nome " +
-                    "ou para otimizar o próprio Vortexial.",
+                "Pede ao RoyalHub (central de jogos retrô do computador ou do celular, que precisa estar aberto) para abrir um jogo pelo nome " +
+                    "ou para otimizar o próprio RoyalHub.",
                 listOf("acao"),
-                "acao" to opcoes("O que o Vortexial deve fazer.", "abrir_jogo", "otimizar"),
+                "acao" to opcoes("O que o RoyalHub deve fazer.", "abrir_jogo", "otimizar"),
                 "jogo" to texto("Nome do jogo a abrir (só para abrir_jogo), como a pessoa falou.")
             )
         )
         .put(
             funcao(
                 "vindex",
-                "Pede ao Vindexial (otimizador do computador ou do celular, que precisa estar aberto) para otimizar o sistema com 1 clique " +
+                "Pede ao Vlop Clean (otimizador do computador ou do celular, que precisa estar aberto) para otimizar o sistema com 1 clique " +
                     "(limpeza segura de temporários e memória) ou para dizer como está o aparelho (CPU, memória, disco).",
                 listOf("acao"),
-                "acao" to opcoes("O que o Vindexial deve fazer.", "otimizar", "diagnostico")
+                "acao" to opcoes("O que o Vlop Clean deve fazer.", "otimizar", "diagnostico")
             )
         )
         .put(
@@ -886,51 +886,51 @@ class Ferramentas(private val activity: Activity, private val memoria: Memoria? 
     /** Conta do Vetorial ID pela conversa (status da assinatura, conectar, dispositivos, sair). Roda fora da tela principal. */
     /** Pede ao Vortex pela nuvem (Vetorial ID) e espera a resposta dele por até 50 segundos. */
     private fun vortexPedir(acao: String, jogo: String): String {
-        if (!VetorialId.logado(activity)) return "Entre com o seu Vetorial ID para eu falar com o Vortexial."
+        if (!VetorialId.logado(activity)) return "Entre com o seu Vetorial ID para eu falar com o RoyalHub."
         val ac = if (acao == "otimizar") "otimizar" else "abrir_jogo"
-        if (ac == "abrir_jogo" && jogo.isBlank()) return "Qual jogo você quer abrir no Vortexial?"
+        if (ac == "abrir_jogo" && jogo.isBlank()) return "Qual jogo você quer abrir no RoyalHub?"
         val token = VetorialId.token(activity)
         val r = Nuvem.bruto(activity, "POST", "/vortex/pedidos", JSONObject().put("comando", ac).put("argumento", jogo), token)
         if (!r.ok) return when (r.json.optString("codigo")) {
-            "vortex_fechado" -> "O Vortexial não está aberto no seu aparelho agora. Abra o Vortexial e me peça de novo."
-            "vortex_nao_liberado" -> "O Vortexial não está liberado na sua conta. Veja os pacotes em Conta."
-            else -> "Não consegui falar com o Vortexial: ${r.erro()}"
+            "vortex_fechado" -> "O RoyalHub não está aberto no seu aparelho agora. Abra o RoyalHub e me peça de novo."
+            "vortex_nao_liberado" -> "O RoyalHub não está liberado na sua conta. Veja os pacotes em Conta."
+            else -> "Não consegui falar com o RoyalHub: ${r.erro()}"
         }
         val id = r.json.optString("id")
         val fim = System.currentTimeMillis() + 50_000
         while (System.currentTimeMillis() < fim) {
             Thread.sleep(2_000)
             val s = Nuvem.bruto(activity, "GET", "/vortex/pedidos/$id", null, token)
-            if (!s.ok) return "Não consegui acompanhar o pedido ao Vortexial: ${s.erro()}"
+            if (!s.ok) return "Não consegui acompanhar o pedido ao RoyalHub: ${s.erro()}"
             when (s.json.optString("status")) {
-                "concluido" -> return "Vortexial: " + s.json.optString("resumo").ifBlank { "pronto." }
-                "falhou" -> return "O Vortexial não conseguiu: " + s.json.optString("resumo").ifBlank { "erro desconhecido." }
-                "expirado" -> return "O Vortexial não respondeu a tempo."
+                "concluido" -> return "RoyalHub: " + s.json.optString("resumo").ifBlank { "pronto." }
+                "falhou" -> return "O RoyalHub não conseguiu: " + s.json.optString("resumo").ifBlank { "erro desconhecido." }
+                "expirado" -> return "O RoyalHub não respondeu a tempo."
             }
         }
-        return "Pedi ao Vortexial, mas ele ainda não respondeu. Veja a tela dele."
+        return "Pedi ao RoyalHub, mas ele ainda não respondeu. Veja a tela dele."
     }
 
     /** Pede a ação ao Vindex pela nuvem (Vetorial ID) e espera a resposta dele por até 50 segundos. */
     private fun vindexPedir(acao: String): String {
-        if (!VetorialId.logado(activity)) return "Entre com o seu Vetorial ID para eu falar com o Vindexial."
+        if (!VetorialId.logado(activity)) return "Entre com o seu Vetorial ID para eu falar com o Vlop Clean."
         val ac = if (acao == "diagnostico") "diagnostico" else "otimizar"
         val token = VetorialId.token(activity)
         val r = Nuvem.bruto(activity, "POST", "/vindex/pedidos", JSONObject().put("comando", ac), token)
-        if (!r.ok) return if (r.json.optString("codigo") == "vindex_fechado") "O Vindexial não está aberto no seu aparelho agora. Abra o Vindexial e me peça de novo." else "Não consegui falar com o Vindexial: ${r.erro()}"
+        if (!r.ok) return if (r.json.optString("codigo") == "vindex_fechado") "O Vlop Clean não está aberto no seu aparelho agora. Abra o Vlop Clean e me peça de novo." else "Não consegui falar com o Vlop Clean: ${r.erro()}"
         val id = r.json.optString("id")
         val fim = System.currentTimeMillis() + 50_000
         while (System.currentTimeMillis() < fim) {
             Thread.sleep(2_000)
             val s = Nuvem.bruto(activity, "GET", "/vindex/pedidos/$id", null, token)
-            if (!s.ok) return "Não consegui acompanhar o pedido ao Vindexial: ${s.erro()}"
+            if (!s.ok) return "Não consegui acompanhar o pedido ao Vlop Clean: ${s.erro()}"
             when (s.json.optString("status")) {
-                "concluido" -> return "Vindexial: " + s.json.optString("resumo").ifBlank { "pronto." }
-                "falhou" -> return "O Vindexial não conseguiu: " + s.json.optString("resumo").ifBlank { "erro desconhecido." }
-                "expirado" -> return "O Vindexial não respondeu a tempo."
+                "concluido" -> return "Vlop Clean: " + s.json.optString("resumo").ifBlank { "pronto." }
+                "falhou" -> return "O Vlop Clean não conseguiu: " + s.json.optString("resumo").ifBlank { "erro desconhecido." }
+                "expirado" -> return "O Vlop Clean não respondeu a tempo."
             }
         }
-        return "Pedi ao Vindexial, mas ele ainda não respondeu. Veja a tela dele."
+        return "Pedi ao Vlop Clean, mas ele ainda não respondeu. Veja a tela dele."
     }
 
     private fun contaVetorial(acao: String): String {

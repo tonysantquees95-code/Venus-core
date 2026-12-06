@@ -42,7 +42,7 @@ private fun MainActivity.formularioDeConta(criar: Boolean, email0: String = "", 
     val pendente = VetorialId.pegarAviso(this)
     CaixaBuilder(this)
         .setTitle(if (criar) "Criar conta Vetorial ID" else "Entrar com o Vetorial ID")
-        .setMessage(pendente.ifBlank { "Um login só para a Mayvis AI (celular, Windows e iPhone), o Vindexial e o Vortexial." })
+        .setMessage(pendente.ifBlank { "Um login só para a Mayvis AI (celular, Windows e iPhone), o Vlop Clean e o RoyalHub." })
         .setView(android.widget.ScrollView(this).apply { addView(coluna) })
         .setPositiveButton(if (criar) "Criar conta" else "Entrar") { _, _ ->
             val e = email.text.toString().trim(); val s = senha.text.toString(); val n = nome?.text?.toString().orEmpty().trim()

@@ -139,7 +139,7 @@ export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?:
 
         <div className="space-y-3">
           <Titulo cat="conta" />
-          {mostra("conta", "conta") && <Cartao id="conta" titulo="Vetorial ID" descricao="Um login só para Mayvis AI, Vindexial e Vortexial em todos os aparelhos.">{sessao ? <ContaLogada /> : <Entrar />}</Cartao>}
+          {mostra("conta", "conta") && <Cartao id="conta" titulo="Vetorial ID" descricao="Um login só para Mayvis AI, Vlop Clean e RoyalHub em todos os aparelhos.">{sessao ? <ContaLogada /> : <Entrar />}</Cartao>}
           {mostra("licenca", "conta") && <Cartao id="licenca" titulo="Planos e pagamento" descricao="A partir de R$ 49,90 por mês, com 7 dias de teste grátis. Escolha o plano e pague no cartão (todo mês) ou no Pix/débito (30 dias) na seção Conta acima." />}
 
           {mostra("dispositivos", "conta") && <Cartao id="dispositivos" titulo="Meus dispositivos" descricao="Onde a sua conta está conectada agora."><MeusDispositivos /></Cartao>}

@@ -25,6 +25,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-06 | Teste `nomes.test.mjs`: barra nome antigo em texto visível (roda com os outros testes e na publicação) | `venus-apps/teste/nomes.test.mjs`, `nomes.permitidos.json` |
 | 2026-12-06 | A Mayvis AI passa a atender por "Ei May", "Ei Mavis" e "Ei Mayvis" (além de "Ei Valen", que continua); "may" sozinho só vale depois da chamada | `Cerebro.kt` (`pareceVenus`, `pedidoPorNome`), `Despertador.kt`, `EiValenTest.kt` |
 | 2026-12-06 | Textos corridos do app web falam "a May"; títulos, termos, planos e site seguem "Mayvis AI" | `venus-apps/apps/dois-em-um/src` |
 | 2026-12-06 | Valeny AI passou a se chamar Mayvis AI, apelido May (apresentação e WhatsApp); "Ei Valen" e "Valen Robô" não mudaram | apps, web, site e servidor |

@@ -10,7 +10,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Entrega as regras de venda ao Valen Robô (outro app), lendo na hora do Perfil: uma linha com o JSON das regras,
+ * Entrega as regras de venda ao Mayvis Robô (outro app), lendo na hora do Perfil: uma linha com o JSON das regras,
  * o texto para as IAs e as perguntas e respostas prontas (pagamento, frete, retirada…).
  * Só apps assinados com a mesma chave da Mayvis AI podem ler (permissão de assinatura LER_REGRAS).
  * Somente leitura: as regras mudam só nos ajustes da Mayvis AI.
@@ -37,12 +37,12 @@ class ProvedorDeRegras : ContentProvider() {
     }
 
     /**
-     * "atender": o Valen Robô pergunta à Mayvis AI deste celular (cada lojista com a sua loja). Bloqueante, roda numa
+     * "atender": o Mayvis Robô pergunta à Mayvis AI deste celular (cada lojista com a sua loja). Bloqueante, roda numa
      * thread do sistema. Só apps assinados com a chave da Mayvis AI (permissão de assinatura) podem chamar.
      */
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
         val ctx = context ?: return null
-        ctx.enforceCallingOrSelfPermission(PERMISSAO, "Só o Valen Robô pode pedir respostas à Mayvis AI.")
+        ctx.enforceCallingOrSelfPermission(PERMISSAO, "Só o Mayvis Robô pode pedir respostas à Mayvis AI.")
         if (method != "atender" || extras == null) return null
         val saida = AtendenteDoRobo.atender(
             ctx, extras.getString("pacote").orEmpty(), extras.getString("cliente").orEmpty(),

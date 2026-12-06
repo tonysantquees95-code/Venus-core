@@ -22,7 +22,7 @@ import android.widget.TextView
 import android.widget.Toast
 
 /**
- * A tela do Valen Robô: liga e desliga, mostra se tem acesso às notificações, guarda o endereço e a chave
+ * A tela do Mayvis Robô: liga e desliga, mostra se tem acesso às notificações, guarda o endereço e a chave
  * da Mayvis AI da loja, escolhe em quais apps responder, testa a conversa e mostra as últimas respostas.
  */
 class TelaRobo : TelaBase() {
@@ -48,7 +48,7 @@ class TelaRobo : TelaBase() {
         val antigo = try { packageManager.getPackageInfo("com.tonimarques.venusrobo", 0); true } catch (e: Exception) { false }
         if (antigo) {
             cartao("Robô antigo instalado")
-            adicionar(texto("O app \"Valen Robô\" separado ainda está neste celular. Agora o robô é parte da Mayvis AI: desinstale o antigo para as clientes não receberem resposta em dobro.", 13f, Color.parseColor("#FF8A80")))
+            adicionar(texto("O app \"Mayvis Robô\" separado ainda está neste celular. Agora o robô é parte da Mayvis AI: desinstale o antigo para as clientes não receberem resposta em dobro.", 13f, Color.parseColor("#FF8A80")))
             adicionar(botao("Desinstalar o app antigo", true) { startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:com.tonimarques.venusrobo"))) })
         }
 

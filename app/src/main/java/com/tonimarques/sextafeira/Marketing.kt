@@ -34,7 +34,7 @@ internal fun MainActivity.abrirMarketing(anterior: TelaDeAjustes? = null) {
             TelaDeAjustes.Ajuste("Gerar todas de novo", { "Reescreve em lote todas as sugestões que ainda não foram agendadas." }) {
                 pedirNuvem("POST", "/marketing/regenerar", JSONObject().put("todos", true), "Reescrevendo…") { r -> aviso("${r.optInt("regenerados")} sugestões reescritas."); abrirMarketing(tela) }
             },
-            TelaDeAjustes.Ajuste("Onde publicar", { "Conecte o Instagram (API oficial da Meta) ou um webhook do Valen Robô para publicar sozinha no horário marcado." }) { abrirDestinos() },
+            TelaDeAjustes.Ajuste("Onde publicar", { "Conecte o Instagram (API oficial da Meta) ou um webhook do Mayvis Robô para publicar sozinha no horário marcado." }) { abrirDestinos() },
             TelaDeAjustes.Ajuste("Registro de envios", { "Sucesso, tentando de novo ou erro de cada postagem automática." }) { abrirRegistro() },
             TelaDeAjustes.Ajuste("Excluir várias", { "Marque as postagens que quer tirar da fila de uma vez." }) { excluirEmLote(fila) { abrirMarketing(tela) } },
             TelaDeAjustes.Ajuste("Limpar postagens agendadas", { "Tira da fila as que você já agendou." }) {

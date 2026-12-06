@@ -25,7 +25,7 @@ import javax.crypto.spec.GCMParameterSpec
  * os outros lojistas, sem token, usam o canal público do site ([CANAL]), que devolve a versão nova com um link
  * temporário do APK. Nos dois casos o arquivo é conferido pelo SHA-256 publicado antes de instalar.
  *
- * Também cuida do Valen Robô (app separado, publicado como "robo-1.N"): se ele estiver instalado e houver
+ * Também cuida do Mayvis Robô (app separado, publicado como "robo-1.N"): se ele estiver instalado e houver
  * versão nova, a Mayvis AI baixa e abre a instalação dele do mesmo jeito. O token fica só na Mayvis AI.
  */
 class Atualizador(private val contexto: Context) {
@@ -64,7 +64,7 @@ class Atualizador(private val contexto: Context) {
         0
     }
 
-    /** Versão do Valen Robô instalado, ou null se ele não está no celular. */
+    /** Versão do Mayvis Robô instalado, ou null se ele não está no celular. */
     fun versaoDoRobo(): Int? = try {
         numeroDaVersao(contexto.packageManager.getPackageInfo(PACOTE_ROBO, 0).versionName.orEmpty()) ?: 0
     } catch (e: Exception) {
@@ -75,7 +75,7 @@ class Atualizador(private val contexto: Context) {
     fun esquecerBusca() = prefs.edit().remove(P_ULTIMA).apply()
 
     /**
-     * A versão nova do Valen Robô, ou null (não instalado, já está na última, ou não deu para consultar).
+     * A versão nova do Mayvis Robô, ou null (não instalado, já está na última, ou não deu para consultar).
      * Nunca lança erro: o robô é extra, não deve atrapalhar a atualização da Mayvis AI.
      */
     fun procurarRobo(): Versao? {
@@ -347,7 +347,7 @@ class Atualizador(private val contexto: Context) {
             val tag = json.optString("tag_name")
             val numero = numeroDaVersao(tag) ?: return null
             val assets = json.optJSONArray("assets") ?: return null
-            // a Mayvis AI é o Venus.apk (o Valen Robô sai em outra publicação, mas nunca pega o arquivo errado)
+            // a Mayvis AI é o Venus.apk (o Mayvis Robô sai em outra publicação, mas nunca pega o arquivo errado)
             val ordem = (0 until assets.length()).mapNotNull { assets.optJSONObject(it) }
                 .sortedByDescending { it.optString("name").equals("Venus.apk", ignoreCase = true) }
             for (a in ordem) {

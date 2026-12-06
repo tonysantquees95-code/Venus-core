@@ -274,7 +274,7 @@ internal fun MainActivity.oferecerAtualizacao(v: Atualizador.Versao) {
     val novidades = v.notas.ifBlank { "Melhorias e correções." }
     if (v.ehRobo) {
         CaixaBuilder(this)
-            .setTitle("Nova versão do Valen Robô: 1.${v.numero}")
+            .setTitle("Nova versão do Mayvis Robô: 1.${v.numero}")
             .setMessage("$novidades\n\nO robô continua com a chave, os canais e o acesso às notificações. Toque em Atualizar na tela do Android.")
             .setPositiveButton("Atualizar o robô") { _, _ -> instalarAtualizacao(v) }
             .setNegativeButton("Depois", null)
@@ -295,7 +295,7 @@ internal fun MainActivity.instalarAtualizacao(v: Atualizador.Versao) {
         setPadding(dp(24), dp(16), dp(24), dp(8))
         textSize = 16f
     }
-    val dialogo = CaixaBuilder(this).setTitle(if (v.ehRobo) "Atualizando o Valen Robô" else "Atualizando a ${Marca.nome}")
+    val dialogo = CaixaBuilder(this).setTitle(if (v.ehRobo) "Atualizando o Mayvis Robô" else "Atualizando a ${Marca.nome}")
         .setView(aviso).setCancelable(false).show()
     // depois que a Mayvis AI reabrir atualizada, ela procura de novo e já oferece o robô
     if (!v.ehRobo) atualizador.esquecerBusca()
@@ -333,8 +333,8 @@ internal fun MainActivity.resultadoDaInstalacao(intent: Intent) {
         android.content.pm.PackageInstaller.STATUS_SUCCESS -> {
             val robo = intent.getBooleanExtra(Atualizador.EXTRA_ROBO, false)
             val numero = intent.getIntExtra(Atualizador.EXTRA_VERSAO, 0)
-            if (robo) Diario.anotar(this, "app", "Valen Robô atualizado para a versão 1.$numero", "atualizacao")
-            Toast.makeText(this, if (robo) "Valen Robô atualizado!" else "${Marca.nome} atualizada!", Toast.LENGTH_SHORT).show()
+            if (robo) Diario.anotar(this, "app", "Mayvis Robô atualizado para a versão 1.$numero", "atualizacao")
+            Toast.makeText(this, if (robo) "Mayvis Robô atualizado!" else "${Marca.nome} atualizada!", Toast.LENGTH_SHORT).show()
         }
         -999 -> {}
         else -> {
