@@ -2,7 +2,7 @@
 // REGRA: toda mudança que altere o que o app faz ou como se usa ganha uma linha em NOVIDADES, com id = o maior id + 1
 // (e a mesma linha em `app/src/main/java/com/tonimarques/sextafeira/Novidades.kt`, para o Android).
 // Mudou o texto dos termos: suba VERSAO_DOS_TERMOS e a pessoa aceita de novo.
-export const VERSAO_DOS_TERMOS = 2;
+export const VERSAO_DOS_TERMOS = 3;
 const CHAVE_TERMOS = "venus.termos";
 const CHAVE_TOUR = "venus.tour";
 const CHAVE_NOVIDADES = "venus.novidades.vistas";
@@ -12,15 +12,11 @@ export type TipoNovidade = "novo" | "melhoria" | "correcao";
 export interface Novidade { id: number; data: string; tipo: TipoNovidade; titulo: string; texto: string }
 
 export const TOUR: PassoDoTour[] = [
-  { icone: "brilho", titulo: "Bem-vinda à Valeny AI", texto: "A assistente da sua loja: conversa com você e ajuda a vender.", como: ["Passe as telas para conhecer as funções.", "Você pode rever esta apresentação em Ajustes › Sobre a Valeny AI."] },
+  { icone: "brilho", titulo: "Boas-vindas à Valeny AI", texto: "A assistente de vendas da sua loja: conversa com você e ajuda a atender melhor.", como: ["Passe as telas para conhecer o essencial.", "Você pode rever esta apresentação em Ajustes › Sobre a Valeny AI."] },
   { icone: "conversas", titulo: "Chat", texto: "Peça o que precisar: preços, estoque, ideias de post, contas, lembretes. Dá para falar em voz alta ou digitar.", como: ["Toque no microfone para falar.", "As conversas ficam na gaveta à esquerda."] },
-  { icone: "respostas", titulo: "Respostas para clientes", texto: "Peça a resposta no chat, confira, copie e envie no WhatsApp. A resposta automática só volta com a API oficial.", como: ["Cole a pergunta do cliente no chat.", "Você continua responsável pelo que a loja envia."] },
-  { icone: "loja", titulo: "Minha loja", texto: "Produtos, vendas, clientes, canais de venda e marketing num lugar só.", como: ["Conecte a sua loja, o Mercado Pago e a Meta em Ajustes.", "As chaves ficam guardadas no seu aparelho."] },
-  { icone: "sacola", titulo: "Crie a sua loja", texto: "Ainda não tem loja? A Valeny AI te guia: nicho, nome, logo e cores. Quem já tem site só informa o endereço.", como: ["Aparece logo depois do login e dá para pular qualquer etapa.", "Refaça quando quiser em Minha loja › Identidade da loja."] },
-  { icone: "agenda", titulo: "Agenda e site do seu negócio", texto: "Para quem atende com hora marcada, o cliente agenda por um link e a equipe vê a agenda no celular. E qualquer negócio pode criar o site em Criar meu site.", como: ["Em Minha loja › Agenda de serviços e Criar meu site.", "Os avisos de nova marcação chegam no celular, sem WhatsApp oficial."] },
-  { icone: "recibo", titulo: "Recibos e etiquetas", texto: "Recibo, notinha e etiqueta de envio com o nome e o logo da sua loja, para mandar no WhatsApp, salvar em PDF ou imprimir. Sem valor fiscal.", como: ["Em Minha loja › Recibos e etiquetas.", "No plano grátis são 15 por mês; nos pagos, sem limite."] },
-  { icone: "aparencia", titulo: "Seu jeito", texto: "Mude cores, orbe e ícones; tudo acompanha você nos outros aparelhos.", como: ["Em Ajustes › Tema, cores e orbe."] },
-  { icone: "atualizar", titulo: "Sempre atualizada", texto: "A Valeny AI se atualiza pelo canal oficial e mostra o que mudou depois de cada atualização.", como: ["Em Ajustes você confere se há versão nova."] },
+  { icone: "respostas", titulo: "Respostas para clientes", texto: "Cole a pergunta do cliente, confira a resposta, copie e envie no WhatsApp. A resposta automática ainda não existe.", como: ["Você continua responsável pelo que a loja envia."] },
+  { icone: "loja", titulo: "Minha loja", texto: "Logo e cores, produtos, regras de venda, canais de venda (Nuvemshop, Mercado Livre, site próprio), recibos e o seu site, num lugar só.", como: ["Logo depois do login a Valeny AI te guia para configurar a loja; dá para pular.", "Refaça quando quiser em Minha loja › Identidade da loja."] },
+  { icone: "aparencia", titulo: "Seu jeito", texto: "Mude cores, orbe e ícones; tudo acompanha você nos outros aparelhos.", como: ["Em Ajustes › Tema, cores e orbe.", "Toque em Instalar, no alto da tela, para pôr a Valeny AI na tela inicial."] },
 ];
 
 export const PERMISSOES: { icone: string; titulo: string; texto: string }[] = [
@@ -30,13 +26,13 @@ export const PERMISSOES: { icone: string; titulo: string; texto: string }[] = [
 ];
 
 export const TERMOS: { titulo: string; texto: string }[] = [
-  { titulo: "1. O que é", texto: "A Valeny AI está em teste (beta): uma versão em desenvolvimento, oferecida a lojistas convidados para testar e dar sugestões. Pode ter falhas, mudar e ficar fora do ar." },
-  { titulo: "2. Suas chaves e contas", texto: "A Valeny AI funciona com as suas próprias chaves e contas: inteligência artificial, cobrança (Mercado Pago, InfinitePay) e Meta (Instagram, WhatsApp). Os limites, as regras e as eventuais tarifas dessas empresas valem para você." },
-  { titulo: "3. Seus dados", texto: "Produtos, vendas, clientes e conversas ficam guardados no seu aparelho, e as chaves ficam cifradas. Para entender e responder, a Valeny AI envia o texto necessário aos serviços de inteligência artificial que você configurou. Nada é vendido nem compartilhado para outros fins." },
+  { titulo: "1. O que é", texto: "A Valeny AI é a assistente de vendas da Vetorial Tech e está em evolução: pode ter falhas, mudar e ficar fora do ar de vez em quando." },
+  { titulo: "2. A sua conta e as suas chaves", texto: "A inteligência artificial é fornecida pela Vetorial Tech, sem você precisar de chave. Cobrança (Mercado Pago, InfinitePay) e Meta (Instagram, WhatsApp) usam as suas próprias contas, e as regras e tarifas dessas empresas valem para você." },
+  { titulo: "3. Seus dados", texto: "Os dados da loja, os produtos e as conversas ficam guardados na sua conta Vetorial e neste aparelho. Para entender e responder, a Valeny AI envia o texto necessário ao serviço de inteligência artificial. Nada é vendido nem compartilhado para outros fins." },
   { titulo: "4. Mensagens aos clientes", texto: "A Valeny AI sugere respostas com as informações que você cadastrou. Quem envia é você, e você continua responsável pelo que a sua loja envia aos clientes." },
   { titulo: "5. Confira antes de confirmar", texto: "Podem acontecer respostas erradas. Confira preços, estoque, cobranças e publicações antes de confirmar. A Valeny AI é oferecida como está, sem garantias." },
-  { titulo: "6. Atualizações e saída", texto: "A Valeny AI se atualiza pelo canal oficial; recursos podem mudar, melhorar ou sair. Você pode parar de usar quando quiser. Suas contas nas outras empresas continuam suas." },
-  { titulo: "7. Mudanças e contato", texto: "Estes termos podem mudar: quando mudarem, a Valeny AI pede que você aceite de novo. Dúvidas e sugestões: fale com Toni Marques, pelo mesmo contato do convite." },
+  { titulo: "6. Atualizações e saída", texto: "A Valeny AI se atualiza sozinha; recursos podem mudar, melhorar ou sair. Você pode parar de usar quando quiser. Suas contas nas outras empresas continuam suas." },
+  { titulo: "7. Mudanças e contato", texto: "Estes termos podem mudar: quando mudarem, a Valeny AI pede que você aceite de novo. Dúvidas e sugestões: vetorialtech.dev@gmail.com." },
 ];
 
 export const NOVIDADES: Novidade[] = [
@@ -86,6 +82,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 64, data: "2026-12-04", tipo: "novo", titulo: "Botão Instalar no alto", texto: "Na web, toque em Instalar, no alto à direita, para criar o atalho da Valeny AI na tela inicial." },
   { id: 65, data: "2026-12-04", tipo: "correcao", titulo: "WhatsApp: sem resposta automática", texto: "Por enquanto a Valeny AI não responde sozinha no WhatsApp: isso volta com a API oficial. Peça a resposta no chat, confira, copie e envie." },
   { id: 66, data: "2026-12-04", tipo: "melhoria", titulo: "Menu mais simples", texto: "A tela do Robô saiu do menu: não há resposta automática por enquanto. Os termos de uso foram ajustados." },
+  { id: 67, data: "2026-12-06", tipo: "melhoria", titulo: "Primeira configuração mais simples", texto: "Apresentação mais curta, regras de venda cadastradas direto aqui na Valeny AI, nome da loja sem pedir duas vezes e textos corrigidos. Os termos foram atualizados." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

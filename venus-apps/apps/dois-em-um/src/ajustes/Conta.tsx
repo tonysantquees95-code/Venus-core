@@ -176,16 +176,16 @@ export function Entrar() {
         ))}
       </div>
       <form onSubmit={aoEnviar} className="space-y-3">
-        {criar && <input className={campo} placeholder="Nome da loja ou o seu nome" value={nome} onChange={(e) => setNome(e.target.value)} autoComplete="organization" />}
-        {criar && <input className={campo} type="tel" required placeholder="Celular com DDD (para recuperar a senha)" value={telefone} onChange={(e) => setTelefone(e.target.value)} autoComplete="tel" />}
+        {criar && <input className={campo} placeholder="Nome da loja" aria-label="Nome da loja" value={nome} onChange={(e) => setNome(e.target.value)} autoComplete="organization" />}
+        {criar && <input className={campo} type="tel" placeholder="Celular com DDD (opcional)" aria-label="Celular com DDD, opcional" value={telefone} onChange={(e) => setTelefone(e.target.value)} autoComplete="tel" />}
         <input className={campo} type="email" required placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" />
         <input className={campo} type="password" required minLength={8} placeholder="Senha (8 ou mais caracteres)" value={senha} onChange={(e) => setSenha(e.target.value)} autoComplete={criar ? "new-password" : "current-password"} />
         {criar && (
           <div className="space-y-3 rounded-2xl border border-white/15 p-3">
             <p className="text-xs text-suave">Recuperação da conta: se esquecer a senha, você troca por uma destas duas. Guarde bem.</p>
-            <input className={campo} type="password" required inputMode="numeric" maxLength={6} autoComplete="off" placeholder="Senha de recuperação (6 números)" value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} />
-            <input className={campo} type="password" required inputMode="numeric" maxLength={6} autoComplete="off" placeholder="Repita a senha de recuperação" value={pin2} onChange={(e) => setPin2(e.target.value.replace(/\D/g, ""))} />
-            <input className={campo} required maxLength={120} autoComplete="off" placeholder="Pergunta secreta (escreva a sua)" value={perg} onChange={(e) => setPerg(e.target.value)} />
+            <input className={campo} type="password" required inputMode="numeric" maxLength={6} autoComplete="off" placeholder="PIN de recuperação (6 números)" aria-label="PIN de recuperação, 6 números" value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} />
+            <input className={campo} type="password" required inputMode="numeric" maxLength={6} autoComplete="off" placeholder="Repita o PIN" aria-label="Repita o PIN de recuperação" value={pin2} onChange={(e) => setPin2(e.target.value.replace(/\D/g, ""))} />
+            <input className={campo} required maxLength={120} autoComplete="off" placeholder="Sua pergunta secreta" aria-label="Pergunta secreta" value={perg} onChange={(e) => setPerg(e.target.value)} />
             <input className={campo} required maxLength={80} autoComplete="off" placeholder="Resposta da pergunta" value={resp} onChange={(e) => setResp(e.target.value)} />
             <input className={campo} required maxLength={80} autoComplete="off" placeholder="Repita a resposta" value={resp2} onChange={(e) => setResp2(e.target.value)} />
           </div>

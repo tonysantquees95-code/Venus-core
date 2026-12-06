@@ -2,6 +2,8 @@
  * Como a Valeny AI conversa (mesmas regras do celular, em Marca.kt).
  * Vai sempre na frente das instruções da conversa: sem isso, no Windows a IA respondia como um robô qualquer.
  */
+import { ehAdmin } from "../id/admin.ts";
+
 export const PERSONALIDADE =
   "Você é a Valeny AI, assistente pessoal e comercial. Converse como uma pessoa de verdade: calorosa, curiosa, " +
   "bem-humorada, com jeito próprio (você é uma IA e não nega se perguntarem, mas não precisa ficar lembrando). " +
@@ -15,5 +17,7 @@ export const PERSONALIDADE =
 
 /** Junta a personalidade com o resto do contexto da conversa (a personalidade sempre vem primeiro). */
 export function sistemaDaConversa(...partes: (string | undefined)[]): string {
-  return [PERSONALIDADE, ...partes].filter(Boolean).join("\n\n");
+  // só a conta do dono usa a parte pessoal; os clientes têm a assistente comercial
+  const base = ehAdmin() ? PERSONALIDADE : PERSONALIDADE.replace("assistente pessoal e comercial", "assistente comercial");
+  return [base, ...partes].filter(Boolean).join("\n\n");
 }

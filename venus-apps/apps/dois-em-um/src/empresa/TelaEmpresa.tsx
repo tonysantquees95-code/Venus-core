@@ -43,7 +43,7 @@ export function TelaEmpresa({ alvo }: { alvo?: string }) {
   const [secao, setSecao] = useState(alvo && SECOES.some((i) => i.id === alvo) ? alvo : "dados");
   useEffect(() => { if (alvo && SECOES.some((i) => i.id === alvo)) setSecao(alvo); }, [alvo]);
   return (
-    <PaginaComLateral titulo="Empresa" itens={SECOES} atual={secao} aoEscolher={setSecao} abrirDireto={!!alvo && SECOES.some((i) => i.id === alvo)}>
+    <PaginaComLateral titulo="Minha loja" itens={SECOES} atual={secao} aoEscolher={setSecao} abrirDireto={!!alvo && SECOES.some((i) => i.id === alvo)}>
       <div className="mx-auto w-full max-w-5xl p-4 md:p-8">
         {secao !== "lojas" && <SeletorDeLoja aoGerenciar={() => setSecao("lojas")} />}
         {secao === "lojas" && <MinhasLojas aoCriada={() => { setSecao("identidade"); window.dispatchEvent(new Event("venus:criar-loja")); }} />}

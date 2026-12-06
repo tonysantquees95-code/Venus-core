@@ -136,6 +136,8 @@ export function criarApi(base: string = URL_API, f: typeof fetch = (...a) => fet
     fotoDaVitrine: (t: string, sku: string, dados: string) => chamar<{ ok: boolean; url: string }>("PUT", "/loja/vitrine/foto", { sku, dados }, t),
     /** Rotas da loja aberta (canais, auditoria, links curtos e posts): vão com o x-loja, como no celular. */
     daLoja: <T>(t: string, metodo: "GET" | "POST" | "PUT" | "DELETE", caminho: string, corpo?: unknown) => chamar<T>(metodo, caminho, corpo, t),
+    /** O site que a pessoa criou em /criar/ antes de baixar (se existir): a Valeny AI aproveita o nome e o endereço. */
+    siteCriado: (t: string) => chamar<{ projeto: { nome?: string } | null; publicado: boolean; link: string | null }>("GET", "/criador/projeto", undefined, t),
     lerSync: (t: string, desde: number) => chamar<{ agora: number; docs: DocSync[] }>("GET", `/id/sync?desde=${desde}`, undefined, t),
     gravarSync: (t: string, chave: string, valor: unknown, versao: number) =>
       chamar<{ versao: number; atualizado: number }>("PUT", `/id/sync/${chave}`, { valor, versao }, t)

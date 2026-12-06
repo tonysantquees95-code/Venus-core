@@ -25,6 +25,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-06 | Primeira configuração da Valeny AI na web: tour de 5 telas, regras de venda cadastradas na web, nome da loja sem repetir, cores antes do logo, IA só comercial fora da conta do dono; termos versão 3 | `apresentacao/dados.ts`, `empresa/CriarLoja.tsx`, `empresa/secoes.tsx`, `ia/personalidade.ts` |
 | 2026-12-04 | Tela "Valen Robô" removida da web/computador; termos versão 2 | `App.tsx`, `SidebarDrawer.tsx`, `apresentacao/dados.ts` |
 | 2026-12-04 | Web não oferece mais resposta automática no WhatsApp (só com a API oficial) | `apresentacao/dados.ts`, `hooks/useRobo.ts` |
 | 2026-12-04 | APK Android só para o administrador (servidor recusa e desconecta as outras contas); botão Instalar na web | `VetorialId.kt`, `TravaActivity.kt`, `components/BotaoInstalar.tsx`, servidor `id/conta.js` |

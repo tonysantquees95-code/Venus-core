@@ -64,7 +64,7 @@ export function DadosDaLoja() {
   ] as const;
   return (
     <>
-      <Titulo titulo="Dados da loja" descricao={sessao ? "Cadastro único: o que você preenche no celular aparece aqui, e o que muda aqui chega no celular." : "Entre com o Vetorial ID (em Ajustes) para trazer o cadastro que você fez no celular."} />
+      <Titulo titulo="Dados da loja" descricao={sessao ? "O que você preenche aqui fica salvo na sua conta e vale em todos os aparelhos." : "Entre com o Vetorial ID (em Ajustes) para guardar o cadastro na sua conta."} />
       <Cartao id="empresa-dados" titulo="Perfil do dono e da loja">
         <form className="grid gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); salvar(rascunho); setSalvo(true); setTimeout(() => setSalvo(false), 2500); }}>
           {CAMPOS.map((c) => (
@@ -89,14 +89,50 @@ export function DadosDaLoja() {
 }
 
 export function RegrasDeVenda() {
-  const { empresa } = useEmpresa();
+  const { empresa, salvar } = useEmpresa();
+  const r = (empresa.regras ?? {}) as Record<string, any>;
+  const [pix, setPix] = useState(r.pagamento?.aceita_pix !== false);
+  const [cartao, setCartao] = useState(r.pagamento?.aceita_cartao !== false);
+  const [desconto, setDesconto] = useState(String(r.pagamento?.pix_desconto_pct ?? ""));
+  const [parcelas, setParcelas] = useState(String(r.pagamento?.cartao_parcelas_max ?? ""));
+  const [semJuros, setSemJuros] = useState(String(r.pagamento?.parcelas_sem_juros ?? ""));
+  const [metodos, setMetodos] = useState(Array.isArray(r.frete?.metodos) ? r.frete.metodos.join(", ") : "");
+  const [gratis, setGratis] = useState(typeof r.frete?.gratis_acima_de_centavos === "number" ? String(r.frete.gratis_acima_de_centavos / 100) : "");
+  const [prazo, setPrazo] = useState(String(r.frete?.prazo_postagem_dias ?? ""));
+  const [salvo, setSalvo] = useState(false);
   const regras = regrasEmLinhas(empresa.regrasConfiguradas ? empresa.regras : null);
+  const num = (t: string) => { const n = Number(t.replace(",", ".")); return t.trim() !== "" && Number.isFinite(n) && n >= 0 ? n : undefined; };
+  function gravar(e: React.FormEvent) {
+    e.preventDefault();
+    const gr = num(gratis), pr = num(prazo);
+    const novas = {
+      ...r,
+      pagamento: { ...(r.pagamento ?? {}), aceita_pix: pix, aceita_cartao: cartao, pix_desconto_pct: pix ? num(desconto) ?? 0 : 0, cartao_parcelas_max: cartao ? Math.round(num(parcelas) ?? 1) : 1, parcelas_sem_juros: cartao ? Math.round(num(semJuros) ?? 0) : 0 },
+      frete: { ...(r.frete ?? {}), metodos: metodos.split(",").map((m: string) => m.trim()).filter(Boolean), ...(gr !== undefined ? { gratis_acima_de_centavos: Math.round(gr * 100) } : {}), ...(pr !== undefined ? { prazo_postagem_dias: Math.round(pr) } : {}) }
+    };
+    salvar({ regras: novas, regrasConfiguradas: true });
+    setSalvo(true); setTimeout(() => setSalvo(false), 2500);
+  }
+  const marcar = "flex min-h-11 items-center gap-3 text-sm";
   return (
     <>
-      <Titulo titulo="Regras de venda" />
-      <Cartao id="empresa-regras" titulo="Pagamento, frete, trocas e atendimento"
-        descricao={empresa.regrasConfiguradas ? "Cadastradas no celular. A Valeny AI segue estas regras ao responder clientes." : "Ainda não cadastradas. Configure no celular (Menu → Regras de venda) e elas chegam aqui."}>
-        {regras.length > 0 && <ul className="list-disc space-y-1 pl-5 text-sm">{regras.map((l) => <li key={l}>{l}</li>)}</ul>}
+      <Titulo titulo="Regras de venda" descricao="A Valeny AI segue estas regras ao responder os seus clientes. Dá para mudar quando quiser." />
+      <Cartao id="empresa-regras" titulo="Pagamento e frete">
+        <form className="grid gap-3 sm:grid-cols-2" onSubmit={gravar}>
+          <label className={marcar}><input type="checkbox" checked={pix} onChange={(e) => setPix(e.target.checked)} /> Aceito Pix</label>
+          <label className={marcar}><input type="checkbox" checked={cartao} onChange={(e) => setCartao(e.target.checked)} /> Aceito cartão</label>
+          {pix && <label className="flex flex-col gap-1 text-sm"><span className="text-suave">Desconto no Pix (%)</span><input className={campo} inputMode="decimal" value={desconto} onChange={(e) => setDesconto(e.target.value)} placeholder="0" /></label>}
+          {cartao && <label className="flex flex-col gap-1 text-sm"><span className="text-suave">Parcelas no cartão (até)</span><input className={campo} inputMode="numeric" value={parcelas} onChange={(e) => setParcelas(e.target.value)} placeholder="1" /></label>}
+          {cartao && <label className="flex flex-col gap-1 text-sm"><span className="text-suave">Parcelas sem juros (até)</span><input className={campo} inputMode="numeric" value={semJuros} onChange={(e) => setSemJuros(e.target.value)} placeholder="0" /></label>}
+          <label className="flex flex-col gap-1 text-sm sm:col-span-2"><span className="text-suave">Como você envia (separe por vírgula)</span><input className={campo} value={metodos} onChange={(e) => setMetodos(e.target.value)} placeholder="Correios, motoboy, retirada" /></label>
+          <label className="flex flex-col gap-1 text-sm"><span className="text-suave">Frete grátis acima de (R$)</span><input className={campo} inputMode="decimal" value={gratis} onChange={(e) => setGratis(e.target.value)} placeholder="Deixe vazio se não tem" /></label>
+          <label className="flex flex-col gap-1 text-sm"><span className="text-suave">Envio o pedido em até (dias)</span><input className={campo} inputMode="numeric" value={prazo} onChange={(e) => setPrazo(e.target.value)} placeholder="2" /></label>
+          <div className="flex items-center gap-3 sm:col-span-2">
+            <button type="submit" className={botaoPrimario}>Salvar regras</button>
+            {salvo && <span role="status" className="text-sm text-suave">Salvo.</span>}
+          </div>
+        </form>
+        {regras.length > 0 && <ul className="mt-4 list-disc space-y-1 pl-5 text-sm">{regras.map((l) => <li key={l}>{l}</li>)}</ul>}
       </Cartao>
     </>
   );
@@ -118,6 +154,7 @@ export function PrimeirosPassos({ aoIr }: { aoIr: (id: string) => void }) {
               <span className={p.feito ? "text-suave line-through" : ""}>{p.texto}</span>
               {!p.feito && p.id === "identidade" && <button className="ml-auto text-venus underline" onClick={() => aoIr("identidade")}>Criar</button>}
               {!p.feito && p.id === "dados" && <button className="ml-auto text-venus underline" onClick={() => aoIr("dados")}>Preencher</button>}
+              {!p.feito && p.id === "regras" && <button className="ml-auto text-venus underline" onClick={() => aoIr("regras")}>Cadastrar</button>}
               {!p.feito && p.id === "id" && <button className="ml-auto text-venus underline" onClick={() => window.dispatchEvent(new CustomEvent("venus:abrir", { detail: { tela: "ajustes", alvo: "conta" } }))}>Entrar</button>}
             </li>
           ))}

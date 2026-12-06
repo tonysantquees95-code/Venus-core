@@ -166,7 +166,7 @@ export function Ajustes({ aoAbrirTema, alvo }: { aoAbrirTema: () => void; alvo?:
               <button type="button" className={botaoSuave} onClick={() => window.dispatchEvent(new Event("venus:criar-loja"))}>Abrir o passo a passo</button>
             </Cartao>
           )}
-          {mostra("canais", "loja") && <Cartao id="canais" titulo="Canais de venda" descricao="Nuvemshop, Mercado Livre e o seu site (até 3) são conectados na Central da loja do app Android, e o estoque sincroniza sozinho." />}
+          {mostra("canais", "loja") && <Cartao id="canais" titulo="Canais de venda" descricao="Nuvemshop, Mercado Livre e o seu site (até 3) são conectados em Minha loja › Canais de venda, e o estoque sincroniza sozinho." />}
 
           {mostra("pagamentos", "loja") && (
             <Cartao id="pagamentos" titulo="Pagamentos e chaves do lojista" descricao="O que é seu e o que a Vetorial Tech já entrega.">

@@ -129,7 +129,7 @@ export function EditorDeCores({ empresa, aoMudar }: { empresa: Empresa; aoMudar:
 }
 
 type Passo = "como" | "site" | "nicho" | "nome" | "logo" | "cores" | "pronto";
-const ORDEM_DA_LOJA: Passo[] = ["nicho", "nome", "logo", "cores", "pronto"];
+const ORDEM_DA_LOJA: Passo[] = ["nicho", "nome", "cores", "logo", "pronto"];
 
 /**
  * Primeiro acesso: "você tem loja?". Quem já tem site informa o endereço; quem vende sem site ou ainda não tem loja
@@ -137,6 +137,8 @@ const ORDEM_DA_LOJA: Passo[] = ["nicho", "nome", "logo", "cores", "pronto"];
  */
 export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?: (secao: string) => void }) {
   const { empresa, salvar } = useEmpresa();
+  const { api, sessao } = useId();
+  const [achado, setAchado] = useState<{ nome: string; link: string } | null>(null);
   const [passo, setPasso] = useState<Passo>("como");
   const [trilha, setTrilha] = useState<"loja" | "site">("loja");
   const topo = useRef<HTMLDivElement>(null);
@@ -146,6 +148,19 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
   useEffect(() => {
     if (passo === "cores" && !empresa.cor) { const [cor, corApoio] = paletasDoNicho(empresa.ramo)[0]!; salvar({ cor, corApoio }); }
   }, [passo, empresa.cor, empresa.ramo, salvar]);
+
+  // quem criou o site em /criar/ antes de baixar: a Valeny AI reconhece e oferece usar os dados
+  useEffect(() => {
+    if (!sessao || empresa.loja) return;
+    let vivo = true;
+    api.siteCriado(sessao.token).then((r) => { if (vivo && r.projeto?.nome) setAchado({ nome: r.projeto.nome, link: r.publicado && r.link ? r.link : "" }); }).catch(() => { /* sem site criado: segue o passo a passo normal */ });
+    return () => { vivo = false; };
+  }, [api, sessao, empresa.loja]);
+
+  // o nome já dado no cadastro da conta não é pedido de novo
+  useEffect(() => {
+    if (passo === "nome" && !empresa.loja && !empresa.dono && sessao?.usuario.nome) salvar({ loja: sessao.usuario.nome });
+  }, [passo, empresa.loja, empresa.dono, sessao, salvar]);
 
   const concluir = (secao?: string) => { marcarGuiada(); aoConcluir(); if (secao) aoIr?.(secao); };
   const seguir = () => {
@@ -157,7 +172,7 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
   const voltar = () => {
     if (passo === "site" || (passo === "nicho")) return setPasso("como");
     if (passo === "nome") return setPasso(trilha === "site" ? "site" : "nicho");
-    if (passo === "pronto") return setPasso(trilha === "site" ? "nome" : "cores");
+    if (passo === "pronto") return setPasso(trilha === "site" ? "nome" : "logo");
     const i = ORDEM_DA_LOJA.indexOf(passo);
     setPasso(ORDEM_DA_LOJA[Math.max(i - 1, 0)]!);
   };
@@ -176,7 +191,7 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
       <div ref={topo} className="mx-auto flex min-h-0 w-full max-w-lg flex-1 flex-col overflow-y-auto px-5 pb-6 pt-5">
         <div className="mb-4 flex items-center justify-between">
           <span className="font-semibold tracking-[0.3em] text-venus">VALENY AI</span>
-          <button type="button" className="text-sm text-suave underline" onClick={() => concluir()}>Pular tudo e configurar depois</button>
+          {passo !== "pronto" && <button type="button" className="text-sm text-suave underline" onClick={() => concluir()}>Pular tudo e configurar depois</button>}
         </div>
         {passo !== "como" && passo !== "pronto" && trilha === "loja" && (
           <div className="mb-5 flex gap-1.5" aria-label={`Etapa ${etapaDaLoja + 1} de 4`}>
@@ -188,9 +203,17 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
           <>
             <h1 className="text-2xl font-black">Vamos configurar a sua loja</h1>
             <p className="mt-1 text-suave">Como você vende hoje? Assim a Valeny AI já começa sabendo do seu negócio. Dá para mudar depois.</p>
+            {achado && (
+              <div className="mt-5 rounded-2xl border border-venus bg-painel p-4">
+                <p className="font-bold">Encontrei o site que você criou</p>
+                <p className="mt-1 text-sm text-suave">{achado.nome}. Quer usar esses dados na Valeny AI?</p>
+                <button type="button" className={`${botaoPrimario} mt-3 w-full`}
+                  onClick={() => { setTrilha("loja"); salvar({ modo: "interno", loja: achado.nome, ...(achado.link ? { site: achado.link } : {}) }); setPasso("nome"); }}>Usar o meu site</button>
+              </div>
+            )}
             <div className="mt-5 flex flex-col gap-3">
               {([
-                ["site", "Tenho loja com site", "Shopify, Nuvemshop, WooCommerce ou site próprio. A Valeny AI lê produtos, estoque e pedidos."],
+                ["site", "Tenho loja com site", "Nuvemshop, Mercado Livre ou site próprio. A Valeny AI lê produtos, estoque e pedidos."],
                 ["interno", "Vendo sem site", "WhatsApp, Instagram e Facebook. Produtos, fotos e estoque ficam aqui na Valeny AI."],
                 ["nova", "Ainda não tenho loja", "Eu te ajudo a montar: nicho, nome, logo e cores. Leva poucos minutos."]
               ] as const).map(([id, titulo, sub]) => (
@@ -209,7 +232,7 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
         {passo === "site" && (
           <>
             <h1 className="text-2xl font-black">Qual é o site da loja?</h1>
-            <p className="mt-1 text-suave">Pode ser o endereço completo. Para ligar a plataforma, é só ir em Ajustes depois.</p>
+            <p className="mt-1 text-suave">Pode ser o endereço completo. Para ligar a loja, use Canais de venda depois.</p>
             <input className={`${campo} mt-5`} inputMode="url" autoCapitalize="none" placeholder="minhaloja.com.br" aria-label="Site da loja" defaultValue={empresa.site}
               onBlur={(e) => salvar({ site: normalizarSite(e.target.value) })} onChange={(e) => salvar({ site: e.target.value })} />
             <Rodape />
@@ -277,12 +300,13 @@ export function CriarLoja({ aoConcluir, aoIr }: { aoConcluir: () => void; aoIr?:
             <div className="flex flex-col items-center gap-3 text-center">
               <MarcaDaLoja loja={empresa.loja} logo={empresa.logo} cor={empresa.cor} tamanho={96} />
               <h1 className="text-2xl font-black">{empresa.loja ? `${empresa.loja} está pronta` : "Tudo certo por aqui"}</h1>
-              <p className="text-suave">{trilha === "site" ? "Agora é ligar a plataforma da loja em Ajustes e cadastrar as regras de venda." : "O próximo passo é cadastrar os produtos e as regras de venda."} Falta alguma coisa? Em Empresa › Primeiros passos você vê o que ainda está pendente.</p>
+              <p className="text-suave">{trilha === "site" ? "Agora é ligar a loja em Canais de venda e cadastrar as regras de venda." : "O próximo passo é cadastrar os produtos e as regras de venda."} Falta alguma coisa? Em Minha loja › Primeiros passos você vê o que está pendente.</p>
             </div>
             <div className="mt-6 flex flex-col gap-3">
               {trilha === "loja" && <button type="button" className={botaoPrimario} onClick={() => concluir("vitrine")}>Cadastrar os produtos</button>}
-              <button type="button" className={trilha === "loja" ? botaoSuave : botaoPrimario} onClick={() => concluir("regras")}>Cadastrar as regras de venda</button>
-              {trilha === "site" && <button type="button" className={botaoSuave} onClick={() => setPasso("logo")}>Criar logo e cores agora</button>}
+              {trilha === "site" && <button type="button" className={botaoPrimario} onClick={() => concluir("canais")}>Ligar a minha loja</button>}
+              <button type="button" className={botaoSuave} onClick={() => concluir("regras")}>Cadastrar as regras de venda</button>
+              {trilha === "site" && <button type="button" className={botaoSuave} onClick={() => setPasso("cores")}>Criar logo e cores agora</button>}
               <button type="button" className="py-2 text-sm text-suave underline" onClick={() => concluir()}>Começar a conversar com a Valeny AI</button>
             </div>
           </>
