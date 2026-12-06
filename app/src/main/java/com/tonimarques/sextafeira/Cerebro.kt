@@ -381,14 +381,14 @@ class Cerebro(
             while (i < chaves.size && i < 2 && chaves[i] in CHAMADAS_FORTES) i++
             val chamou = i > 0
             val usadas = when {
-                i < chaves.size && (pareceVenus(chaves[i]) || (chamou && chaves[i] == "valem")) -> 1
+                i < chaves.size && (pareceVenus(chaves[i]) || (chamou && (chaves[i] == "valem" || chaves[i] == "may"))) -> 1
                 i < chaves.size && chaves[i] == "sextafeira" -> 1
                 i + 1 < chaves.size && chaves[i] == "sexta" && chaves[i + 1] == "feira" -> 2
                 else -> return null
             }
             if (exigirChamada && !chamou) return null
             // "Mayvis AI": o "AI" faz parte do nome, não do pedido
-            val doNome = if (chaves.getOrNull(i) in setOf("valen", "valenial", "valeny", "valeni") && chaves.getOrNull(i + 1) == "ai") 2 else usadas
+            val doNome = if (chaves.getOrNull(i) in setOf("valen", "valenial", "valeny", "valeni", "mayvis", "mavis", "maivis", "may") && chaves.getOrNull(i + 1) == "ai") 2 else usadas
             return tokens.drop(i + doNome).joinToString(" ").trim().trimStart(',', '.', '!', ' ').trim()
         }
 
@@ -403,7 +403,10 @@ class Cerebro(
         }
 
         /** O nome dito: "Valen" (o reconhecimento também escreve "vallen"); "Vênus" continua valendo na transição. */
-        private fun pareceVenus(p: String) = p == "valen" || p == "vallen" || p == "valenial" || p == "valeny" || p == "valeni" || (p.length in 4..6 && (p == "venus" || Corretor.distancia(p, "venus") <= 1))
+        private fun pareceVenus(p: String) = p in NOMES_DA_MAYVIS || p == "valen" || p == "vallen" || p == "valenial" || p == "valeny" || p == "valeni" || (p.length in 4..6 && (p == "venus" || Corretor.distancia(p, "venus") <= 1))
+
+        /** "Mayvis" e "Mavis" (como a pessoa fala) e jeitos que o reconhecimento offline costuma escrever; "may" curto só vale depois da chamada ("Ei May"), para não acordar à toa. */
+        private val NOMES_DA_MAYVIS = setOf("mayvis", "mavis", "maivis", "meivis", "mevis", "mayvi", "maivi")
 
         private val CHAMADAS_FORTES = setOf("ei", "oi", "ola", "hey", "opa", "ai")
         private val CHAMADAS = setOf("ei", "oi", "ola", "hey", "opa", "ai", "fala", "e", "ok")

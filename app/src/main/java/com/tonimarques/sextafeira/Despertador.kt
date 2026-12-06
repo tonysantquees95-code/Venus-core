@@ -414,7 +414,7 @@ class Despertador(
          * mas nada fora da música é reconhecido; para conversar, é só chamar "Valen".
          */
         val FRASES_MUSICA = listOf(
-            "valem", "vênus", "venus", "ei", "ativar", "ativa",
+            "valem", "vênus", "venus", "mayvis", "mavis", "may", "ei", "ativar", "ativa",
             "trocar", "troca", "troque", "mudar", "muda", "mude", "outra", "pausar", "pausa", "pause", "parar", "para", "pare", "continuar", "continua", "continue", "tocar", "toca", "toque", "retomar",
             "próxima", "proxima", "próximo", "seguinte", "pula", "pular", "pule", "passa", "passar", "anterior", "volta", "voltar", "volte",
             "música", "musica", "faixa", "som", "player", "essa", "esta", "de", "a", "o", "e", "um", "uma", "pouco",

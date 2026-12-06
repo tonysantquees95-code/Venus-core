@@ -78,6 +78,7 @@ internal object Novidades {
         Item(59, "2026-12-02", "novo", "A Vênus agora é Mayvis AI", "Mesma conta, plano e dados, com nome novo. Para chamar, diga \"Ei Valen\". Se o acesso estiver bloqueado, a tela explica o motivo e leva à página de assinar."),
         Item(60, "2026-12-03", "melhoria", "Nome mais curto: Mayvis AI", "A Valenial AI agora se chama Mayvis AI. Nada muda na conta, no plano nem nos dados, e a chamada continua \"Ei Valen\"."),
         Item(61, "2026-12-04", "melhoria", "Android só para o administrador", "O app Android agora é só do administrador. As outras contas usam a Mayvis AI pela web."),
+        Item(62, "2026-12-06", "melhoria", "Chame de May ou Mavis", "Agora você pode chamar por \"Ei May\", \"Ei Mavis\" ou \"Ei Mayvis\". O \"Ei Valen\" continua funcionando."),
     )
 
     fun rotulo(tipo: String): String = when (tipo) { "novo" -> "Novo"; "melhoria" -> "Melhorou"; "correcao" -> "Corrigido"; else -> tipo }

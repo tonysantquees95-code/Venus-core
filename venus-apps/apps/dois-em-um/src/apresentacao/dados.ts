@@ -84,6 +84,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 66, data: "2026-12-04", tipo: "melhoria", titulo: "Menu mais simples", texto: "A tela do Robô saiu do menu: não há resposta automática por enquanto. Os termos de uso foram ajustados." },
   { id: 67, data: "2026-12-06", tipo: "melhoria", titulo: "Primeira configuração mais simples", texto: "Apresentação mais curta, regras de venda cadastradas direto aqui na Mayvis AI, nome da loja sem pedir duas vezes e textos corrigidos. Os termos foram atualizados." },
   { id: 68, data: "2026-12-06", tipo: "melhoria", titulo: "Novo nome: Mayvis AI", texto: "A assistente agora se chama Mayvis AI e o apelido dela é May: é assim que ela se apresenta, inclusive no WhatsApp." },
+  { id: 69, data: "2026-12-06", tipo: "melhoria", titulo: "Chame de May ou Mavis", texto: "Agora você pode chamar por \"Ei May\", \"Ei Mavis\" ou \"Ei Mayvis\". O \"Ei Valen\" continua funcionando." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

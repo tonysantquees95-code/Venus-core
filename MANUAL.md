@@ -25,6 +25,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-06 | A Mayvis AI passa a atender por "Ei May", "Ei Mavis" e "Ei Mayvis" (além de "Ei Valen", que continua); "may" sozinho só vale depois da chamada | `Cerebro.kt` (`pareceVenus`, `pedidoPorNome`), `Despertador.kt`, `EiValenTest.kt` |
 | 2026-12-06 | Textos corridos do app web falam "a May"; títulos, termos, planos e site seguem "Mayvis AI" | `venus-apps/apps/dois-em-um/src` |
 | 2026-12-06 | Valeny AI passou a se chamar Mayvis AI, apelido May (apresentação e WhatsApp); "Ei Valen" e "Valen Robô" não mudaram | apps, web, site e servidor |
 | 2026-12-06 | Primeira configuração da Mayvis AI na web: tour de 5 telas, regras de venda cadastradas na web, nome da loja sem repetir, cores antes do logo, IA só comercial fora da conta do dono; termos versão 3 | `apresentacao/dados.ts`, `empresa/CriarLoja.tsx`, `empresa/secoes.tsx`, `ia/personalidade.ts` |
