@@ -532,7 +532,7 @@ object ComandosLocais {
 
     /** Conta do Vetorial ID pela conversa: status da assinatura, conectar este aparelho, ver dispositivos e sair. */
     internal fun conta(c0: String): Resultado? {
-        val c = c0.replace(Regex("^(?:valen(?:ial|y|i)?(?: ai)?|venus|vênus)\\s+"), "").trim()
+        val c = c0.replace(Regex("^(?:(?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?|venus|vênus)\\s+"), "").trim()
         val acao = when {
             Regex("\\b(?:sair|deslogar|desconectar|encerrar|fazer logout|logout)\\b.*\\b(?:conta|login|sessao)\\b").containsMatchIn(c) || Regex("^(?:sair|logout|deslogar)$").matches(c) -> "sair"
             Regex("\\b(?:conectar|entrar|logar|vincular|fazer login|login)\\b.*\\b(?:conta|vetorial id)\\b").containsMatchIn(c) ||
@@ -697,11 +697,11 @@ object ComandosLocais {
 
     // ---------------------------------------------------------------- padrões
     private val PREFIXO = Regex(
-        "^(?:(?:ei|ok|oi|ola|hey|e ai)\\s*,?\\s+)?(?:sexta[- ]?feira|sexta|friday|valen(?:ial|y|i)?(?: ai)?|venus)\\b\\s*[,.!:]?\\s*" +
+        "^(?:(?:ei|ok|oi|ola|hey|e ai)\\s*,?\\s+)?(?:sexta[- ]?feira|sexta|friday|(?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?|venus)\\b\\s*[,.!:]?\\s*" +
             "|^(?:por favor|por gentileza|pode|voce pode|voce poderia|poderia|consegue|voce consegue|" +
             "quero que voce|preciso que voce|eu quero que voce)\\b\\s*,?\\s*"
     )
-    private val SUFIXO = Regex("\\s*,?\\s*(?:por favor|por gentileza|sexta[- ]?feira|valen(?:ial|y|i)?(?: ai)?|venus|valeu|obrigad[oa])\\s*[.!?]*$")
+    private val SUFIXO = Regex("\\s*,?\\s*(?:por favor|por gentileza|sexta[- ]?feira|(?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?|venus|valeu|obrigad[oa])\\s*[.!?]*$")
 
     private val COMPOSTO = Regex(
         "\\s(?:e|depois|entao|e depois|e entao)\\s+(?:toca|tocar|toque|coloca|coloque|manda|mande|envia|envie|" +
@@ -962,24 +962,24 @@ object ComandosLocais {
     /** "no feed", "poste no feed", "troca para story". */
     val TIPO_POST = Regex("^(?:(?:muda|mudar|mude|troca|trocar|troque|passa|poste|posta|postar|publica|publicar|faz|faca|coloca|bota)(?: (?:ele|ela|isso|o post|a postagem))? )?(?:no|pro|para o|pra|para|pelo|como) (feed|story|stories)\\b")
 
-    private val ROBO = "(?:o |a )?(?:robo|robozinho|valen(?:ial|y|i)?(?: ai)? robo|valen(?:ial|y|i)? robo|venus robo|atendimento automatico|resposta automatica)"
-    private val VORTEX_OTIMIZAR = Regex("\\b(?:otimiz\\w*|acelera\\w*)\\b.*\\b(?:vortex(?:ial)?)\\b|\\b(?:vortex(?:ial)?)\\b.*\\b(?:otimiz\\w*|acelera\\w*)\\b")
-    private val VORTEX_ABRIR = Regex("^(?:(?:pode|vamos|quero|vou)\\s+)?(?:abr\\w+|inici\\w+|rod\\w+|jog\\w+|execut\\w+|coloc\\w+)\\s+(?:o\\s+)?(?:jogo\\s+(.+?)(?:\\s+(?:no|pelo|com o|usando o)\\s+(?:vortex(?:ial)?))?|(.+?)\\s+(?:no|pelo|com o)\\s+(?:vortex(?:ial)?))$")
+    private val ROBO = "(?:o |a )?(?:robo|robozinho|(?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)? robo|(?:valen(?:ial|y|i)?|mayvis|mavis) robo|venus robo|atendimento automatico|resposta automatica)"
+    private val VORTEX_OTIMIZAR = Regex("\\b(?:otimiz\\w*|acelera\\w*)\\b.*\\b(?:(?:vortex(?:ial)?|royal ?hub))\\b|\\b(?:(?:vortex(?:ial)?|royal ?hub))\\b.*\\b(?:otimiz\\w*|acelera\\w*)\\b")
+    private val VORTEX_ABRIR = Regex("^(?:(?:pode|vamos|quero|vou)\\s+)?(?:abr\\w+|inici\\w+|rod\\w+|jog\\w+|execut\\w+|coloc\\w+)\\s+(?:o\\s+)?(?:jogo\\s+(.+?)(?:\\s+(?:no|pelo|com o|usando o)\\s+(?:(?:vortex(?:ial)?|royal ?hub)))?|(.+?)\\s+(?:no|pelo|com o)\\s+(?:(?:vortex(?:ial)?|royal ?hub)))$")
     private val VINDEX_OTIMIZAR = Regex("\\b(?:otimiz\\w*|limp\\w*|acelera\\w*)\\b.*\\b(?:vindex(?:ial)?)\\b|\\b(?:vindex(?:ial)?)\\b.*\\b(?:otimiz\\w*|limp\\w*|acelera\\w*)\\b")
     private val VINDEX_DIAGNOSTICO = Regex("\\b(?:vindex(?:ial)?)\\b.*\\b(?:como esta|diagnostic\\w*|status|saude)\\b|\\b(?:como esta|diagnostic\\w*|saude)\\b.*\\b(?:vindex(?:ial)?)\\b")
     private val ROBO_LIGAR = Regex("^(?:pode )?(liga|ligar|ligue|ativa|ativar|ative|volta|voltar|desliga|desligar|desligue|desativa|desativar|desative|pausa|pausar|pause|para|parar|pare)(?: o| a)? $ROBO\\b")
     private val ROBO_RESUMO = Regex(
-        "\\b(?:como (?:esta|ta|foi|vai) $ROBO|quantos atendimentos|quantas clientes (?:o robo|a venus|a valen(?:ial|y|i)?(?: ai)?) (?:atendeu|respondeu)|" +
+        "\\b(?:como (?:esta|ta|foi|vai) $ROBO|quantos atendimentos|quantas clientes (?:o robo|a venus|a (?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?) (?:atendeu|respondeu)|" +
             "(?:quem|quais clientes|tem cliente|alguma cliente)(?: (?:esta|ta|estao|tao))? esperando(?: resposta| eu responder| voce)?|clientes esperando|atendimentos do robo)\\b"
     )
     private val LIMPAR_ERROS = Regex("\\b(?:limpa|limpar|limpe|apaga|apagar|apague|zera|zerar|zere)(?: o| os)? (?:log de erros|registro de erros|relatorio de erros|erros)\\b")
     private val LOG_ERROS = Regex("\\b(?:log de erros|registro de erros|quais (?:os |sao os )?erros|erros em aberto|mostra(?:r)? os erros|que erros (?:voce )?(?:teve|deu))\\b")
     private val DIARIO = Regex(
-        "\\b(?:o que (?:voce |(?:a venus|a valen(?:ial|y|i)?(?: ai)?) )?(?:mudou|fez|alterou|ajustou|mexeu)(?: na loja| no site| no instagram)?(?: hoje| essa semana| nesta semana)?|" +
-            "o que (?:foi|ja foi) (?:mudado|alterado|ajustado)(?: hoje| essa semana)?|(?:log|registro|historico|diario) (?:de|dos) ajustes|log da (?:venus|valen(?:ial|y|i)?(?: ai)?)|a valen(?:ial|y|i)?(?: ai)?)\\b"
+        "\\b(?:o que (?:voce |(?:a venus|a (?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?) )?(?:mudou|fez|alterou|ajustou|mexeu)(?: na loja| no site| no instagram)?(?: hoje| essa semana| nesta semana)?|" +
+            "o que (?:foi|ja foi) (?:mudado|alterado|ajustado)(?: hoje| essa semana)?|(?:log|registro|historico|diario) (?:de|dos) ajustes|log da (?:venus|(?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?)|a (?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?)\\b"
     )
     private val IDEIAS_POST = Regex("\\b(?:ideias? (?:de|pra|para) (?:post|posts|postagem|postagens|story|stories|instagram|insta|reels)|(?:o que|que) (?:eu )?(?:posto|postar|publico|publicar)(?: no (?:insta|instagram))?(?: essa semana| hoje| amanha)?)\\b")
-    private val ESTUDO_AGORA = Regex("^(?:(?:valen(?:ial|y|i)?(?: ai)?|venus),? )?(?:vai |pode |quero que (?:voce )?|hora de )?(?:estuda|estudar|estude|treina|treinar|treine|aprende|aprender)(?: um pouco| sozinha)?(?: (?:agora|ja|hoje))?$|^(?:(?:valen(?:ial|y|i)?(?: ai)?|venus),? )?estudo agora$")
+    private val ESTUDO_AGORA = Regex("^(?:(?:(?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?|venus),? )?(?:vai |pode |quero que (?:voce )?|hora de )?(?:estuda|estudar|estude|treina|treinar|treine|aprende|aprender)(?: um pouco| sozinha)?(?: (?:agora|ja|hoje))?$|^(?:(?:(?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?|venus),? )?estudo agora$")
     private val APRENDIZADO = Regex(
         "\\b(?:(?:mostra|mostre|ver|veja|abre|abrir|abra|revisar|revisa|revise|lista|listar)(?: (?:o|a|os|as))? (?:(?:o )?que (?:voce )?(?:aprendeu|estudou|guardou)|aprendizados?|memoria(?: vetorial)?)|o que eu aprendi|tela do aprendizado)\\b"
     )

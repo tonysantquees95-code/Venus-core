@@ -306,7 +306,7 @@ class Cerebro(
     }
 
     companion object {
-        private val BOM_DIA = Regex("^(?:(?:ola|oi|ei) )?bom dia(?: (?:valen(?:ial|y|i)?(?: ai)?|venus|sexta feira|sexta|chefe|meu amor|querida))?$")
+        private val BOM_DIA = Regex("^(?:(?:ola|oi|ei) )?bom dia(?: (?:(?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?|venus|sexta feira|sexta|chefe|meu amor|querida))?$")
 
         const val CONFIANTE = 0.8
         /** Pedido de voz curto; acima disso a frase é conversa e não passa pela correção de palavras. */
@@ -330,8 +330,8 @@ class Cerebro(
         fun ehPergunta(chave: String) = PERGUNTA.containsMatchIn(chave)
 
         private val ATIVACAO = Regex(
-            "(sexta[\\s-]*feira|sextafeira|sexta|6a feira|valenial|valeny|valeni|valen|valem|venus|vinus)[\\s,.!]*(ativar|ativa|ative|ativada|ativacao|ativo|online|acordar|acorda)\\b" +
-                "|\\b(ativar|ativa)[\\s,]+(a\\s+)?(sexta[\\s-]*feira|sexta|valen(?:ial|y|i)?(?: ai)?|venus)\\b"
+            "(sexta[\\s-]*feira|sextafeira|sexta|6a feira|valenial|valeny|valeni|valen|valem|mayvis|mavis|venus|vinus)[\\s,.!]*(ativar|ativa|ative|ativada|ativacao|ativo|online|acordar|acorda)\\b" +
+                "|\\b(ativar|ativa)[\\s,]+(a\\s+)?(sexta[\\s-]*feira|sexta|(?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?|venus)\\b"
         )
 
         /** Se a frase contém "Ei Valen", devolve o que vem depois (pode ser vazio). Senão, null. */
@@ -556,13 +556,13 @@ class Cerebro(
         private val INTERJEICAO = Regex(
             "^(?:(?:muito|que|bem|super|ah|oh) )?(?:interessante|legal|bacana|massa|top|entendi|certo|ok|okay|beleza|" +
                 "obrigad[oa]|valeu|uau|perfeito|otimo|incrivel|show de bola|que bom|hum+|hm+|ah|entao|tudo bem|ta bom|sei)" +
-                "(?:[,.!;]+\\s*|\\s+)(?:(?:valen(?:ial|y|i)?(?: ai)?|venus|sexta[ -]feira)[,.!]?\\s+)?(?:(?:e|agora|entao|mas|tambem)\\s+)?"
+                "(?:[,.!;]+\\s*|\\s+)(?:(?:(?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?|venus|sexta[ -]feira)[,.!]?\\s+)?(?:(?:e|agora|entao|mas|tambem)\\s+)?"
         )
         private val CORRECAO = Regex(
-            "^(?:nao|na verdade|errado|negativo)[,.!]?\\s+(?:(?:valen(?:ial|y|i)?(?: ai)?|venus|sexta[ -]feira)[,.!]?\\s+)?(?:eu )?(?:quis|queria|quero|to querendo|estou querendo) " +
+            "^(?:nao|na verdade|errado|negativo)[,.!]?\\s+(?:(?:(?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?|venus|sexta[ -]feira)[,.!]?\\s+)?(?:eu )?(?:quis|queria|quero|to querendo|estou querendo) " +
                 "(?:perguntar|dizer|saber|falar)(?: que| se| sobre)?[,: ]+"
         )
-        private val VOCATIVO_COM_VIRGULA = Regex(",\\s*(?:valen(?:ial|y|i)?(?: ai)?|venus|sexta[ -]feira)\\s*(?:,|(?=[?!.]|$))")
+        private val VOCATIVO_COM_VIRGULA = Regex(",\\s*(?:(?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?|venus|sexta[ -]feira)\\s*(?:,|(?=[?!.]|$))")
         private val E_INICIAL = Regex("^e (?=(?:qual|quais|quanto|quantos|quantas|como|onde|quando|quem|o que|por que|me |a |o ))")
 
         /**
@@ -578,7 +578,7 @@ class Cerebro(
                 val m = INTERJEICAO.find(n)?.takeIf { it.range.first == 0 }
                     ?: CORRECAO.find(n)?.takeIf { it.range.first == 0 }
                 if (m != null) {
-                    val sinal = m.value.any { it in ",.!;" } || Regex("valen(?:ial|y|i)?(?: ai)?|venus|sexta|\\b(?:e|agora|entao|mas|tambem)\\s*$").containsMatchIn(m.value) ||
+                    val sinal = m.value.any { it in ",.!;" } || Regex("(?:valen(?:ial|y|i)?|mayvis|mavis)(?: ai)?|venus|sexta|\\b(?:e|agora|entao|mas|tambem)\\s*$").containsMatchIn(m.value) ||
                         CORRECAO.matches(m.value)
                     val resto = t.substring(m.value.length).trim()
                     if (sinal && resto.split(" ").count { it.isNotBlank() } >= 2) {
