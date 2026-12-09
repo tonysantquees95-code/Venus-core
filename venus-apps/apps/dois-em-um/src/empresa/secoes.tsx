@@ -60,7 +60,8 @@ export function DadosDaLoja() {
   const CAMPOS = [
     { id: "dono", rotulo: "Seu nome" }, { id: "loja", rotulo: "Nome da loja" },
     { id: "ramo", rotulo: "Ramo", dica: "Ex.: moda feminina, sex shop, eletrônicos" },
-    { id: "cidade", rotulo: "Cidade" }, { id: "uf", rotulo: "UF" }, { id: "site", rotulo: "Site da loja" }
+    { id: "cidade", rotulo: "Cidade" }, { id: "uf", rotulo: "UF" }, { id: "site", rotulo: "Site da loja" },
+    { id: "whatsapp", rotulo: "WhatsApp da loja", dica: "Com DDD: 51999999999" }, { id: "instagram", rotulo: "Instagram da loja", dica: "Sem o @: minhaloja" }
   ] as const;
   return (
     <>
@@ -70,7 +71,7 @@ export function DadosDaLoja() {
           {CAMPOS.map((c) => (
             <label key={c.id} className="flex flex-col gap-1 text-sm">
               <span className="text-suave">{c.rotulo}</span>
-              <input className={campo} value={rascunho[c.id]} maxLength={c.id === "uf" ? 2 : 200} placeholder={"dica" in c ? c.dica : undefined}
+              <input className={campo} value={rascunho[c.id]} maxLength={c.id === "uf" ? 2 : c.id === "whatsapp" ? 20 : 200} inputMode={c.id === "whatsapp" ? "tel" : undefined} placeholder={"dica" in c ? c.dica : undefined}
                 onChange={(e) => setRascunho({ ...rascunho, [c.id]: e.target.value })} />
             </label>
           ))}

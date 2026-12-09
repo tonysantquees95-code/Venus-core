@@ -94,6 +94,7 @@ private fun MainActivity.montarCentral(resumo: ResumoDaLoja?) {
                 TelaDeAjustes.Ajuste("Caixa", { "Venda rápida de balcão: toque nos produtos e receba no Pix, dinheiro ou cartão. Baixa o estoque e entra nos relatórios." }) { abrirCaixa() },
                 TelaDeAjustes.Ajuste("Sua loja hoje", { "O que a Mayvis AI atendeu e quanto a loja vendeu, hoje e nos últimos 7 dias." }) { abrirSuaLojaHoje() },
                 TelaDeAjustes.Ajuste("Perfil da loja", { Perfil.resumo() + " · " + Perfil.ramo }) { editarPerfil() },
+                TelaDeAjustes.Ajuste("Identidade da loja", { "Logo, cor principal, cor de apoio, WhatsApp e Instagram: saem nos recibos, no cartão e no panfleto e valem também na web." }) { identidadeDaLoja() },
                 TelaDeAjustes.Ajuste(if (comSite) "Site e catálogo" else "Catálogo da loja", { situacao }) { if (ferramentas.loja.conectada) abrirCatalogo() else escolherPlataforma() },
                 TelaDeAjustes.Ajuste("Vitrine online", {
                     if (vitrine == null) "Não consegui publicar a vitrine agora$erroDaVitrine. Toque para tentar de novo."

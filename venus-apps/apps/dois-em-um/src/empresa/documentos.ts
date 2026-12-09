@@ -1,7 +1,7 @@
 // Recibo, notinha e etiqueta de envio (sem valor fiscal) — a mesma ideia do app Android (Documentos.kt).
 // Lógica pura: monta os dados, controla o limite do plano grátis (15 por mês) e devolve o SVG de cada documento.
 // O navegador só desenha esse SVG, gera o PDF e imprime. Dinheiro sempre em centavos inteiros.
-import type { Peca } from "./peca";
+import { contraste, type Peca } from "./peca.ts";
 
 export type TipoDoc = "recibo" | "notinha" | "etiqueta";
 export const TIPOS_DE_DOC: { id: TipoDoc; rotulo: string; dica: string }[] = [
@@ -13,7 +13,7 @@ export const LIMITE_GRATIS = 15;
 export const AVISO_SEM_VALOR_FISCAL = "Documento sem valor fiscal.";
 const MARCA = "Feito com a Mayvis AI";
 
-export interface EmissorDoc { nome: string; documento: string; contato: string; enderecoLinhas: string[]; mensagem: string; logo?: string }
+export interface EmissorDoc { nome: string; documento: string; contato: string; enderecoLinhas: string[]; mensagem: string; /** Identidade da loja: cor principal (títulos e faixa do recibo) e cor de apoio (cabeçalho da tabela). */ cor?: string; corApoio?: string; logo?: string }
 export interface ItemDoc { nome: string; quantidade: number; precoCentavos: number }
 export interface DadosDoc {
   emissor: EmissorDoc; numero: string; data: string; cliente: string; telefone: string; enderecoLinhas: string[];
@@ -123,7 +123,9 @@ export function montarDocumento(tipo: TipoDoc, d: DadosDoc, marca: boolean): Pec
 
 function montarRecibo(d: DadosDoc, marca: boolean): Peca {
   const L = 794, A = 1123, m = 56, W = L - 2 * m;
-  const p: string[] = [];
+  const hex = (c?: string) => (c && /^#[0-9a-f]{6}$/i.test(c) ? c : "");
+  const dest = hex(d.emissor.cor) || DESTAQUE, apoio = hex(d.emissor.corApoio);
+  const p: string[] = hex(d.emissor.cor) ? [`<rect x="0" y="0" width="${L}" height="14" fill="${dest}"/>`] : [];
   let y = m;
   const lg = d.emissor.logo;
   if (lg) p.push(`<image href="${lg}" x="${m}" y="${y}" width="76" height="76" preserveAspectRatio="xMinYMin meet"/>`);
@@ -131,20 +133,21 @@ function montarRecibo(d: DadosDoc, marca: boolean): Peca {
   let ye = y + 22;
   quebrarTexto(d.emissor.nome || "Minha loja", 26, 2).forEach((l) => { p.push(txt(xe, ye, l, 26, "#000000", 700)); ye += 30; });
   for (const l of [d.emissor.documento, d.emissor.contato, ...d.emissor.enderecoLinhas.slice(0, 3)].filter(Boolean)) { p.push(txt(xe, ye, l, 13, CINZA)); ye += 18; }
-  p.push(txt(L - m, y + 30, "RECIBO", 32, DESTAQUE, 800, "end"));
+  p.push(txt(L - m, y + 30, "RECIBO", 32, dest, 800, "end"));
   p.push(txt(L - m, y + 56, `Nº ${d.numero}`, 16, "#000000", 700, "end"));
   if (d.data) p.push(txt(L - m, y + 78, d.data, 14, CINZA, 400, "end"));
   y = Math.max(ye, y + 90) + 12;
-  p.push(reta(m, L - m, y, DESTAQUE, 2.4));
+  p.push(reta(m, L - m, y, dest, 2.4));
   y += 30;
   p.push(txt(m, y, "CLIENTE", 11, CINZA, 700)); y += 20;
   p.push(txt(m, y, nomeCliente(d).slice(0, 60), 18, "#000000", 700)); y += 22;
   if (d.telefone) { p.push(txt(m, y, d.telefone, 13, CINZA)); y += 18; }
   if (d.enderecoLinhas.length && !d.retirada) { quebrarTexto(d.enderecoLinhas.join(" · "), 95, 2).forEach((l) => { p.push(txt(m, y, l, 13, CINZA)); y += 18; }); }
   y += 14;
-  p.push(`<rect x="${m}" y="${y}" width="${W}" height="28" fill="#f4f4f4"/>`);
+  p.push(`<rect x="${m}" y="${y}" width="${W}" height="28" fill="${apoio || "#f4f4f4"}"/>`);
+  const tit = apoio ? contraste(apoio) : CINZA;
   const xQtd = m + W * 0.62, xUni = m + W * 0.8, xTot = m + W - 8;
-  p.push(txt(m + 8, y + 19, "ITEM", 11, CINZA, 700), txt(xQtd, y + 19, "QTD", 11, CINZA, 700, "end"), txt(xUni, y + 19, "UNITÁRIO", 11, CINZA, 700, "end"), txt(xTot, y + 19, "TOTAL", 11, CINZA, 700, "end"));
+  p.push(txt(m + 8, y + 19, "ITEM", 11, tit, 700), txt(xQtd, y + 19, "QTD", 11, tit, 700, "end"), txt(xUni, y + 19, "UNITÁRIO", 11, tit, 700, "end"), txt(xTot, y + 19, "TOTAL", 11, tit, 700, "end"));
   y += 28 + 8;
   const limite = A - 290;
   let cortados = 0;
@@ -162,7 +165,7 @@ function montarRecibo(d: DadosDoc, marca: boolean): Peca {
   y += 14;
   const xr = L - m;
   const linhaTotal = (rot: string, valor: string, forte = false) => {
-    p.push(txt(xr - 250, y, rot, forte ? 20 : 14, forte ? DESTAQUE : "#000000", forte ? 800 : 400), txt(xr, y, valor, forte ? 20 : 14, forte ? DESTAQUE : "#000000", forte ? 800 : 400, "end"));
+    p.push(txt(xr - 250, y, rot, forte ? 20 : 14, forte ? dest : "#000000", forte ? 800 : 400), txt(xr, y, valor, forte ? 20 : 14, forte ? dest : "#000000", forte ? 800 : 400, "end"));
     y += forte ? 30 : 22;
   };
   linhaTotal("Subtotal", dinheiroDoc(subtotalDe(d)));
@@ -172,7 +175,7 @@ function montarRecibo(d: DadosDoc, marca: boolean): Peca {
   linhaTotal("TOTAL", dinheiroDoc(totalDe(d)), true);
   if (d.rastreio) { p.push(txt(m, y + 8, `Código de rastreio: ${d.rastreio}`, 13, CINZA)); y += 26; }
   if (d.observacao) { quebrarTexto(d.observacao, 100, 2).forEach((l) => { p.push(txt(m, y + 8, l, 13, CINZA)); y += 18; }); }
-  if (d.emissor.mensagem) quebrarTexto(d.emissor.mensagem, 70, 2).forEach((l, i) => p.push(txt(m, Math.max(y + 40, A - 150) + i * 22, l, 16, DESTAQUE, 700)));
+  if (d.emissor.mensagem) quebrarTexto(d.emissor.mensagem, 70, 2).forEach((l, i) => p.push(txt(m, Math.max(y + 40, A - 150) + i * 22, l, 16, dest, 700)));
   p.push(reta(m, L - m, A - 60, "#cccccc"));
   p.push(txt(m, A - 36, AVISO_SEM_VALOR_FISCAL, 11, CINZA));
   if (marca) p.push(txt(L - m, A - 36, MARCA, 11, CINZA, 400, "end"));

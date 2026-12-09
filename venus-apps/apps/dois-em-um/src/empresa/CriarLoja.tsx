@@ -4,26 +4,29 @@ import { useEmpresa } from "./EmpresaProvider";
 import { useId } from "../id/IdProvider";
 import { identidadeParaEmpresa } from "./identidadeDoSite";
 import { gerarSvg, MODELOS, rasterizar, urlDoSvg } from "./logos";
-import { iniciaisDaLoja, NICHOS, normalizarSite, paletasDoNicho, textoSobre, type Empresa } from "./logica";
+import { iniciaisDaLoja, NICHOS, normalizarHex, normalizarSite, paletasDoNicho, textoSobre, type Empresa } from "./logica";
 
 export const CHAVE_LOJA_GUIADA = "venus:loja-guiada";
 export const lojaGuiadaPulada = (): boolean => { try { return localStorage.getItem(CHAVE_LOJA_GUIADA) === "1"; } catch { return false; } };
 const marcarGuiada = () => { try { localStorage.setItem(CHAVE_LOJA_GUIADA, "1"); } catch { /* pergunta de novo na próxima vez */ } };
 
-/** Lê a imagem escolhida e devolve um logo pequeno (até 256 px), leve o bastante para ir junto com o cadastro na nuvem. */
+/** Lê a imagem escolhida e devolve um logo de até 512 px, leve o bastante para ir junto com o cadastro na nuvem. Mantém o fundo transparente (WebP/PNG com transparência). */
 export async function lerLogo(arq: File): Promise<string> {
-  if (!arq.type.startsWith("image/")) throw new Error("Escolha uma imagem (PNG, JPG ou WebP).");
+  if (!/^image\/(png|jpeg|webp)$/.test(arq.type)) throw new Error("Escolha uma imagem PNG, JPG ou WebP.");
+  if (arq.size > 8_000_000) throw new Error("Essa imagem é grande demais (máximo de 8 MB).");
   const url = URL.createObjectURL(arq);
   try {
     const img = await new Promise<HTMLImageElement>((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error("Não consegui abrir essa imagem.")); i.src = url; });
-    for (const lado of [256, 192, 128]) {
+    for (const lado of [512, 384, 256, 192, 128]) {
       const esc = Math.min(1, lado / Math.max(img.width, img.height));
       const c = document.createElement("canvas");
       c.width = Math.max(1, Math.round(img.width * esc));
       c.height = Math.max(1, Math.round(img.height * esc));
-      c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height);
-      const d = c.toDataURL("image/webp", 0.85);
-      if (/^data:image\/(png|jpeg|webp);base64,/.test(d) && d.length <= 140_000) return d;
+      const x = c.getContext("2d");
+      x?.clearRect(0, 0, c.width, c.height); // o canvas começa transparente: PNG e WebP com fundo vazado continuam vazados
+      x?.drawImage(img, 0, 0, c.width, c.height);
+      const d = c.toDataURL("image/webp", 0.88);
+      if (/^data:image\/webp;base64,/.test(d) && d.length <= 190_000) return d;
     }
     throw new Error("Essa imagem ficou pesada demais. Tente uma menor.");
   } finally { URL.revokeObjectURL(url); }
@@ -44,7 +47,7 @@ export function EditorDeLogo({ empresa, aoMudar }: { empresa: Empresa; aoMudar: 
   return (
     <div className="flex flex-col items-center gap-3">
       <MarcaDaLoja loja={empresa.loja} logo={empresa.logo} cor={empresa.cor} tamanho={112} />
-      <input ref={arq} type="file" accept="image/*" hidden aria-label="Escolher o logo" onChange={async (e) => {
+      <input ref={arq} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Escolher o logo" onChange={async (e) => {
         const f = e.target.files?.[0]; e.target.value = "";
         if (!f) return;
         setErro("");
@@ -90,6 +93,25 @@ function GaleriaDeLogos({ empresa, aoMudar, aoErro }: { empresa: Empresa; aoMuda
   );
 }
 
+/** Cor por seletor ou por código (#RRGGBB): o código só vale quando está completo e certo. */
+export function CampoDeCor({ rotulo, valor, aoMudar }: { rotulo: string; valor: string; aoMudar: (hex: string) => void }) {
+  const [texto, setTexto] = useState(valor);
+  useEffect(() => { setTexto(valor); }, [valor]);
+  const ok = !texto || !!normalizarHex(texto);
+  return (
+    <div className="flex flex-col gap-1 text-sm">
+      <span className="text-suave">{rotulo}</span>
+      <div className="flex items-center gap-2">
+        <input type="color" aria-label={`${rotulo}: escolher no seletor`} className="h-11 w-14 shrink-0 rounded-xl border border-white/15 bg-white/5" value={valor} onChange={(e) => aoMudar(e.target.value)} />
+        <input aria-label={`${rotulo}: código da cor`} className={`${campo} font-mono uppercase ${ok ? "" : "border-rose-400"}`} value={texto} maxLength={7} placeholder="#7C3AED" spellCheck={false}
+          onChange={(e) => { setTexto(e.target.value); const h = normalizarHex(e.target.value); if (h) aoMudar(h); }}
+          onBlur={() => setTexto(valor)} />
+      </div>
+      {!ok && <span role="alert" className="text-xs text-rose-400">Use um código como #7C3AED.</span>}
+    </div>
+  );
+}
+
 /** Cor principal e cor de apoio: ideias pelo nicho e qualquer cor à escolha. */
 export function EditorDeCores({ empresa, aoMudar }: { empresa: Empresa; aoMudar: (p: Partial<Empresa>) => void }) {
   const paletas = paletasDoNicho(empresa.ramo);
@@ -104,18 +126,17 @@ export function EditorDeCores({ empresa, aoMudar }: { empresa: Empresa; aoMudar:
             const ativo = a.toLowerCase() === principal.toLowerCase() && b.toLowerCase() === apoio.toLowerCase();
             return (
               <button key={a + b} type="button" aria-label={`Usar as cores ${a} e ${b}`} aria-pressed={ativo} onClick={() => aoMudar({ cor: a, corApoio: b })}
-                className={`flex h-14 overflow-hidden rounded-2xl border ${ativo ? "border-venus ring-2 ring-venus/50" : "border-white/15"}`}>
+                className={`relative flex h-14 overflow-hidden rounded-2xl border ${ativo ? "border-venus ring-2 ring-venus/50" : "border-white/15"}`}>
                 <span className="flex-[2]" style={{ background: a }} /><span className="flex-1" style={{ background: b }} />
+                {ativo && <span aria-hidden className="absolute right-1.5 top-1.5 grid size-5 place-items-center rounded-full bg-black/70 text-xs text-white">✓</span>}
               </button>
             );
           })}
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        <label className="flex flex-col gap-1 text-sm"><span className="text-suave">Cor principal</span>
-          <input type="color" className="h-11 w-full rounded-xl border border-white/15 bg-white/5" value={principal} onChange={(e) => aoMudar({ cor: e.target.value })} /></label>
-        <label className="flex flex-col gap-1 text-sm"><span className="text-suave">Cor de apoio</span>
-          <input type="color" className="h-11 w-full rounded-xl border border-white/15 bg-white/5" value={apoio} onChange={(e) => aoMudar({ corApoio: e.target.value })} /></label>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <CampoDeCor rotulo="Cor principal" valor={principal} aoMudar={(cor) => aoMudar({ cor })} />
+        <CampoDeCor rotulo="Cor de apoio" valor={apoio} aoMudar={(corApoio) => aoMudar({ corApoio })} />
       </div>
       <div className="rounded-2xl border border-borda p-4" style={{ background: apoio, color: textoSobre(apoio) }}>
         <div className="flex items-center gap-3">
@@ -321,6 +342,18 @@ export function IdentidadeDaLoja({ aoRefazer }: { aoRefazer: () => void }) {
   const { empresa, salvar } = useEmpresa();
   const { api, sessao } = useId();
   const [aviso, setAviso] = useState("");
+  // a vitrine pública usa a mesma identidade: cor, cor de apoio e logo seguem o que está aqui (depois de um instante parado)
+  const enviada = useRef(`${empresa.cor}|${empresa.corApoio}|${empresa.logo}`);
+  useEffect(() => {
+    const atual = `${empresa.cor}|${empresa.corApoio}|${empresa.logo}`;
+    if (!sessao || atual === enviada.current) return;
+    const t = setTimeout(() => {
+      api.salvarVitrine(sessao.token, { ...(empresa.cor ? { cor: empresa.cor } : {}), corApoio: empresa.corApoio, logoDados: empresa.logo })
+        .then(() => { enviada.current = atual; setAviso("Vitrine atualizada com a identidade da loja."); })
+        .catch(() => { /* sem acesso ou sem vitrine ainda: a identidade segue valendo nos materiais */ });
+    }, 1200);
+    return () => clearTimeout(t);
+  }, [api, sessao, empresa.cor, empresa.corApoio, empresa.logo]);
   async function doSite() {
     if (!sessao) return;
     setAviso("Lendo o site…");

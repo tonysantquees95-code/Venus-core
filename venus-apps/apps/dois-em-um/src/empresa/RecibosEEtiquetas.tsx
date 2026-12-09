@@ -4,6 +4,7 @@ import { botaoSuave } from "../ajustes/Controles";
 import { useId } from "../id/IdProvider";
 import { useEmpresa } from "./EmpresaProvider";
 import { useLojas } from "./LojasProvider";
+import { contatoDaLoja } from "./logica";
 import { Imprimivel, PecaDigital, Titulo, campo } from "./Divulgacao";
 import {
   LIMITE_GRATIS, TIPOS_DE_DOC, comMarca, dataBR, lerReais, linhasDeTexto, mesDe, montarDocumento, nomeDoArquivoDoc, podeGerarDoc, registrarDoc,
@@ -40,7 +41,7 @@ export function RecibosEEtiquetas() {
 
   const dados: DadosDoc = useMemo(() => ({
     emissor: {
-      nome: empresa.loja, documento: L.documento.trim(), contato: L.contato.trim(), mensagem: L.mensagem.trim(), logo: empresa.logo || undefined,
+      nome: empresa.loja, documento: L.documento.trim(), contato: L.contato.trim() || contatoDaLoja(empresa.whatsapp, empresa.instagram), mensagem: L.mensagem.trim(), logo: empresa.logo || undefined, cor: empresa.cor || undefined, corApoio: empresa.corApoio || undefined,
       enderecoLinhas: linhasDeTexto(L.endereco).length ? linhasDeTexto(L.endereco) : [[empresa.cidade, empresa.uf].filter(Boolean).join("/")].filter(Boolean),
     },
     numero: f.numero.trim() || "avulso", data: dataBR(Date.now()), cliente: f.cliente.trim(), telefone: telefoneBonito(f.telefone),
@@ -48,7 +49,7 @@ export function RecibosEEtiquetas() {
     itens: f.itens.map((i) => ({ nome: i.nome.trim(), quantidade: Math.max(1, parseInt(i.quantidade, 10) || 1), precoCentavos: lerReais(i.preco) ?? 0 })).filter((i) => i.nome || i.precoCentavos),
     freteCentavos: lerReais(f.frete) ?? 0, descontoCentavos: lerReais(f.desconto) ?? 0,
     retirada: f.retirada, rastreio: f.rastreio.trim(), observacao: f.observacao.trim(),
-  }), [f, L.documento, L.contato, L.mensagem, L.endereco, empresa.loja, empresa.logo, empresa.cidade, empresa.uf]);
+  }), [f, L.documento, L.contato, L.mensagem, L.endereco, empresa.loja, empresa.logo, empresa.cor, empresa.corApoio, empresa.whatsapp, empresa.instagram, empresa.cidade, empresa.uf]);
   const peca = useMemo(() => montarDocumento(f.tipo, dados, comMarca(semLimite)), [f.tipo, dados, semLimite]);
 
   const antes = () => {
@@ -115,7 +116,7 @@ export function RecibosEEtiquetas() {
 
           <section className="max-w-2xl">
             <p className="mb-2 text-sm font-semibold">Sua loja nos documentos</p>
-            <p className="mb-2 text-xs text-suave">O nome e o logo vêm de “Dados da loja” e “Identidade da loja”. Estes campos ficam guardados para os próximos documentos.</p>
+            <p className="mb-2 text-xs text-suave">O nome, o logo, as cores e o contato vêm de “Dados da loja” e “Identidade da loja”. Estes campos ficam guardados para os próximos documentos.</p>
             <div className="grid gap-3 sm:grid-cols-2">
               <div><label className={rotulo}>CNPJ ou CPF (opcional)</label><input className={campo} value={L.documento} onChange={(e) => setLoja({ ...L, documento: e.target.value })} /></div>
               <div><label className={rotulo}>Contato (WhatsApp ou Instagram)</label><input className={campo} value={L.contato} onChange={(e) => setLoja({ ...L, contato: e.target.value })} /></div>

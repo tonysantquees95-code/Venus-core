@@ -104,3 +104,11 @@ test("notinha cresce com os itens e etiqueta avisa quando falta endereço", () =
   assert.match(montarDocumento("etiqueta", dados({ enderecoLinhas: [] }), false).svg, /Sem endereço/);
   assert.match(montarDocumento("etiqueta", dados({ enderecoLinhas: [], retirada: true }), false).svg, /RETIRADA NA LOJA/);
 });
+
+test("o recibo usa as cores da loja no cabeçalho e na tabela", () => {
+  const r = montarDocumento("recibo", dados({ emissor: { ...emissor, cor: "#0ea5e9", corApoio: "#0b1220" } }), false);
+  assert.match(r.svg, /fill="#0ea5e9"/);
+  assert.match(r.svg, /fill="#0b1220"/);
+  const sem = montarDocumento("recibo", dados(), false);
+  assert.doesNotMatch(sem.svg, /#0ea5e9/);
+});

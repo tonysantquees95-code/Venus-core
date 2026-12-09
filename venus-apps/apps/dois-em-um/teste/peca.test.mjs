@@ -55,3 +55,17 @@ test("PDF: cabeçalho, imagem, links clicáveis e xref coerente", () => {
   assert.ok(t.slice(inicio).startsWith("xref"));
   assert.ok(t.trimEnd().endsWith("%%EOF"));
 });
+
+import { contraste } from "../src/empresa/peca.ts";
+
+test("a cor de apoio e o Instagram aparecem nas peças, com texto legível", () => {
+  const p = montarPanfleto({ ...base, corApoio: "#18181b", instagram: "minhaloja" });
+  assert.match(p.svg, /fill="#18181b"/);
+  assert.match(p.svg, /@minhaloja/);
+  assert.equal(p.escala, 2);
+  const c = montarCartao({ ...base, corApoio: "#fdf4ff", instagram: "minhaloja" });
+  assert.match(c.svg, /fill="#fdf4ff"/);
+  assert.match(c.svg, /@minhaloja/);
+  assert.equal(contraste("#000000"), "#ffffff");
+  assert.equal(contraste("#ffffff"), "#111827");
+});

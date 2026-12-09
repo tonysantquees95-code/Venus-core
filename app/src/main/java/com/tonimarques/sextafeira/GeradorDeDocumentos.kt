@@ -130,6 +130,9 @@ object GeradorDeDocumentos {
         val m = 44f
         val l = A4_L - 2 * m
         var y = m
+        val dest = Perfil.corInt() ?: DESTAQUE // cor principal da loja (a mesma da web)
+        val apoio = Perfil.corApoioInt()
+        if (Perfil.corInt() != null) c.drawRect(RectF(0f, 0f, A4_L, 10f), Paint().apply { color = dest })
         val lg = logo(ctx)
         val temLogo = lg != null
         if (temLogo) desenharLogo(c, lg, m, y, 56f)
@@ -143,11 +146,11 @@ object GeradorDeDocumentos {
         val xDir = m + l * 0.62f
         val lDir = l * 0.38f
         var yDir = y
-        yDir += escrever(c, "RECIBO", tinta(20f, DESTAQUE, true), xDir, yDir, lDir, 1, direita = true)
+        yDir += escrever(c, "RECIBO", tinta(20f, dest, true), xDir, yDir, lDir, 1, direita = true)
         yDir += escrever(c, "Nº ${d.numero}", tinta(11f, Color.BLACK, true), xDir, yDir + 2, lDir, 1, direita = true) + 2
         if (d.data.isNotBlank()) yDir += escrever(c, d.data, tinta(10f, CINZA), xDir, yDir + 1, lDir, 1, direita = true) + 1
         y = Math.max(Math.max(yEsq, yDir), y + 60f) + 16f
-        linha(c, m, m + l, y, DESTAQUE, 1.6f)
+        linha(c, m, m + l, y, dest, 1.6f)
         y += 14f
 
         y += escrever(c, "CLIENTE", tinta(8.5f, CINZA, true), m, y, l, 1) + 2
@@ -160,8 +163,8 @@ object GeradorDeDocumentos {
         // tabela de itens
         val xQtd = m + l * 0.60f
         val xUni = m + l * 0.74f
-        c.drawRect(RectF(m, y, m + l, y + 20f), Paint().apply { color = Color.rgb(0xF4, 0xF4, 0xF4) })
-        val cab = tinta(9f, CINZA, true)
+        c.drawRect(RectF(m, y, m + l, y + 20f), Paint().apply { color = apoio ?: Color.rgb(0xF4, 0xF4, 0xF4) })
+        val cab = tinta(9f, if (apoio != null) (if ((0.299 * Color.red(apoio) + 0.587 * Color.green(apoio) + 0.114 * Color.blue(apoio)) > 150) Color.rgb(0x11, 0x18, 0x27) else Color.WHITE) else CINZA, true)
         escrever(c, "ITEM", cab, m + 6f, y + 5f, l * 0.55f, 1)
         escrever(c, "QTD", cab, xQtd, y + 5f, l * 0.12f, 1, direita = true)
         escrever(c, "UNITÁRIO", cab, xUni, y + 5f, l * 0.12f + 22f, 1, direita = true)
@@ -186,7 +189,7 @@ object GeradorDeDocumentos {
         val xT = m + l * 0.55f
         val lT = l * 0.45f
         fun total(rot: String, valor: String, forte: Boolean = false) {
-            val p = tinta(if (forte) 13f else 10.5f, if (forte) DESTAQUE else Color.BLACK, forte)
+            val p = tinta(if (forte) 13f else 10.5f, if (forte) dest else Color.BLACK, forte)
             escrever(c, rot, p, xT, y, lT * 0.5f, 1)
             escrever(c, valor, p, xT + lT * 0.4f, y, lT * 0.6f, 1, direita = true)
             y += (if (forte) 20f else 15f)
@@ -202,7 +205,7 @@ object GeradorDeDocumentos {
 
         if (d.loja.mensagem.isNotBlank()) {
             val yMsg = Math.max(y + 24f, A4_A - 130f)
-            escrever(c, d.loja.mensagem, tinta(11f, DESTAQUE, true), m, yMsg, l, 3)
+            escrever(c, d.loja.mensagem, tinta(11f, dest, true), m, yMsg, l, 3)
         }
         rodape(c, A4_L, A4_A - 44f, m, l, marca)
     }

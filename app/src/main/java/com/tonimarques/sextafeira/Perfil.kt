@@ -26,6 +26,16 @@ object Perfil {
     /** O ramo da loja, como aparece nos textos das IAs. */
     @Volatile var ramo: String = "moda íntima e sex shop"
         private set
+    /** Identidade visual da loja (a mesma da web): cor principal e cor de apoio em #RRGGBB, ou vazio se ainda não escolheu. */
+    @Volatile var cor: String = ""
+        private set
+    @Volatile var corApoio: String = ""
+        private set
+    /** Contatos que saem nos materiais: WhatsApp (só números, com DDD) e Instagram (sem o @). */
+    @Volatile var whatsapp: String = ""
+        private set
+    @Volatile var instagram: String = ""
+        private set
     /** Pagamento, frete, retirada, envio, trocas, atendimento e restrições, em campos (ver RegrasDeVenda). */
     @Volatile var regras: RegrasDeVenda = RegrasDeVenda()
         private set
@@ -81,6 +91,7 @@ object Perfil {
         dono = "Toni"; loja = "Desejo de Intimidade"; cidade = "Porto Alegre"; uf = "RS"
         site = "https://desejo-de-intimidade.tonysantquees95.workers.dev"; ramo = "moda íntima e sex shop"
         sobre = "mora em Porto Alegre e trabalha num hotel"; regras = RegrasDeVenda()
+        cor = ""; corApoio = ""; whatsapp = ""; instagram = ""
         // quem já usava a Mayvis AI (memória ou chave salva) fica com os dados da primeira loja; instalação nova começa neutra
         val origem = p.getString("origem", null) ?: run {
             val antigo = !Lojas.extraAberta(ctx) && (ctx.getDatabasePath("sexta.db").exists() ||
@@ -98,6 +109,8 @@ object Perfil {
         p.getString("cidade", null)?.takeIf { it.isNotBlank() }?.let { cidade = it }
         p.getString("uf", null)?.takeIf { it.isNotBlank() }?.let { uf = it }
         p.getString("sobre", null)?.let { sobre = it }
+        cor = corValida(p.getString("cor", "").orEmpty()); corApoio = corValida(p.getString("cor_apoio", "").orEmpty())
+        whatsapp = soNumeros(p.getString("whatsapp", "").orEmpty()); instagram = limparInstagram(p.getString("instagram", "").orEmpty())
         p.getString("site", null)?.takeIf { it.isNotBlank() }?.let { site = normalizarSite(it) }
         p.getString("ramo", null)?.takeIf { it.isNotBlank() }?.let { ramo = it }
         regras = RegrasDeVenda.ler(p.getString("regras_json", null)).let { r ->
@@ -109,6 +122,36 @@ object Perfil {
                 observacoes = p.getString("regras", null)?.takeIf { it.isNotBlank() && !it.startsWith("entrega discreta para todo o Brasil pelos Correios") }.orEmpty(),
             )
         }
+    }
+
+    /** "#7C3AED" → "#7c3aed"; qualquer outra coisa vira vazio. */
+    fun corValida(t: String): String = if (Regex("^#[0-9a-fA-F]{6}$").matches(t.trim())) t.trim().lowercase() else ""
+
+    /** Aceita "#abc", "abc" e "#aabbcc"; devolve "#aabbcc" ou vazio se não for uma cor. */
+    fun normalizarHex(t: String): String {
+        val v = t.trim().removePrefix("#").lowercase()
+        if (Regex("^[0-9a-f]{3}$").matches(v)) return "#" + v.map { "$it$it" }.joinToString("")
+        return if (Regex("^[0-9a-f]{6}$").matches(v)) "#$v" else ""
+    }
+
+    fun soNumeros(t: String): String = t.filter { it.isDigit() }.take(15)
+
+    /** "@minha.loja", "instagram.com/minha.loja/?hl=pt" → "minha.loja". */
+    fun limparInstagram(t: String): String =
+        t.trim().replace(Regex("^https?://(www\\.)?instagram\\.com/", RegexOption.IGNORE_CASE), "").substringBefore("/").substringBefore("?").substringBefore("#")
+            .trimStart('@').filter { it.isLetterOrDigit() || it == '.' || it == '_' }.take(30)
+
+    /** Cor principal como número do Android, ou null se a loja ainda não escolheu. */
+    fun corInt(): Int? = cor.takeIf { it.isNotBlank() }?.let { try { android.graphics.Color.parseColor(it) } catch (e: Exception) { null } }
+    fun corApoioInt(): Int? = corApoio.takeIf { it.isNotBlank() }?.let { try { android.graphics.Color.parseColor(it) } catch (e: Exception) { null } }
+
+    /** Identidade da loja aberta: vale no celular e no computador pelo Vetorial ID. Campo vazio = tira. */
+    fun salvarIdentidade(ctx: Context, cor: String, apoio: String, whatsapp: String, instagram: String) {
+        ctx.getSharedPreferences(arquivo(ctx), Context.MODE_PRIVATE).edit()
+            .putString("cor", corValida(cor)).putString("cor_apoio", corValida(apoio))
+            .putString("whatsapp", soNumeros(whatsapp)).putString("instagram", limparInstagram(instagram)).apply()
+        carregar(ctx)
+        Diario.anotar(ctx, "perfil", "Identidade da loja atualizada: cores e contatos", "tela")
     }
 
     /** "minhaloja.com.br/" → "https://minhaloja.com.br". */
@@ -153,9 +196,12 @@ object Perfil {
     fun paraSincronia(ctx: Context): org.json.JSONObject? {
         val p = ctx.getSharedPreferences(arquivo(ctx), Context.MODE_PRIVATE)
         // instalação nova que ainda não preencheu nada não manda um cadastro vazio por cima do que já existe na conta
-        if (p.getString("origem", "novo") == "novo" && !p.contains("loja") && !p.contains("regras_json")) return null
-        return org.json.JSONObject().put("dono", dono).put("loja", loja).put("cidade", cidade).put("uf", uf).put("sobre", sobre)
+        if (p.getString("origem", "novo") == "novo" && !p.contains("loja") && !p.contains("regras_json") && !p.contains("cor")) return null
+        val doc = org.json.JSONObject().put("dono", dono).put("loja", loja).put("cidade", cidade).put("uf", uf).put("sobre", sobre)
             .put("site", site).put("ramo", ramo).put("regras", regras.json(ramo)).put("regrasConfiguradas", regrasConfiguradas)
+            .put("cor", cor).put("corApoio", corApoio).put("whatsapp", whatsapp).put("instagram", instagram)
+        GeradorDeCatalogo.logoParaSincronia(ctx)?.let { doc.put("logo", it) }
+        return doc
     }
 
     fun aplicarSincronia(ctx: Context, v: org.json.JSONObject) {
@@ -163,7 +209,13 @@ object Perfil {
         for (campo in listOf("dono", "loja", "cidade", "uf", "sobre", "ramo")) if (v.has(campo)) e.putString(campo, v.optString(campo))
         if (v.has("site")) e.putString("site", normalizarSite(v.optString("site")))
         v.optJSONObject("regras")?.let { e.putString("regras_json", it.toString()).remove("regras").remove("pix") }
+        if (v.has("cor")) e.putString("cor", corValida(v.optString("cor")))
+        if (v.has("corApoio")) e.putString("cor_apoio", corValida(v.optString("corApoio")))
+        if (v.has("whatsapp")) e.putString("whatsapp", soNumeros(v.optString("whatsapp")))
+        if (v.has("instagram")) e.putString("instagram", limparInstagram(v.optString("instagram")))
         e.apply()
+        // logo da web: só entra quando vem preenchido (um logo vazio lá não apaga o que está aqui)
+        v.optString("logo").takeIf { it.startsWith("data:image/") }?.let { GeradorDeCatalogo.aplicarLogoSincronizado(ctx, it) }
         carregar(ctx)
         Consciencia.esquecerRetrato()
     }

@@ -4,7 +4,7 @@ import { identidadeParaEmpresa } from "../src/empresa/identidadeDoSite.ts";
 
 const PNG = "data:image/png;base64,iVBORw0KGgo=";
 const api = (r) => ({ identidadeDoSite: async () => r });
-const vazia = { dono: "", loja: "", cidade: "", uf: "", sobre: "", site: "https://x.com.br", ramo: "", logo: "", cor: "", corApoio: "", modo: "", regras: null, regrasConfiguradas: false };
+const vazia = { dono: "", loja: "", cidade: "", uf: "", sobre: "", site: "https://x.com.br", ramo: "", logo: "", cor: "", corApoio: "", whatsapp: "", instagram: "", modo: "", regras: null, regrasConfiguradas: false };
 
 test("pega cor, logo, nome e descrição do site quando a loja ainda não tem", async () => {
   const m = await identidadeParaEmpresa(api({ site: "https://x.com.br", nome: "Loja X", descricao: "Tudo de X", cor: "#112233", logo: PNG }), "t", vazia);

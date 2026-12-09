@@ -31,8 +31,35 @@ object GeradorDeCatalogo {
     private val DESTAQUE = Color.parseColor("#C2399F")
     private val FUNDO_CARTAO = Color.parseColor("#F7F2F7")
 
-    /** O logo escolhido no Catálogo da loja (o mesmo dos stories). */
-    fun arquivoDoLogo(ctx: Context) = File(ctx.filesDir, "logo_loja.png")
+    /** O logo da loja aberta (o mesmo dos stories, recibos e materiais): cada loja da conta tem o seu arquivo. */
+    fun arquivoDoLogo(ctx: Context): File = Lojas.aberta(ctx).let { id -> File(ctx.filesDir, if (id.isBlank()) "logo_loja.png" else "logo_loja_$id.png") }
+
+    /** O logo como imagem em texto ("data:image/...;base64,...", até 512 px e ~190 mil letras) para viajar com o cadastro pela conta. Null se não há logo. */
+    fun logoParaSincronia(ctx: Context): String? {
+        val f = arquivoDoLogo(ctx)
+        if (!f.exists()) return null
+        val bruto = BitmapFactory.decodeFile(f.path) ?: return null
+        for (lado in intArrayOf(512, 384, 256, 192)) {
+            val esc = minOf(1f, lado / maxOf(bruto.width, bruto.height).toFloat())
+            val b = if (esc < 1f) Bitmap.createScaledBitmap(bruto, maxOf(1, (bruto.width * esc).toInt()), maxOf(1, (bruto.height * esc).toInt()), true) else bruto
+            val png = java.io.ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+            val dp = "data:image/png;base64," + android.util.Base64.encodeToString(png, android.util.Base64.NO_WRAP)
+            if (dp.length <= 190_000) return dp
+        }
+        return null
+    }
+
+    /** Guarda o logo que veio da conta (web ou outro celular) como o da loja aberta, mantendo a transparência. */
+    fun aplicarLogoSincronizado(ctx: Context, dataUrl: String) {
+        try {
+            val base64 = dataUrl.substringAfter("base64,", "")
+            if (base64.isBlank()) return
+            val bytes = android.util.Base64.decode(base64, android.util.Base64.DEFAULT)
+            val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return
+            arquivoDoLogo(ctx).outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        } catch (e: Exception) {
+        }
+    }
 
     fun guardarLogo(ctx: Context, bytes: ByteArray) {
         val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: throw IllegalArgumentException("Não consegui ler essa imagem.")

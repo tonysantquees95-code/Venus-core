@@ -77,7 +77,7 @@ export interface Licenca {
 }
 
 /** Vitrine online da loja (vetorial.tech/<loja>): o que o servidor guarda e entrega. */
-export interface VitrineInfo { url: string; titulo: string; descricao: string; cor: string; logo: string; whatsapp: string; itensDoApp: number }
+export interface VitrineInfo { url: string; titulo: string; descricao: string; cor: string; corApoio?: string; temLogoEnviado?: boolean; logo: string; whatsapp: string; itensDoApp: number }
 export interface ItemVitrine { sku: string; nome: string; preco_centavos: number | null; promocao_centavos: number | null; estoque: number | null; categoria: string; imagem: string; descricao: string }
 
 /** Loja aberta agora ("" = a principal da conta). Vai no cabeçalho x-loja de tudo que é da loja (produtos, vitrine, BI). */
@@ -130,7 +130,7 @@ export function criarApi(base: string = URL_API, f: typeof fetch = (...a) => fet
     renomearLoja: (t: string, nome: string) => chamar<{ ok: boolean }>("PUT", "/loja/lojas/atual", { nome }, t),
     identidadeDoSite: (t: string, site: string) => chamar<IdentidadeDoSite>("GET", `/loja/identidade?site=${encodeURIComponent(site)}`, undefined, t),
     vitrine: (t: string) => chamar<VitrineInfo>("GET", "/loja/vitrine", undefined, t),
-    salvarVitrine: (t: string, d: { titulo?: string; descricao?: string; cor?: string; whatsapp?: string }) => chamar<{ ok: boolean; url: string }>("PUT", "/loja/vitrine", d, t),
+    salvarVitrine: (t: string, d: { titulo?: string; descricao?: string; cor?: string; corApoio?: string; logoDados?: string; whatsapp?: string }) => chamar<{ ok: boolean; url: string }>("PUT", "/loja/vitrine", d, t),
     itensDaVitrine: (t: string) => chamar<{ url: string; produtos: ItemVitrine[] }>("GET", "/loja/vitrine/itens", undefined, t),
     salvarItens: (t: string, produtos: Partial<ItemVitrine>[]) => chamar<{ ok: boolean; itens: number; url: string }>("PUT", "/loja/vitrine/itens", { produtos }, t),
     fotoDaVitrine: (t: string, sku: string, dados: string) => chamar<{ ok: boolean; url: string }>("PUT", "/loja/vitrine/foto", { sku, dados }, t),

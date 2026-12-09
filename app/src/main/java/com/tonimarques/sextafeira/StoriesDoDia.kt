@@ -809,7 +809,7 @@ object StoriesDoDia {
 
     /** O logo da loja: o escolhido no Catálogo (logo_loja.png) ou o do site, baixado uma vez e guardado. */
     private fun logo(ctx: Context): Bitmap? {
-        val arquivo = File(ctx.filesDir, "logo_loja.png")
+        val arquivo = GeradorDeCatalogo.arquivoDoLogo(ctx)
         if (!arquivo.exists() || arquivo.length() == 0L) {
             if (!Perfil.primeiraLoja) return null // o logo guardado no site é o da primeira loja
             try {

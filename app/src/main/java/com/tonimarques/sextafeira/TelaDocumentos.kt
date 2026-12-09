@@ -52,8 +52,12 @@ private fun MainActivity.emissor(): Documentos.Emissor = emissorDosDocumentos(pr
 /** Os dados da loja dos documentos a partir de qualquer tela (o Caixa usa o mesmo cabeçalho da notinha). */
 internal fun Context.emissorDosDocumentos(prefs: android.content.SharedPreferences): Documentos.Emissor {
     val p = prefsDocs()
+    val daIdentidade = listOf(
+        Perfil.whatsapp.takeIf { it.isNotBlank() }?.let { DadosDaLoja.telefoneBonito(it) },
+        DadosDaLoja.arroba(Perfil.instagram).takeIf { it.isNotBlank() },
+    ).filterNotNull().joinToString(" · ")
     val contato = p.getString("contato", null)?.takeIf { it.isNotBlank() }
-        ?: DadosDaLoja.telefoneBonito(DadosDaLoja.guardado(prefs, DadosDaLoja.PREF_WHATSAPP))
+        ?: daIdentidade.ifBlank { DadosDaLoja.telefoneBonito(DadosDaLoja.guardado(prefs, DadosDaLoja.PREF_WHATSAPP)) }
     val endereco = p.getString("endereco", "").orEmpty().split("\n").map { it.trim() }.filter { it.isNotEmpty() }
         .ifEmpty { listOf("${Perfil.cidade}/${Perfil.uf}") }
     return Documentos.Emissor(

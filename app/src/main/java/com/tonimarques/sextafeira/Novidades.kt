@@ -80,6 +80,7 @@ internal object Novidades {
         Item(61, "2026-12-04", "melhoria", "Android só para o administrador", "O app Android agora é só do administrador. As outras contas usam a Mayvis AI pela web."),
         Item(62, "2026-12-06", "melhoria", "Chame de May ou Mavis", "Agora você pode chamar por \"Ei May\", \"Ei Mavis\" ou \"Ei Mayvis\". O \"Ei Valen\" continua funcionando."),
         Item(63, "2026-12-09", "correcao", "No WhatsApp ela é a May", "No atendimento da loja, a May agora se apresenta como May (não mais como Vênus) e troca qualquer nome antigo por May antes de responder."),
+        Item(64, "2026-12-09", "novo", "Identidade da loja", "Sua logo e suas cores aparecem em tudo: recibo, panfleto, cartão e documentos. Em Minha loja › Identidade da loja você envia a logo, escolhe a cor principal e a de apoio e confere WhatsApp e Instagram. Vale no celular e no computador, loja por loja."),
     )
 
     fun rotulo(tipo: String): String = when (tipo) { "novo" -> "Novo"; "melhoria" -> "Melhorou"; "correcao" -> "Corrigido"; else -> tipo }

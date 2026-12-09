@@ -86,3 +86,18 @@ test("identidade da loja: logo, cores e modo de venda são validados", async () 
   assert.equal(lojaJaConfigurada({ ...EMPRESA_VAZIA, loja: "Minha" }, false), true);
   assert.equal(lojaJaConfigurada({ ...EMPRESA_VAZIA, modo: "site" }, false), true);
 });
+
+import { normalizarHex, formatarWhatsapp, contatoDaLoja } from "../src/empresa/logica.ts";
+
+test("identidade: WhatsApp e Instagram são limpos e a cor aceita atalhos", () => {
+  const e = limparEmpresa({ loja: "X", whatsapp: "(51) 99999-8888", instagram: "https://www.instagram.com/@minha.loja/?hl=pt", cor: "#ABCDEF", corApoio: "azul" });
+  assert.equal(e.whatsapp, "51999998888");
+  assert.equal(e.instagram, "minha.loja");
+  assert.equal(e.cor, "#abcdef");
+  assert.equal(e.corApoio, "");
+  assert.equal(normalizarHex("f0a"), "#ff00aa");
+  assert.equal(normalizarHex("#12"), "");
+  assert.equal(formatarWhatsapp("51999998888"), "(51) 99999-8888");
+  assert.equal(contatoDaLoja("51999998888", "minha.loja"), "(51) 99999-8888 · @minha.loja");
+  assert.equal(contatoDaLoja("", ""), "");
+});

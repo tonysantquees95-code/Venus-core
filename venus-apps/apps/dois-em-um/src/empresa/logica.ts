@@ -13,6 +13,9 @@ export interface Empresa {
   logo: string;
   cor: string;
   corApoio: string;
+  /** Contatos que saem nos materiais: WhatsApp (só números, com DDD) e Instagram (sem o @). */
+  whatsapp: string;
+  instagram: string;
   /** Como vende: com site, sem site (catálogo na May) ou ainda não decidiu. */
   modo: "" | "site" | "interno";
   /** Regras de venda (pagamento, frete, trocas…): cadastradas no celular e guardadas aqui sem perder nada. */
@@ -20,7 +23,7 @@ export interface Empresa {
   regrasConfiguradas: boolean;
 }
 
-export const EMPRESA_VAZIA: Empresa = { dono: "", loja: "", cidade: "", uf: "", sobre: "", site: "", ramo: "", logo: "", cor: "", corApoio: "", modo: "", regras: null, regrasConfiguradas: false };
+export const EMPRESA_VAZIA: Empresa = { dono: "", loja: "", cidade: "", uf: "", sobre: "", site: "", ramo: "", logo: "", cor: "", corApoio: "", whatsapp: "", instagram: "", modo: "", regras: null, regrasConfiguradas: false };
 
 const texto = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const objeto = (v: unknown): Record<string, any> | null => (v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, any>) : null);
@@ -39,9 +42,11 @@ export function limparEmpresa(v: unknown): Empresa {
     sobre: texto(o.sobre, 1500),
     site: texto(o.site, 200),
     ramo: texto(o.ramo, 120),
-    logo: typeof o.logo === "string" && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(o.logo) && o.logo.length <= 150_000 ? o.logo : "",
+    logo: typeof o.logo === "string" && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(o.logo) && o.logo.length <= 200_000 ? o.logo : "",
     cor: corValida(o.cor),
     corApoio: corValida(o.corApoio),
+    whatsapp: texto(o.whatsapp, 30).replace(/[^\d]/g, "").slice(0, 15),
+    instagram: texto(o.instagram, 60).replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[/?#].*$/, "").replace(/^@+/, "").replace(/[^A-Za-z0-9._]/g, "").slice(0, 30),
     modo: o.modo === "site" || o.modo === "interno" ? o.modo : "",
     regras: objeto(o.regras),
     regrasConfiguradas: o.regrasConfiguradas === true
@@ -58,6 +63,27 @@ export function normalizarSite(t: string): string {
   const s = t.trim().replace(/\/+$/, "");
   if (!s) return "";
   return /^https?:\/\//i.test(s) ? s : `https://${s}`;
+}
+
+/** WhatsApp só com números → "(51) 99999-9999" para mostrar nos materiais. */
+export function formatarWhatsapp(digitos: string): string {
+  const d = digitos.replace(/\D/g, "");
+  const n = d.length > 11 && d.startsWith("55") ? d.slice(2) : d;
+  if (n.length === 11) return `(${n.slice(0, 2)}) ${n.slice(2, 7)}-${n.slice(7)}`;
+  if (n.length === 10) return `(${n.slice(0, 2)}) ${n.slice(2, 6)}-${n.slice(6)}`;
+  return digitos;
+}
+
+/** Linha de contato dos documentos: "(51) 99999-9999 · @minhaloja". */
+export function contatoDaLoja(whatsapp: string, instagram: string): string {
+  return [whatsapp ? formatarWhatsapp(whatsapp) : "", instagram ? `@${instagram}` : ""].filter(Boolean).join(" · ");
+}
+
+/** Aceita "#abc", "abc" ou "#aabbcc" e devolve "#aabbcc" (ou "" se não for uma cor). */
+export function normalizarHex(t: string): string {
+  const v = t.trim().replace(/^#/, "").toLowerCase();
+  if (/^[0-9a-f]{3}$/.test(v)) return "#" + v.split("").map((c) => c + c).join("");
+  return /^[0-9a-f]{6}$/.test(v) ? "#" + v : "";
 }
 
 const reais = (centavos: unknown) => (typeof centavos === "number" ? `R$ ${(centavos / 100).toFixed(2).replace(".", ",")}` : "");

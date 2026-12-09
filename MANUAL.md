@@ -25,6 +25,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-09 | Identidade da loja (logo, cor principal e de apoio, WhatsApp e Instagram) vale nos materiais: panfleto e cartão (cores, contatos, PNG/PDF em alta), recibo (faixa e tabela nas cores da loja) e viaja pelo Vetorial ID entre Android e web; logo do Android agora é um arquivo por loja (`logo_loja_<id>.png`). Novidade 64 (Android) e 70 (web) | `empresa/logica.ts`, `CriarLoja.tsx`, `peca.ts`, `documentos.ts`, `Perfil.kt`, `TelaIdentidade.kt`, `GeradorDeCatalogo.kt` |
 | 2026-12-09 | Robô do WhatsApp/Instagram se apresenta como May e troca Vênus/Valen por May antes de responder (`Marca.semNomeAntigo`) | `AtendenteDoRobo.kt`, `Marca.kt` |
 | 2026-12-07 | Notificação "Mayvis AI está ouvindo" e avisos passam a dizer "Ei May" (antes "Ei Valen"); a chamada mostrada ao usuário vem de `Marca.chamada` | `Marca.kt` |
 | 2026-12-06 | Teste `nomes.test.mjs`: barra nome antigo em texto visível (roda com os outros testes e na publicação) | `venus-apps/teste/nomes.test.mjs`, `nomes.permitidos.json` |

@@ -4,6 +4,7 @@ import { usePersistido } from "../hooks/usePersistido";
 import { botaoPrimario, botaoSuave } from "../ajustes/Controles";
 import { useEmpresa } from "./EmpresaProvider";
 import { useLojas } from "./LojasProvider";
+import { formatarWhatsapp } from "./logica";
 import { enderecoParaQr, svgDoQr } from "./qr";
 import { montarCartao, montarPanfleto, type DadosDaPeca, type Peca } from "./peca";
 import { pdfComImagem } from "./pdf";
@@ -175,21 +176,21 @@ export function CartaoDeVisitas() {
   const { empresa } = useEmpresa();
   const [d, setD] = useDados();
   const v = useVitrine();
-  const cor = d.cor !== PADRAO.cor ? d.cor : empresa.cor || d.cor;
+  const cor = empresa.cor || PADRAO.cor; // a cor vem da identidade da loja ativa
   const link = usarLink(d, empresa.site, v.info?.url ?? "", v.produtos.length > 0);
-  const dados: DadosDaPeca = { loja: empresa.loja, ramo: empresa.ramo, logo: empresa.logo, cor, telefone: d.telefone, link, siteTexto: semProtocolo(link || empresa.site || ""), cidade: [empresa.cidade, empresa.uf].filter(Boolean).join("/"), qr: d.qr, gerarQr: (t) => svgDoQr(t, { margem: 2 }) };
+  const telefone = d.telefone || formatarWhatsapp(empresa.whatsapp);
+  const dados: DadosDaPeca = { loja: empresa.loja, ramo: empresa.ramo, logo: empresa.logo, cor, corApoio: empresa.corApoio, instagram: empresa.instagram, telefone, link, siteTexto: semProtocolo(link || empresa.site || ""), cidade: [empresa.cidade, empresa.uf].filter(Boolean).join("/"), qr: d.qr, gerarQr: (t) => svgDoQr(t, { margem: 2 }) };
   const peca = useMemo(() => montarCartao(dados), [JSON.stringify({ ...dados, gerarQr: 0 })]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>
       <Titulo titulo="Cartão de visitas digital" descricao="Para mandar no WhatsApp, deixar no Instagram ou anexar ao e-mail. O telefone vira botão para chamar no WhatsApp e o link leva para a sua loja." />
       <div className="mb-5 grid max-w-xl gap-3 sm:grid-cols-2">
-        <div><label className="mb-1 block text-sm text-suave">Telefone / WhatsApp</label><input className={campo} value={d.telefone} onChange={(e) => setD({ ...d, telefone: e.target.value })} placeholder="(51) 99999-9999" /></div>
-        <div><label className="mb-1 block text-sm text-suave">Cor de destaque</label><input type="color" className="h-11 w-full rounded-xl border border-white/15 bg-white/5" value={cor} onChange={(e) => setD({ ...d, cor: e.target.value })} /></div>
+        <div><label className="mb-1 block text-sm text-suave">Telefone / WhatsApp</label><input className={campo} value={d.telefone} onChange={(e) => setD({ ...d, telefone: e.target.value })} placeholder={formatarWhatsapp(empresa.whatsapp) || "(51) 99999-9999"} /></div>
         <div className="sm:col-span-2"><label className="mb-1 block text-sm text-suave">Link do cartão (opcional)</label><input className={campo} value={d.link} onChange={(e) => setD({ ...d, link: e.target.value })} placeholder={link || "https://suaLoja.com.br"} /></div>
         <div className="sm:col-span-2"><LinhaQr d={d} aoMudar={setD} /></div>
       </div>
-      <PecaDigital peca={peca} arquivo={`cartao-${nomeDeArquivo(empresa.loja)}`} link={link} mensagem={`${empresa.loja || "Minha loja"}${d.telefone ? `\n${d.telefone}` : ""}${link ? `\n${link}` : ""}`} />
-      <p className="mt-4 text-xs text-suave">Nome, ramo, cidade e logo vêm de “Dados da loja” e “Identidade da loja”.</p>
+      <PecaDigital peca={peca} arquivo={`cartao-${nomeDeArquivo(empresa.loja)}`} link={link} mensagem={`${empresa.loja || "Minha loja"}${telefone ? `\n${telefone}` : ""}${link ? `\n${link}` : ""}`} />
+      <p className="mt-4 text-xs text-suave">Nome, contatos, cidade, logo e cores vêm de “Dados da loja” e “Identidade da loja”.</p>
     </>
   );
 }
@@ -199,13 +200,14 @@ export function Panfleto() {
   const { empresa } = useEmpresa();
   const [d, setD] = useDados();
   const v = useVitrine();
-  const cor = d.cor !== PADRAO.cor ? d.cor : empresa.cor || d.cor;
+  const cor = empresa.cor || PADRAO.cor; // a cor vem da identidade da loja ativa
   const vendaveis = v.produtos.filter((p) => p.preco_centavos != null && (p.estoque ?? 1) > 0);
   const escolhidos = d.skus.length ? vendaveis.filter((p) => d.skus.includes(p.sku)) : vendaveis.slice(0, 4);
   const link = usarLink(d, empresa.site, v.info?.url ?? "", vendaveis.length > 0);
   const base = v.info?.url ?? "";
   const produtos = base ? escolhidos.slice(0, 4).map((p) => ({ nome: p.nome, preco: dinheiro(p.promocao_centavos ?? p.preco_centavos), url: enderecoDoProduto(base, p.sku) })) : [];
-  const dados: DadosDaPeca = { loja: empresa.loja, logo: empresa.logo, cor, chamada: d.chamada, oferta: d.oferta, telefone: d.telefone, link, siteTexto: semProtocolo(link || ""), cidade: [empresa.cidade, empresa.uf].filter(Boolean).join("/"), qr: d.qr, produtos, gerarQr: (t) => svgDoQr(t, { margem: 2 }) };
+  const telefone = d.telefone || formatarWhatsapp(empresa.whatsapp);
+  const dados: DadosDaPeca = { loja: empresa.loja, logo: empresa.logo, cor, corApoio: empresa.corApoio, instagram: empresa.instagram, chamada: d.chamada, oferta: d.oferta, telefone, link, siteTexto: semProtocolo(link || ""), cidade: [empresa.cidade, empresa.uf].filter(Boolean).join("/"), qr: d.qr, produtos, gerarQr: (t) => svgDoQr(t, { margem: 2 }) };
   const peca = useMemo(() => montarPanfleto(dados), [JSON.stringify({ ...dados, gerarQr: 0 })]); // eslint-disable-line react-hooks/exhaustive-deps
   const alternar = (sku: string) => {
     const atuais = d.skus.length ? d.skus : escolhidos.map((p) => p.sku);
@@ -217,8 +219,7 @@ export function Panfleto() {
       <div className="mb-5 grid max-w-2xl gap-3 sm:grid-cols-2">
         <div className="sm:col-span-2"><label className="mb-1 block text-sm text-suave">Chamada principal</label><input className={campo} value={d.chamada} onChange={(e) => setD({ ...d, chamada: e.target.value })} placeholder="Ex.: Frete grátis neste fim de semana" /></div>
         <div><label className="mb-1 block text-sm text-suave">Destaque (oferta)</label><input className={campo} value={d.oferta} onChange={(e) => setD({ ...d, oferta: e.target.value })} placeholder="Ex.: 10% de desconto no Pix" /></div>
-        <div><label className="mb-1 block text-sm text-suave">Telefone / WhatsApp</label><input className={campo} value={d.telefone} onChange={(e) => setD({ ...d, telefone: e.target.value })} /></div>
-        <div><label className="mb-1 block text-sm text-suave">Cor</label><input type="color" className="h-11 w-full rounded-xl border border-white/15 bg-white/5" value={cor} onChange={(e) => setD({ ...d, cor: e.target.value })} /></div>
+        <div><label className="mb-1 block text-sm text-suave">Telefone / WhatsApp</label><input className={campo} value={d.telefone} onChange={(e) => setD({ ...d, telefone: e.target.value })} placeholder={formatarWhatsapp(empresa.whatsapp)} /></div>
         <div><label className="mb-1 block text-sm text-suave">Link do panfleto (opcional)</label><input className={campo} value={d.link} onChange={(e) => setD({ ...d, link: e.target.value })} placeholder={link || "https://suaLoja.com.br"} /></div>
         <div className="sm:col-span-2"><LinhaQr d={d} aoMudar={setD} /></div>
         {vendaveis.length > 0 && (
