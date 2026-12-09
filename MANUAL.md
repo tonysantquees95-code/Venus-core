@@ -25,6 +25,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-09 | Robô do WhatsApp/Instagram se apresenta como May e troca Vênus/Valen por May antes de responder (`Marca.semNomeAntigo`) | `AtendenteDoRobo.kt`, `Marca.kt` |
 | 2026-12-07 | Notificação "Mayvis AI está ouvindo" e avisos passam a dizer "Ei May" (antes "Ei Valen"); a chamada mostrada ao usuário vem de `Marca.chamada` | `Marca.kt` |
 | 2026-12-06 | Teste `nomes.test.mjs`: barra nome antigo em texto visível (roda com os outros testes e na publicação) | `venus-apps/teste/nomes.test.mjs`, `nomes.permitidos.json` |
 | 2026-12-06 | A Mayvis AI passa a atender por "Ei May", "Ei Mavis" e "Ei Mayvis" (além de "Ei Valen", que continua); "may" sozinho só vale depois da chamada | `Cerebro.kt` (`pareceVenus`, `pedidoPorNome`), `Despertador.kt`, `EiValenTest.kt` |

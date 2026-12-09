@@ -210,7 +210,7 @@ object AtendenteDoRobo {
 
         val regras = if (Perfil.regrasConfiguradas) Perfil.regras.perguntasComId(Perfil.loja).associate { it.first to it.third } else emptyMap()
         val decisao = especial(mensagem, { n -> Loja(ctx).takeIf { it.conectada }?.pedidoPorNumero(n) }, Perfil.regras.prazoPostagemDias?.takeIf { it > 0 } ?: 2, Perfil.entregaDiscreta, Perfil.regras.aceitaPix)
-            ?: decidir(mensagem, conversa, regras, Perfil.loja, Marca.nome, Perfil.site, agora, Perfil.regras.retiradaDisponivel, Perfil.entregaDiscreta, Perfil.ramoIntimo)
+            ?: decidir(mensagem, conversa, regras, Perfil.loja, Marca.chamada, Perfil.site, agora, Perfil.regras.retiradaDisponivel, Perfil.entregaDiscreta, Perfil.ramoIntimo)
             ?: comIA(ctx, mensagem, conversa, canal)
         val nova = Conversa(
             (conversa?.mensagens.orEmpty() + Msg(true, mensagem, agora) + Msg(false, decisao.texto, agora)).takeLast(12),
@@ -221,7 +221,7 @@ object AtendenteDoRobo {
         if (decisao.humano && !teste) {
             Diario.anotar(ctx, "robo", "Cliente do ${if (canal == "whatsapp") "WhatsApp" else "Instagram"} passada para a loja: \"${mensagem.take(120)}\"", "robô")
         }
-        return Saida(listOf(decisao.texto), decisao.humano)
+        return Saida(listOf(Marca.semNomeAntigo(decisao.texto)), decisao.humano)
     }
 
     private fun comIA(ctx: Context, mensagem: String, conversa: Conversa?, canal: String): Decisao {
@@ -231,8 +231,8 @@ object AtendenteDoRobo {
         val anterior = conversa?.mensagens?.lastOrNull { it.cliente }?.texto.orEmpty()
         val catalogo = ContextoDaLoja.catalogo("$anterior $mensagem", produtos(ctx), chaveGemini)
         val conferidas = try { ContextoDaLoja.textoDasReferencias(ContextoDaLoja.referencias(Memoria(ctx), mensagem, chaveGemini)) } catch (e: Exception) { "" }
-        val historico = conversa?.mensagens?.takeLast(8)?.joinToString("\n") { (if (it.cliente) "Cliente: " else "${Marca.nome}: ") + it.texto }.orEmpty()
-        val pedido = "Você é a ${Marca.nome}, atendente virtual da ${Perfil.loja} (${Perfil.ramo}). Está respondendo no " +
+        val historico = conversa?.mensagens?.takeLast(8)?.joinToString("\n") { (if (it.cliente) "Cliente: " else "${Marca.chamada}: ") + it.texto }.orEmpty()
+        val pedido = "Você é a ${Marca.nome}, de apelido ${Marca.chamada} (apresente-se sempre como ${Marca.chamada}; nunca use outro nome), atendente virtual da ${Perfil.loja} (${Perfil.ramo}). Está respondendo no " +
             (if (canal == "whatsapp") "WhatsApp" else "direct do Instagram") + " da loja. " + Perfil.injecao() + "\n" +
             "Escreva como uma pessoa simpática" + (if (Perfil.ramoIntimo) " e discreta" else "") + " escreve no celular: curto (1 a 3 frases), no máximo 1 emoji, sem markdown, sem palavras vulgares. " +
             "Use SOMENTE as regras acima e os produtos abaixo; não invente produtos, preços, prazos nem políticas. Quando indicar produto, mande o link dele (se tiver). " +

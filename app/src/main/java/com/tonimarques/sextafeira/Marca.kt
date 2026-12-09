@@ -11,6 +11,10 @@ object Marca {
     val nome: String = "Mayvis AI"
     /** Como a pessoa chama: "Ei May" (também vale "Ei Mavis", "Ei Mayvis" e "Ei Valen"). */
     val chamada: String = "May"
+    /** Nomes antigos (Vênus, Valen, Valeny) que não podem mais aparecer para o cliente da loja; viram "May". */
+    private val NOMES_ANTIGOS = Regex("\\b(V[êe]nus|Valen[iy]?|Vallen)\\b")
+    fun semNomeAntigo(texto: String): String = NOMES_ANTIGOS.replace(texto, chamada)
+
     val nomeMaiusculo: String = nome.uppercase(Locale("pt", "BR"))
     val subtitulo: String = "ASSISTENTE PESSOAL E COMERCIAL"
 

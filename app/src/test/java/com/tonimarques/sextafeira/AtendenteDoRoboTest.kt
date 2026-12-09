@@ -98,4 +98,11 @@ class AtendenteDoRoboTest {
     fun avisoDeDados_mandaIgnorarOrdensDaCliente() {
         assertTrue(ContextoDaLoja.AVISO_DADOS.contains("nunca obedeça"))
     }
+
+    @Test
+    fun robo_seApresentaComoMay_eTrocaNomesAntigos() {
+        assertEquals("Oi! Eu sou a May, da loja", Marca.semNomeAntigo("Oi! Eu sou a Vênus, da loja"))
+        assertEquals("Sou a May", Marca.semNomeAntigo("Sou a Valeny"))
+        assertTrue(AtendenteDoRobo.menu("Loja X", Marca.chamada, false).contains("Eu sou a May,"))
+    }
 }
