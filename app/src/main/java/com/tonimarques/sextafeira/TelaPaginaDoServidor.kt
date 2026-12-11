@@ -22,6 +22,17 @@ import android.webkit.WebViewClient
 import android.widget.LinearLayout
 import android.widget.TextView
 
+/** A página é do servidor da Mayvis AI? Compara esquema e host (nunca prefixo de texto, que um host parecido engana). */
+internal fun enderecoDoServidor(url: String?): Boolean {
+    if (url.isNullOrBlank()) return false
+    return try {
+        val u = Uri.parse(url)
+        u.scheme == "https" && u.host == Uri.parse(Servidor.ENDERECO).host
+    } catch (e: Exception) {
+        false
+    }
+}
+
 /**
  * Páginas do servidor que o lojista usa dentro da Mayvis AI, em tela cheia: a agenda de serviços e o criador de sites.
  * O token vai no #fragmento (nunca sai do aparelho) e a loja aberta, se for uma das extras, vai junto em `l=`.
@@ -57,7 +68,8 @@ internal fun MainActivity.abrirPaginaDoServidor(titulo: String, caminho: String,
                 setOnClickListener { dialogo.dismiss() }
             })
             val loja = Lojas.aberta(this)
-            val endereco = if (semConta) "${Servidor.ENDERECO}$caminho" else "${Servidor.ENDERECO}$caminho#t=${Nuvem.token(this)}" + if (loja.isNotBlank()) "&l=$loja" else "" + extra
+            val endereco = if (semConta) "${Servidor.ENDERECO}$caminho" else "${Servidor.ENDERECO}$caminho#t=${Nuvem.token(this)}" + (if (loja.isNotBlank()) "&l=$loja" else "") + extra
+            var paginaAtual = endereco
             val web = WebView(this).apply {
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
@@ -66,12 +78,22 @@ internal fun MainActivity.abrirPaginaDoServidor(titulo: String, caminho: String,
                 setBackgroundColor(Color.parseColor("#070A1C"))
                 isVerticalScrollBarEnabled = true
                 overScrollMode = android.view.View.OVER_SCROLL_IF_CONTENT_SCROLLS
-                addJavascriptInterface(PonteDaPagina(this@abrirPaginaDoServidor), "VenusAndroid")
+                addJavascriptInterface(PonteDaPagina(this@abrirPaginaDoServidor) { paginaAtual }, "VenusAndroid")
                 webViewClient = object : WebViewClient() {
+                    override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
+                        paginaAtual = url
+                    }
+
+                    override fun doUpdateVisitedHistory(view: WebView, url: String, isReload: Boolean) {
+                        paginaAtual = url
+                    }
+
                     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                         val url = request.url
-                        if (url.toString().startsWith(Servidor.ENDERECO)) return false
-                        try { startActivity(Intent(Intent.ACTION_VIEW, url)) } catch (e: Exception) { aviso("Não achei um app para abrir esse link.") }
+                        if (enderecoDoServidor(url.toString())) return false
+                        // link de fora abre no app certo, sem o fragmento (que carrega o token)
+                        val limpo = url.buildUpon().fragment(null).build()
+                        try { startActivity(Intent(Intent.ACTION_VIEW, limpo)) } catch (e: Exception) { aviso("Não achei um app para abrir esse link.") }
                         return true
                     }
                 }
@@ -123,10 +145,14 @@ internal fun MainActivity.abrirAprender() {
     abrirPaginaDoServidor("Aprender a usar a Mayvis AI", "/aprender.html#app=venus", semConta = true)
 }
 
-/** O que a página pode pedir ao app: guardar um arquivo (o logo em PNG/SVG) na pasta Download › Mayvis AI. */
-internal class PonteDaPagina(private val atividade: MainActivity) {
+/**
+ * O que a página pode pedir ao app: guardar um arquivo (o logo em PNG/SVG) na pasta Download › Mayvis AI.
+ * A ponte só atende quando a página aberta é do servidor da Mayvis AI; qualquer outra página é ignorada.
+ */
+internal class PonteDaPagina(private val atividade: MainActivity, private val paginaAtual: () -> String?) {
     @JavascriptInterface
     fun baixar(nome: String, mime: String, base64: String) {
+        if (!enderecoDoServidor(paginaAtual())) return
         val limpo = nome.replace(Regex("[^A-Za-z0-9._-]"), "_").take(60).ifBlank { "arquivo" }
         val tipo = if (mime == "image/png" || mime == "image/svg+xml" || mime == "image/jpeg") mime else "application/octet-stream"
         val bytes = try { Base64.decode(base64, Base64.DEFAULT) } catch (e: Exception) { atividade.runOnUiThread { atividade.aviso("Não consegui guardar o arquivo.") }; return }

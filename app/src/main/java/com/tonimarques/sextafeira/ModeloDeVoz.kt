@@ -17,10 +17,26 @@ object ModeloDeVoz {
 
     private const val NOME = "vosk-model-small-pt-0.3"
     private val ENDERECOS = listOf(
+        "https://github.com/tonysantquees95-code/mayvis-ai/releases/download/voz-pt/$NOME.zip",
         "https://github.com/tonysantquees95-code/Venus-core/releases/download/voz-pt/$NOME.zip",
         "https://alphacephei.com/vosk/models/$NOME.zip",
         "https://huggingface.co/rhasspy/vosk-models/resolve/main/pt/$NOME.zip",
     )
+
+    /** SHA-256 do arquivo publicado na release "voz-pt" (digest informado pelo GitHub). Vale para qualquer endereço: arquivo diferente não instala. */
+    internal const val SHA256_ESPERADO = "6e1ce909032e1afa7a88e68a3d628ecafff302bdf195befab308826c395e93b7"
+    /** Tetos contra arquivo gigante/zip bomb: o modelo tem ~32 MB baixado e bem menos que isso descompactado. */
+    internal const val LIMITE_DOWNLOAD = 64L * 1024 * 1024
+    internal const val LIMITE_DESCOMPACTADO = 256L * 1024 * 1024
+    internal const val LIMITE_ITENS = 2_000
+
+    /** Só https e só os endereços conhecidos do modelo (inclusive para onde eles redirecionam). */
+    internal fun enderecoPermitido(url: URL): Boolean {
+        if (url.protocol != "https") return false
+        val host = url.host.lowercase()
+        return host == "github.com" || host == "alphacephei.com" || host == "huggingface.co" ||
+            host.endsWith(".githubusercontent.com") || host.endsWith(".huggingface.co") || host.endsWith(".hf.co")
+    }
 
     @Volatile
     var baixando = false
@@ -44,6 +60,7 @@ object ModeloDeVoz {
             for (endereco in ENDERECOS) {
                 try {
                     baixarArquivo(endereco, zip) { progresso((it * 0.9).toInt()) }
+                    conferirHash(zip)
                     instalar(zip, pasta(contexto))
                     progresso(100)
                     return null
@@ -62,8 +79,23 @@ object ModeloDeVoz {
         pasta(contexto).deleteRecursively()
     }
 
+    private fun conferirHash(zip: File) {
+        val resumo = java.security.MessageDigest.getInstance("SHA-256")
+        zip.inputStream().buffered().use { entrada ->
+            val buffer = ByteArray(64 * 1024)
+            while (true) {
+                val n = entrada.read(buffer)
+                if (n < 0) break
+                resumo.update(buffer, 0, n)
+            }
+        }
+        val baixado = resumo.digest().joinToString("") { "%02x".format(it) }
+        if (!baixado.equals(SHA256_ESPERADO, ignoreCase = true)) throw java.io.IOException("o modelo baixado não confere com o esperado")
+    }
+
     private fun baixarArquivo(endereco: String, destino: File, progresso: (Int) -> Unit) {
         var url = URL(endereco)
+        if (!enderecoPermitido(url)) throw java.io.IOException("endereço não permitido")
         var conexao: HttpURLConnection
         var saltos = 0
         while (true) {
@@ -77,6 +109,7 @@ object ModeloDeVoz {
                 val proximo = conexao.getHeaderField("Location") ?: throw java.io.IOException("HTTP $codigo")
                 conexao.disconnect()
                 url = URL(url, proximo)
+                if (!enderecoPermitido(url)) throw java.io.IOException("redirecionamento para endereço não permitido")
                 saltos++
                 continue
             }
@@ -88,6 +121,7 @@ object ModeloDeVoz {
         }
         try {
             val total = conexao.contentLengthLong
+            if (total > LIMITE_DOWNLOAD) throw java.io.IOException("arquivo grande demais")
             var lidos = 0L
             var ultimo = -1
             conexao.inputStream.use { entrada ->
@@ -96,8 +130,9 @@ object ModeloDeVoz {
                     while (true) {
                         val n = entrada.read(buffer)
                         if (n < 0) break
-                        saida.write(buffer, 0, n)
                         lidos += n
+                        if (lidos > LIMITE_DOWNLOAD) throw java.io.IOException("arquivo grande demais")
+                        saida.write(buffer, 0, n)
                         if (total > 0) {
                             val p = (lidos * 100 / total).toInt()
                             if (p != ultimo) {
@@ -120,9 +155,12 @@ object ModeloDeVoz {
         temporaria.deleteRecursively()
         temporaria.mkdirs()
         val base = temporaria.canonicalPath + File.separator
+        var itens = 0
+        var descompactado = 0L
         ZipInputStream(zip.inputStream().buffered()).use { z ->
             while (true) {
                 val item = z.nextEntry ?: break
+                if (++itens > LIMITE_ITENS) throw java.io.IOException("modelo com itens demais")
                 val partes = item.name.replace('\\', '/').split('/').filter { it.isNotBlank() }
                 val relativo = (if (partes.size > 1) partes.drop(1) else partes).joinToString(File.separator)
                 if (relativo.isBlank()) continue
@@ -132,7 +170,16 @@ object ModeloDeVoz {
                     arquivo.mkdirs()
                 } else {
                     arquivo.parentFile?.mkdirs()
-                    FileOutputStream(arquivo).use { z.copyTo(it) }
+                    FileOutputStream(arquivo).use { saida ->
+                        val buffer = ByteArray(64 * 1024)
+                        while (true) {
+                            val n = z.read(buffer)
+                            if (n < 0) break
+                            descompactado += n
+                            if (descompactado > LIMITE_DESCOMPACTADO) throw java.io.IOException("modelo grande demais ao descompactar")
+                            saida.write(buffer, 0, n)
+                        }
+                    }
                 }
             }
         }
