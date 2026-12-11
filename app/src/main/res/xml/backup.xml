@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Backup automático do Google (Android 12+): só a memória e os ajustes da Mayvis AI.
-     Fica de fora o que é grande (modelo de voz) ou que não funciona em outro celular (senhas criptografadas). -->
+     Fica de fora o que é grande (modelo de voz), o que não funciona em outro celular
+     (senhas criptografadas) e os tokens de acesso: eles moram em "segredos.xml",
+     que nunca entra no backup nem na transferência entre aparelhos. -->
 <data-extraction-rules>
     <cloud-backup>
         <include domain="database" path="sexta.db" />
         <include domain="sharedpref" path="config.xml" />
-    <include domain="sharedpref" path="perfil.xml" />
+        <include domain="sharedpref" path="perfil.xml" />
+        <exclude domain="sharedpref" path="segredos.xml" />
     </cloud-backup>
     <device-transfer>
         <include domain="database" path="sexta.db" />
         <include domain="sharedpref" path="config.xml" />
-    <include domain="sharedpref" path="perfil.xml" />
+        <include domain="sharedpref" path="perfil.xml" />
+        <exclude domain="sharedpref" path="segredos.xml" />
     </device-transfer>
 </data-extraction-rules>

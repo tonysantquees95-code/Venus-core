@@ -9,7 +9,7 @@ import java.security.MessageDigest
 
 /**
  * A conta da loja no servidor da Mayvis AI: canais de venda, catálogo central, marketing, painel e assinatura.
- * O token da loja fica só neste celular (SharedPreferences) e é enviado apenas ao servidor da Mayvis AI.
+ * O token da loja fica só neste celular (fora do backup do Google) e é enviado apenas ao servidor da Mayvis AI.
  */
 object Nuvem {
     private const val PREFS = "config"
@@ -24,8 +24,20 @@ object Nuvem {
     class ErroNuvem(mensagem: String) : Exception(mensagem)
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    /** Tokens moram em "segredos", fora do backup do Google (ver res/xml/backup.xml); o valor antigo em "config" migra na primeira leitura. */
+    private fun segredos(ctx: Context) = ctx.getSharedPreferences("segredos", Context.MODE_PRIVATE)
+
     /** Token antigo da loja (vl_…), anterior ao Vetorial ID. */
-    fun tokenDaLoja(ctx: Context): String = prefs(ctx).getString(PREF_TOKEN, "").orEmpty()
+    fun tokenDaLoja(ctx: Context): String {
+        segredos(ctx).getString(PREF_TOKEN, null)?.let { return it }
+        val antigo = prefs(ctx).getString(PREF_TOKEN, "").orEmpty()
+        if (antigo.isNotBlank()) {
+            segredos(ctx).edit().putString(PREF_TOKEN, antigo).apply()
+            prefs(ctx).edit().remove(PREF_TOKEN).apply()
+        }
+        return antigo
+    }
 
     /** Com o Vetorial ID ligado, o login (JWT) vale para tudo; senão, o token da loja. */
     fun token(ctx: Context): String = VetorialId.token(ctx).ifBlank { tokenDaLoja(ctx) }
@@ -49,7 +61,8 @@ object Nuvem {
         val corpo = JSONObject().put("nome", Perfil.loja).put("dispositivo", dispositivo(ctx))
         val r = enviar(ctx, "POST", "/loja/registrar", corpo, comToken = false)
         if (!r.ok) throw ErroNuvem(r.erro())
-        prefs(ctx).edit().putString(PREF_TOKEN, r.json.optString("token")).putString(PREF_SLUG, r.json.optString("slug")).apply()
+        segredos(ctx).edit().putString(PREF_TOKEN, r.json.optString("token")).apply()
+        prefs(ctx).edit().remove(PREF_TOKEN).putString(PREF_SLUG, r.json.optString("slug")).apply()
     }
 
     fun pedir(ctx: Context, metodo: String, caminho: String, corpo: JSONObject? = null): Resposta {
