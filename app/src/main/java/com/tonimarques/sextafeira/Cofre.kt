@@ -14,6 +14,7 @@ import javax.crypto.spec.GCMParameterSpec
  * Guarda chaves e tokens (Gemini, Groq, Cloudflare, Microsoft, Instagram) cifrados com uma chave AES que fica
  * no chip de segurança do Android (AndroidKeyStore): ela nunca sai do celular nem vai para backups.
  * O valor salvo fica "cofre1:<iv>:<dados>". Valores antigos, em texto, são cifrados na primeira leitura.
+ * Se não der para cifrar, [selar] lança erro: segredo nunca é guardado em texto puro por falha do cofre.
  * Se a chave do Android sumir (restauração em outro celular), a leitura volta vazia e o app pede a chave de novo.
  */
 object Cofre {
@@ -45,18 +46,21 @@ object Cofre {
         return gerador.generateKey().also { guardada = it }
     }
 
-    /** Valor pronto para salvar: cifrado quando o Android deixa; em texto só se o cofre não funcionar (testes). */
+    /** Valor pronto para salvar, sempre cifrado. Se o cofre falhar, lança erro em vez de devolver o segredo em texto puro. */
     fun selar(valor: String): String {
         if (valor.isEmpty() || valor.startsWith(MARCA)) return valor
         return try {
             val c = Cipher.getInstance("AES/GCM/NoPadding")
             c.init(Cipher.ENCRYPT_MODE, chave())
             val dados = c.doFinal(valor.toByteArray(Charsets.UTF_8))
-            val iv = Base64.encodeToString(c.iv, Base64.NO_WRAP) ?: return valor
-            val corpo = Base64.encodeToString(dados, Base64.NO_WRAP) ?: return valor
-            (MARCA + iv + ":" + corpo).also { lembrados[it] = valor }
+            val iv = Base64.encodeToString(c.iv, Base64.NO_WRAP) ?: throw IllegalStateException("base64")
+            val corpo = Base64.encodeToString(dados, Base64.NO_WRAP) ?: throw IllegalStateException("base64")
+            (MARCA + iv + ":" + corpo).also {
+                if (lembrados.size > 64) lembrados.clear() // cache de segredos não cresce sem teto
+                lembrados[it] = valor
+            }
         } catch (e: Exception) {
-            valor
+            throw IllegalStateException("Não consegui proteger esse dado no cofre do celular. Nada foi guardado em texto puro; tente de novo.", e)
         }
     }
 
@@ -75,12 +79,20 @@ object Cofre {
         }
     }
 
-    /** Lê um segredo salvo; se ainda estiver em texto (versões antigas), já guarda cifrado. */
+    /**
+     * Lê um segredo salvo; se ainda estiver em texto (versões antigas), já guarda cifrado.
+     * Se cifrar falhar agora, devolve o valor já gravado (para não quebrar o uso) sem regravar nada:
+     * na próxima leitura tenta cifrar de novo.
+     */
     fun ler(p: SharedPreferences, nome: String): String {
         val salvo = p.getString(nome, null) ?: return ""
         if (salvo.isNotEmpty() && !salvo.startsWith(MARCA)) {
-            val selado = selar(salvo)
-            if (selado != salvo) p.edit().putString(nome, selado).apply()
+            try {
+                val selado = selar(salvo)
+                if (selado != salvo) p.edit().putString(nome, selado).apply()
+            } catch (e: Exception) {
+                // mantém o dado antigo como está; nada novo é gravado em texto puro
+            }
             return salvo
         }
         return abrir(salvo)

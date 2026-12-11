@@ -2,10 +2,12 @@ package com.tonimarques.sextafeira
 
 import android.annotation.SuppressLint
 import android.app.Dialog
+import android.content.Intent
 import android.graphics.Color
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.ViewGroup
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.LinearLayout
@@ -40,10 +42,22 @@ internal fun MainActivity.abrirPainelDentro() {
             val web = WebView(this).apply {
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
+                settings.allowFileAccess = false
+                settings.allowContentAccess = false
                 setBackgroundColor(Color.parseColor("#070A1C"))
                 isVerticalScrollBarEnabled = true
                 overScrollMode = android.view.View.OVER_SCROLL_IF_CONTENT_SCROLLS
-                webViewClient = object : WebViewClient() {}
+                // o painel carrega o token no fragmento: navegação só dentro do servidor;
+                // link de fora abre no navegador, sem o fragmento
+                webViewClient = object : WebViewClient() {
+                    override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                        val url = request.url
+                        if (enderecoDoServidor(url.toString())) return false
+                        val limpo = url.buildUpon().fragment(null).build()
+                        try { startActivity(Intent(Intent.ACTION_VIEW, limpo)) } catch (e: Exception) { aviso("Não achei um app para abrir esse link.") }
+                        return true
+                    }
+                }
                 loadUrl(Nuvem.enderecoDoPainel(this@abrirPainelDentro))
             }
             raiz.addView(barra, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))

@@ -29,14 +29,21 @@ class PerfilESegurancaTest {
         val asset = JSONObject().put("digest", "sha256:ABC123")
         assertEquals("abc123", Atualizador.sha256De(asset))
         assertEquals("", Atualizador.sha256De(JSONObject()))
-        assertTrue(Atualizador.conferir("", "qualquer"))
-        assertTrue(Atualizador.conferir("abc123", "ABC123"))
-        assertFalse(Atualizador.conferir("abc123", "abc124"))
+        assertFalse(Atualizador.conferir("", "qualquer"))
+        assertTrue(Atualizador.conferir("a".repeat(64), "A".repeat(64)))
+        assertFalse(Atualizador.conferir("a".repeat(64), "b".repeat(64)))
     }
 
-    @Test fun cofreSemAndroidGuardaEmTexto() {
-        // nos testes não existe o chip de segurança: o cofre não quebra, só não cifra
-        assertEquals("segredo", Cofre.selar("segredo"))
+    @Test fun cofreSemAndroidFalhaFechado() {
+        // nos testes não existe o chip de segurança: selar lança erro em vez de devolver o segredo em texto puro
+        var lancou = false
+        try {
+            Cofre.selar("segredo")
+        } catch (e: IllegalStateException) {
+            lancou = true
+        }
+        assertTrue(lancou)
+        // leitura de dado antigo em texto continua funcionando (não quebra quem já tinha guardado)
         assertEquals("segredo", Cofre.abrir("segredo"))
         assertEquals("", Cofre.abrir(Cofre.MARCA + "lixo"))
     }

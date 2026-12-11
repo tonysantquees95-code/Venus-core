@@ -23,7 +23,8 @@ import javax.crypto.spec.GCMParameterSpec
  *
  * O repositório é privado: o dono consulta com um token do GitHub só de leitura (guardado criptografado no celular);
  * os outros lojistas, sem token, usam o canal público do site ([CANAL]), que devolve a versão nova com um link
- * temporário do APK. Nos dois casos o arquivo é conferido pelo SHA-256 publicado antes de instalar.
+ * temporário do APK. Nos dois casos o SHA-256 publicado é obrigatório e conferido antes de instalar,
+ * e o endereço precisa ser o da publicação oficial (ou o link assinado do GitHub, no canal).
  *
  * Também cuida do Mayvis Robô (app separado, publicado como "robo-1.N"): se ele estiver instalado e houver
  * versão nova, a Mayvis AI baixa e abre a instalação dele do mesmo jeito. O token fica só na Mayvis AI.
@@ -195,15 +196,22 @@ class Atualizador(private val contexto: Context) {
 
     /** Abre o download do APK, seguindo o redirecionamento do GitHub sem mandar o token para o outro site. */
     private fun baixar(v: Versao): HttpURLConnection {
+        if (!shaValido(v.sha256)) throw ErroDeAtualizacao("Esta versão veio sem a impressão digital do arquivo. Cancelei a instalação por segurança.")
         val t = if (v.viaSite) null else token()
         // pelo canal do site, pede um link novo agora (o anterior pode ter vencido)
         val url = if (v.viaSite) (doCanal(v.ehRobo)?.urlPublica ?: throw ErroDeAtualizacao("Não consegui o link de download agora.")) else v.urlPublica
+        if (t != null && !urlDeApiSegura(v.urlApi)) throw ErroDeAtualizacao("O endereço de download não é o oficial. Cancelei a instalação por segurança.")
+        if (t == null && !(if (v.viaSite) urlDoCanalSegura(url) else urlDeReleaseSegura(url))) {
+            throw ErroDeAtualizacao("O endereço de download não é o oficial. Cancelei a instalação por segurança.")
+        }
         var c = if (t != null) abrir(v.urlApi, t) else abrir(url, null)
         if (t != null) c.setRequestProperty("Accept", "application/octet-stream")
         repeat(5) {
             val codigo = c.responseCode
             if (codigo in 300..399) {
                 val destino = c.getHeaderField("Location") ?: throw ErroDeAtualizacao("O download não abriu.")
+                // o redirecionamento do GitHub vai para o arquivo assinado; qualquer outro destino é recusado
+                if (!urlDoCanalSegura(destino) && !urlDeReleaseSegura(destino)) throw ErroDeAtualizacao("O download foi desviado para um endereço estranho. Cancelei por segurança.")
                 c.disconnect()
                 c = abrir(destino, null)
                 return@repeat
@@ -294,7 +302,7 @@ class Atualizador(private val contexto: Context) {
     }
 
     companion object {
-        const val REPO = "tonysantquees95-code/Venus-core"
+        const val REPO = "tonysantquees95-code/mayvis-ai"
         /** Canal público de atualização (para lojistas sem token do GitHub). */
         const val CANAL = "https://desejo-de-intimidade.tonysantquees95.workers.dev/_api/venus/atualizacao"
         const val ACAO_INSTALAR = "com.tonimarques.sextafeira.INSTALAR"
@@ -312,8 +320,57 @@ class Atualizador(private val contexto: Context) {
         fun sha256De(asset: JSONObject): String =
             asset.optString("digest").takeIf { it.startsWith("sha256:", ignoreCase = true) }?.substringAfter(':')?.trim()?.lowercase().orEmpty()
 
-        /** Sem impressão publicada, aceita (o Android ainda confere a assinatura); com ela, tem que ser igual. */
-        fun conferir(esperado: String, baixado: String): Boolean = esperado.isBlank() || esperado.equals(baixado, ignoreCase = true)
+        /** A impressão digital é obrigatória: sem SHA-256 válido publicado, nada instala. */
+        fun conferir(esperado: String, baixado: String): Boolean =
+            shaValido(esperado) && esperado.equals(baixado, ignoreCase = true)
+
+        fun shaValido(sha: String): Boolean = Regex("^[0-9a-fA-F]{64}$").matches(sha.trim())
+
+        /** Repositórios aceitos na transição do nome antigo para o novo. */
+        private val REPOS_ACEITOS = setOf("mayvis-ai", "venus-core")
+        private val APKS_ACEITOS = setOf("venus.apk", "mayvis.apk", "mayvisai.apk", "mayvis-ai.apk", "venusrobo.apk", "mayvisrobo.apk", "mayvis-robo.apk")
+
+        /**
+         * Só baixa APK da publicação oficial: github.com/tonysantquees95-code/<mayvis-ai|Venus-core>/releases/download/<tag>/<asset esperado>.
+         * Qualquer outro repositório, dono ou arquivo é recusado, mesmo sendo https do GitHub.
+         */
+        fun urlDeReleaseSegura(url: String): Boolean = try {
+            val u = URL(url)
+            val partes = u.path.split('/').filter { it.isNotBlank() }
+            u.protocol == "https" && u.host == "github.com" && partes.size == 6 &&
+                partes[0] == "tonysantquees95-code" && partes[1].lowercase() in REPOS_ACEITOS &&
+                partes[2] == "releases" && partes[3] == "download" &&
+                partes[5].lowercase() in APKS_ACEITOS
+        } catch (e: Exception) {
+            false
+        }
+
+        /** Endereço do arquivo na API do GitHub, só do repositório oficial (caminho com token). */
+        fun urlDeApiSegura(url: String): Boolean = try {
+            val u = URL(url)
+            val partes = u.path.split('/').filter { it.isNotBlank() }
+            u.protocol == "https" && u.host == "api.github.com" && partes.size == 6 &&
+                partes[0] == "repos" && partes[1] == "tonysantquees95-code" &&
+                partes[2].lowercase() in REPOS_ACEITOS && partes[3] == "releases" &&
+                partes[4] == "assets" && partes[5].all { it.isDigit() }
+        } catch (e: Exception) {
+            false
+        }
+
+        /**
+         * Link do canal do servidor: ou a publicação oficial, ou o link temporário assinado que o
+         * GitHub gera para o arquivo (objects/release-assets.githubusercontent.com). Nesse segundo
+         * caso quem amarra o conteúdo é o SHA-256 obrigatório conferido antes de instalar.
+         */
+        fun urlDoCanalSegura(url: String): Boolean {
+            if (urlDeReleaseSegura(url)) return true
+            return try {
+                val u = URL(url)
+                u.protocol == "https" && u.host in setOf("objects.githubusercontent.com", "release-assets.githubusercontent.com")
+            } catch (e: Exception) {
+                false
+            }
+        }
 
         /** Para onde seguir num redirecionamento da API: só se for 301/302/307/308 e continuar em api.github.com. */
         fun destinoSeguro(urlAtual: String, codigo: Int, location: String?): String? {
@@ -337,8 +394,10 @@ class Atualizador(private val contexto: Context) {
                 val assets = r.optJSONArray("assets") ?: return@mapNotNull null
                 val apk = (0 until assets.length()).mapNotNull { assets.optJSONObject(it) }
                     .firstOrNull { it.optString("name").equals("VenusRobo.apk", ignoreCase = true) } ?: return@mapNotNull null
+                val sha = sha256De(apk)
+                if (!shaValido(sha) || !urlDeReleaseSegura(apk.optString("browser_download_url"))) return@mapNotNull null
                 Versao(numero, r.optString("tag_name"), apk.optString("url"), apk.optString("browser_download_url"), apk.optLong("size"),
-                    notas(r.optString("body")), PACOTE_ROBO, sha256De(apk))
+                    notas(r.optString("body")), PACOTE_ROBO, sha)
             }
             .maxByOrNull { it.numero }
 
@@ -352,9 +411,11 @@ class Atualizador(private val contexto: Context) {
                 .sortedByDescending { it.optString("name").equals("Venus.apk", ignoreCase = true) }
             for (a in ordem) {
                 if (!a.optString("name").endsWith(".apk", ignoreCase = true) || a.optString("name").contains("robo", ignoreCase = true)) continue
+                val sha = sha256De(a)
+                if (!shaValido(sha) || !urlDeReleaseSegura(a.optString("browser_download_url"))) continue
                 return Versao(
                     numero, tag, a.optString("url"), a.optString("browser_download_url"), a.optLong("size"),
-                    notas(json.optString("body")), sha256 = sha256De(a),
+                    notas(json.optString("body")), sha256 = sha,
                 )
             }
             return null
@@ -364,9 +425,10 @@ class Atualizador(private val contexto: Context) {
         fun lerCanal(o: JSONObject, robo: Boolean): Versao? {
             val numero = o.optInt("numero")
             val url = o.optString("url")
-            if (numero <= 0 || !url.startsWith("https://")) return null
+            val sha = o.optString("sha256").trim().lowercase()
+            if (numero <= 0 || !urlDoCanalSegura(url) || !shaValido(sha)) return null
             return Versao(numero, o.optString("tag"), "", url, o.optLong("tamanho"), o.optString("notas").take(600),
-                if (robo) PACOTE_ROBO else "", o.optString("sha256").lowercase(), viaSite = true)
+                if (robo) PACOTE_ROBO else "", sha, viaSite = true)
         }
 
         /** O texto da publicação, sem as linhas técnicas. */
