@@ -1,11 +1,11 @@
-# Manual — Vênus
+# Manual — Mayvis AI
 
 > Escrito para a Vetorial Tech. Não contém segredos: só diz ONDE ficam. Visão de todos os apps: Manual da Vetorial Tech (Drive).
 
-Assistente de IA e plataforma do lojista. Android (Kotlin) e `venus-apps` (web, Windows, Mac).
+Assistente de IA e plataforma do lojista. Android (Kotlin) e `venus-apps` (web, Windows, Mac). Repositório: `mayvis-ai` (antes `Venus-core`; os validadores de atualização aceitam os dois na transição).
 
 ## Onde fica cada coisa
-- `app/src/main/java/com/tonimarques/sextafeira/*.kt`: o app Android (nome antigo do projeto; não mude, é a identidade do app). Assistente/IA: `Assistente.kt`, `Cerebro.kt`, `Gemini.kt`. Loja: `Loja.kt`, `CatalogoInterno.kt`, `Instagram.kt`. Caixa: `CaixaActivity.kt`, `Pdv.kt`, `Cobranca.kt`, `Caderninho*.kt`. Documentos: `Documentos.kt`, `GeradorDeDocumentos.kt`. Robô: `AtendenteDoRobo.kt`. Conta: `VetorialId.kt`, `Licenca.kt`, `Atualizador.kt`. Novidades: `Novidades.kt` (último id 54).
+- `app/src/main/java/com/tonimarques/sextafeira/*.kt`: o app Android (nome antigo do projeto; não mude, é a identidade do app). Assistente/IA: `Assistente.kt`, `Cerebro.kt`, `Gemini.kt`. Loja: `Loja.kt`, `CatalogoInterno.kt`, `Instagram.kt`. Caixa: `CaixaActivity.kt`, `Pdv.kt`, `Cobranca.kt`, `Caderninho*.kt`. Documentos: `Documentos.kt`, `GeradorDeDocumentos.kt`. Robô: `AtendenteDoRobo.kt`. Conta: `VetorialId.kt`, `Licenca.kt`, `Atualizador.kt`. Novidades: `Novidades.kt` (último id 64).
 - `app/src/test/`: testes. `app/src/main/assets/erros_consertados.txt`: erros já consertados (formato no `CLAUDE.md`).
 - `venus-apps/apps/{assistente,dois-em-um,robo}`: Vênus web/Windows e robô. `venus-apps/desktop`: casca Electron. `venus-apps/teste`: testes e segurança.
 - `.github/workflows/gerar-apk.yml`: testa, compila, assina e publica `v1.N` (~4 min). `venus-apps.yml`: instaladores `win-1.N`/`mac-1.N`. Os fluxos `criar-chave`, `guardar-chave-antiga`, `exportar-segredos`, `teste-chave` mexem na chave de assinatura: não rode sem saber o motivo.
@@ -25,6 +25,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-11 | Auditoria lote 1 (segurança): tokens do Vetorial ID e da loja fora do backup do Google (arquivo `segredos`, com migração sem deslogar); atualizadores Android/Windows só da publicação oficial `mayvis-ai` (aceita `Venus-core` na transição) com SHA-256 obrigatório e rehash antes de executar no Windows; modelo de voz com hash fixado, https/hosts permitidos e tetos anti zip-bomb; WebViews do painel e das páginas do servidor com trava de navegação e ponte de download só na página do servidor; cofre falha fechado (erro em vez de guardar segredo em texto puro). Novidade 64 (Android) / 70 (web) | `VetorialId.kt`, `Nuvem.kt`, `res/xml/backup*.xml`, `Atualizador.kt`, `venus-apps/desktop/atualizador.mjs` + `main.js`, `ModeloDeVoz.kt`, `TelaPainelVivo.kt`, `TelaPaginaDoServidor.kt`, `Cofre.kt` |
 | 2026-12-09 | Robô do WhatsApp/Instagram se apresenta como May e troca Vênus/Valen por May antes de responder (`Marca.semNomeAntigo`) | `AtendenteDoRobo.kt`, `Marca.kt` |
 | 2026-12-07 | Notificação "Mayvis AI está ouvindo" e avisos passam a dizer "Ei May" (antes "Ei Valen"); a chamada mostrada ao usuário vem de `Marca.chamada` | `Marca.kt` |
 | 2026-12-06 | Teste `nomes.test.mjs`: barra nome antigo em texto visível (roda com os outros testes e na publicação) | `venus-apps/teste/nomes.test.mjs`, `nomes.permitidos.json` |

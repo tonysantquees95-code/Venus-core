@@ -1,4 +1,4 @@
-# Vênus (app Android) — notas para quem mexe no código
+# Mayvis AI (app Android) — notas para quem mexe no código
 
 ## Ao corrigir erros dos relatórios
 - Os relatórios chegam como issues "[Vênus] Relatório automático de erros" no GitHub.
