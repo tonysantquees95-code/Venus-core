@@ -177,7 +177,7 @@ async function verificarAtualizacao() {
   }
 }
 
-let baixada = null; // { arquivo, numero } quando o instalador já foi baixado e conferido
+let baixada = null; // { arquivo, numero, sha256, tamanho } quando o instalador já foi baixado e conferido
 
 /** Etapa 1: baixa o instalador (conferindo tamanho e hash) mostrando o andamento. Não instala: a pessoa escolhe a hora. */
 async function baixarAtualizacao() {
@@ -192,7 +192,7 @@ async function baixarAtualizacao() {
     const info = await infoDoServidor(); // o link do GitHub vale poucos minutos: pede de novo na hora de baixar
     if (!info || !atualizador.temNovaVersao(app.getVersion(), info.numero)) return { ok: false, erro: "A Mayvis AI já está na versão mais nova." };
     if (baixada && baixada.numero === info.numero && fs.existsSync(baixada.arquivo)) return { ok: true, pronta: true };
-    const arquivo = path.join(os.tmpdir(), `VenusSetup-${info.numero}.exe`);
+    const arquivo = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "mayvis-atualizacao-")), `VenusSetup-${info.numero}.exe`); // pasta privada e imprevisível
     const r = await net.fetch(info.url);
     if (!r.ok || !r.body) return { ok: false, erro: "O download não começou. Tente de novo em instantes." };
     const total = Number(r.headers.get("content-length")) || info.tamanho || 0;
@@ -214,7 +214,7 @@ async function baixarAtualizacao() {
       fs.rmSync(arquivo, { force: true });
       return { ok: false, erro: "O arquivo baixado não confere. Não instalei, por segurança." };
     }
-    baixada = { arquivo, numero: info.numero };
+    baixada = { arquivo, numero: info.numero, sha256: info.sha256, tamanho: baixado };
     avisar({ baixado, total: baixado, pronta: true });
     return { ok: true, pronta: true };
   } catch {
@@ -224,9 +224,22 @@ async function baixarAtualizacao() {
   }
 }
 
-/** Etapa 2: roda o instalador já baixado em modo silencioso e fecha a Mayvis AI para ela ser trocada. */
-function instalarBaixada() {
+/** Etapa 2: reconfere o SHA-256 do arquivo na hora de executar e só então roda o instalador em modo silencioso. */
+async function instalarBaixada() {
   if (!baixada || !fs.existsSync(baixada.arquivo)) return { ok: false, erro: "Ainda não há atualização baixada." };
+  // entre baixar e instalar o arquivo fica no disco: se algo trocou o conteúdo, não executa
+  const hash = crypto.createHash("sha256");
+  let tamanho = 0;
+  try {
+    for await (const pedaco of fs.createReadStream(baixada.arquivo)) { tamanho += pedaco.length; hash.update(pedaco); }
+  } catch {
+    return { ok: false, erro: "Não consegui reler o instalador baixado. Baixe de novo." };
+  }
+  if (!atualizador.arquivoConfere(baixada, tamanho, hash.digest("hex"))) {
+    fs.rmSync(baixada.arquivo, { force: true });
+    baixada = null;
+    return { ok: false, erro: "O instalador baixado não confere mais. Não instalei, por segurança. Baixe de novo." };
+  }
   const filho = spawn(baixada.arquivo, atualizador.argsDoInstalador(), { detached: true, stdio: "ignore" });
   filho.on("error", () => {});
   filho.unref();
@@ -258,7 +271,7 @@ async function conferirAtualizacao(manual) {
         type: "question", title: "Atualização da Mayvis AI", buttons: ["Instalar agora", "Depois"], defaultId: 0, cancelId: 1,
         message: `A Mayvis AI ${r.nova} está pronta para instalar.`, detail: "A Mayvis AI fecha, atualiza sozinha e abre de novo em alguns segundos.",
       });
-      if (r2 === 0) instalarBaixada();
+      if (r2 === 0) { const i2 = await instalarBaixada(); if (!i2.ok) void dialog.showMessageBox({ type: "warning", title: "Mayvis AI", message: i2.erro, buttons: ["OK"] }); }
     }
   }
 }

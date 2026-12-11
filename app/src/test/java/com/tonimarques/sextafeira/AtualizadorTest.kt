@@ -17,7 +17,7 @@ class AtualizadorTest {
     @Test fun lePublicacao() {
         val json = JSONObject(
             """{"tag_name":"v1.41","body":"Loja: status por voz\n\nCo-Authored-By: X <x@y>\nClaude-Session: https://a\n\nBaixe o arquivo Venus.apk abaixo",
-            "assets":[{"name":"Venus.apk","url":"https://api.github.com/repos/a/b/releases/assets/1","browser_download_url":"https://github.com/a/b/releases/download/v1.41/Venus.apk","size":123}]}"""
+            "assets":[{"name":"Venus.apk","url":"https://api.github.com/repos/tonysantquees95-code/mayvis-ai/releases/assets/1","browser_download_url":"https://github.com/tonysantquees95-code/mayvis-ai/releases/download/v1.41/Venus.apk","size":123,"digest":"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}"""
         )
         val v = Atualizador.lerVersao(json)!!
         assertEquals(41, v.numero)
@@ -31,13 +31,13 @@ class AtualizadorTest {
         assertNull(Atualizador.numeroDoRobo("v1.112"))
         val lista = JSONArray(
             """[{"tag_name":"v1.113","assets":[{"name":"Venus.apk","url":"u0"}]},
-            {"tag_name":"robo-1.112","body":"Ícone novo","assets":[{"name":"VenusRobo.apk","url":"u1","browser_download_url":"b1","size":9}]},
+            {"tag_name":"robo-1.112","body":"Ícone novo","assets":[{"name":"VenusRobo.apk","url":"https://api.github.com/repos/tonysantquees95-code/mayvis-ai/releases/assets/2","browser_download_url":"https://github.com/tonysantquees95-code/Venus-core/releases/download/robo-1.112/VenusRobo.apk","size":9,"digest":"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]},
             {"tag_name":"robo-1.111","assets":[{"name":"VenusRobo.apk","url":"u2"}]},
             {"tag_name":"robo-1.200","draft":true,"assets":[{"name":"VenusRobo.apk","url":"u3"}]}]"""
         )
         val r = Atualizador.ultimoRobo(lista)!!
         assertEquals(112, r.numero)
-        assertEquals("u1", r.urlApi)
+        assertEquals("https://api.github.com/repos/tonysantquees95-code/mayvis-ai/releases/assets/2", r.urlApi)
         assertTrue(r.ehRobo)
         assertEquals("Ícone novo", r.notas)
         assertNull(Atualizador.ultimoRobo(JSONArray("""[{"tag_name":"v1.1","assets":[]}]""")))
@@ -57,5 +57,18 @@ class AtualizadorTest {
         // sem redirecionamento
         assertNull(Atualizador.destinoSeguro(atual, 200, "https://api.github.com/x"))
         assertNull(Atualizador.destinoSeguro(atual, 301, null))
+    }
+
+    @Test fun soBaixaDaPublicacaoOficialComSha() {
+        assertTrue(Atualizador.urlDeReleaseSegura("https://github.com/tonysantquees95-code/mayvis-ai/releases/download/v1.41/Venus.apk"))
+        assertTrue(Atualizador.urlDeReleaseSegura("https://github.com/tonysantquees95-code/Venus-core/releases/download/v1.41/Mayvis.apk"))
+        assertTrue(!Atualizador.urlDeReleaseSegura("https://github.com/outro/mayvis-ai/releases/download/v1.41/Venus.apk"))
+        assertTrue(!Atualizador.urlDeReleaseSegura("https://github.com/tonysantquees95-code/outro-repo/releases/download/v1.41/Venus.apk"))
+        assertTrue(!Atualizador.urlDeReleaseSegura("https://github.com/tonysantquees95-code/mayvis-ai/releases/download/v1.41/Outro.apk"))
+        assertTrue(!Atualizador.urlDeReleaseSegura("http://github.com/tonysantquees95-code/mayvis-ai/releases/download/v1.41/Venus.apk"))
+        assertTrue(Atualizador.urlDoCanalSegura("https://objects.githubusercontent.com/x?sig=1"))
+        assertTrue(!Atualizador.urlDoCanalSegura("https://evil.com/x.apk"))
+        assertTrue(!Atualizador.conferir("", "a".repeat(64)))
+        assertTrue(!Atualizador.conferir("curto", "curto"))
     }
 }
